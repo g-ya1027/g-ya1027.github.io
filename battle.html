@@ -1,69 +1,72 @@
 <!DOCTYPE html>
-<!-- spoon-battle-page v30 -->
-<!-- ultvideos:31c39a7f6458cd76|ultvoices:5b833bc0264b12d4|ultbgms:f0e32631014299b5|trialroster:8865edd7b6fe1931 -->
+<!-- spoon-battle-page v31 -->
+<!-- ultvideos:31c39a7f6458cd76|ultvoices:1b711c794e696001|ultbgms:1b711c794e696001|trialroster:8865edd7b6fe1931 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>⚔️ バトルゲーム | Spoon</title>
 <style>
+  /* ===== game132: デザインシステム（参照画像の言語で全画面統一） =====
+     深い紺の背景／ガラス質パネル／ミント〜ティールの発光アクセント／丸みの強い
+     カードとボタン／ピル型バッジ／波形モチーフ／太字で柔らかい文字組み。
+     クラス名とレイアウト構造は従来のまま、視覚トークンだけを差し替える */
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; color: #eef2ff; background-color: #0d1030;
-    background-image: radial-gradient(620px 320px at 12% -5%, rgba(0,209,178,.20), rgba(0,209,178,0) 60%), radial-gradient(720px 360px at 92% -10%, rgba(88,80,236,.30), rgba(88,80,236,0) 60%), radial-gradient(560px 520px at 50% 112%, rgba(30,27,75,.9), rgba(30,27,75,0) 62%), radial-gradient(circle, rgba(255,255,255,.45) 1px, rgba(255,255,255,0) 1.7px);
+  body { margin: 0; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; color: #eef2ff; background-color: #070b26;
+    background-image: radial-gradient(620px 320px at 12% -5%, rgba(0,209,178,.22), rgba(0,209,178,0) 60%), radial-gradient(720px 360px at 92% -10%, rgba(88,80,236,.34), rgba(88,80,236,0) 60%), radial-gradient(560px 520px at 50% 112%, rgba(24,32,86,.95), rgba(24,32,86,0) 62%), radial-gradient(circle, rgba(255,255,255,.5) 1px, rgba(255,255,255,0) 1.7px);
     background-size: auto, auto, auto, 110px 110px; background-attachment: fixed; min-height: 100vh; }
   .wrap { max-width: 560px; margin: 0 auto; padding: 16px 14px 44px; }
   .topbar { display: flex; align-items: center; gap: 10px; }
-  h1.title { flex: 1; text-align: center; margin: 2px 0 0; font-size: 30px; font-weight: 900; letter-spacing: .04em;
-    background: linear-gradient(180deg, #eafffa 5%, #7dfce8 40%, #00d1b2 70%, #b8fff2 96%); -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 3px 0 #063f36) drop-shadow(0 8px 16px rgba(0,0,0,.55)); }
-  .lamp { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; border: 1px solid #4b4f8f; color: #9d92d6; background: rgba(13,16,48,.7); white-space: nowrap; }
-  .lamp.on { color: #fff; border-color: #ff3b30; background: rgba(120,10,10,.55); box-shadow: 0 0 10px rgba(255,59,48,.55); }
-  .iconBtn { font-size: 18px; line-height: 1; padding: 8px 10px; border-radius: 10px; border: 1px solid #4b4f8f; background: rgba(20,24,64,.85); color: #eef2ff; cursor: pointer; }
-  .soundBar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 10px 0 2px; padding: 8px 10px; border: 1px solid #3d4276; border-radius: 12px; background: rgba(20,24,64,.8); }
+  h1.title { flex: 1; text-align: center; margin: 2px 0 0; font-size: 30px; font-weight: 900; letter-spacing: .04em; color: #fff;
+    text-shadow: 0 0 16px rgba(125,252,232,.65), 0 0 38px rgba(0,209,178,.35), 0 3px 0 rgba(6,63,54,.9); }
+  .lamp { font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; border: 1.5px solid rgba(141,172,255,.45); color: #9d92d6; background: rgba(16,22,58,.72); box-shadow: inset 0 1px 0 rgba(255,255,255,.10); white-space: nowrap; }
+  .lamp.on { color: #fff; border-color: #ff3b30; background: rgba(120,10,10,.55); box-shadow: 0 0 12px rgba(255,59,48,.6); }
+  .iconBtn { font-size: 18px; line-height: 1; padding: 8px 10px; border-radius: 50%; border: 1.5px solid rgba(141,172,255,.45); background: rgba(24,32,80,.72); color: #eef2ff; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+  .soundBar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 10px 0 2px; padding: 9px 12px; border: 1.5px solid rgba(141,172,255,.38); border-radius: 16px; background: linear-gradient(180deg, rgba(43,54,120,.55), rgba(17,22,58,.75)); box-shadow: inset 0 1px 0 rgba(255,255,255,.10); }
   .sbLabel { font-size: 12px; font-weight: 800; color: #b9c2ff; white-space: nowrap; }
   .sbSeg { display: flex; gap: 4px; }
-  .segBtn { padding: 6px 9px; font-size: 12px; font-weight: 800; border-radius: 999px; border: 1px solid #3d4276; background: rgba(13,16,48,.7); color: #b9c2ff; cursor: pointer; white-space: nowrap; }
-  .segBtn.sel { border-color: #00d1b2; color: #eafffa; background: rgba(0,80,66,.55); }
+  .segBtn { padding: 6px 11px; font-size: 12px; font-weight: 800; border-radius: 999px; border: 1.5px solid rgba(141,172,255,.38); background: rgba(13,18,52,.7); color: #b9c2ff; cursor: pointer; white-space: nowrap; }
+  .segBtn.sel { border-color: #3dffc8; color: #04241c; background: linear-gradient(180deg, #5cffce, #17cfa5); box-shadow: 0 0 10px rgba(61,255,200,.45); }
   .sbVol { flex: 1; min-width: 56px; accent-color: #00d1b2; }
   .sbVolVal { font-size: 12px; font-weight: 700; color: #b9c2ff; min-width: 36px; text-align: right; font-variant-numeric: tabular-nums; }
   .sub { text-align: center; font-size: 13px; color: #b9c2ff; line-height: 1.7; margin: 8px 0 12px; }
   .tabs { display: flex; gap: 8px; margin: 0 0 14px; }
-  .tab { flex: 1 1 0; min-width: 0; padding: 10px 2px; text-align: center; font-size: 14px; font-weight: 800; white-space: nowrap; border-radius: 12px; border: 2px solid #3d4276; background: rgba(20,24,64,.8); color: #b9c2ff; cursor: pointer; }
-  .tab.sel { border-color: #00d1b2; color: #eafffa; background: rgba(0,80,66,.55); }
-  .lobbyTrialBtn94 { display: block; width: 100%; box-sizing: border-box; padding: 13px 10px 11px; margin: 0 0 14px; font-family: inherit; font-size: 18px; font-weight: 900; white-space: nowrap; text-align: center; border-radius: 14px; border: 2px solid #7fe3ff; background: linear-gradient(180deg, rgba(24,78,120,.92), rgba(12,42,84,.94)); color: #eaf7ff; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,.4); }
+  .tab { flex: 1 1 0; min-width: 0; padding: 11px 2px; text-align: center; font-size: 14px; font-weight: 800; white-space: nowrap; border-radius: 999px; border: 1.5px solid rgba(141,172,255,.42); background: linear-gradient(180deg, rgba(43,54,120,.55), rgba(17,22,58,.78)); color: #b9c2ff; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.10); }
+  .tab.sel { border-color: #3dffc8; color: #eafffa; background: rgba(0,80,66,.55); box-shadow: 0 0 12px rgba(61,255,200,.35), inset 0 1px 0 rgba(255,255,255,.12); }
+  .lobbyTrialBtn94 { display: block; width: 100%; box-sizing: border-box; padding: 13px 10px 11px; margin: 0 0 14px; font-family: inherit; font-size: 18px; font-weight: 900; white-space: nowrap; text-align: center; border-radius: 18px; border: 1.5px solid rgba(127,227,255,.75); background: linear-gradient(180deg, rgba(24,78,120,.75), rgba(12,42,84,.85)); color: #eaf7ff; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.14); }
   .lobbyTrialSub94 { display: block; margin-top: 3px; font-size: 12px; font-weight: 700; white-space: normal; line-height: 1.5; color: #b9e6ff; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .card { background: linear-gradient(180deg, rgba(31,36,86,.94), rgba(15,18,52,.96)); border: 2px solid #3d4276; border-radius: 16px; padding: 12px; box-shadow: 0 8px 18px rgba(0,0,0,.45); cursor: pointer; }
-  .card.mine { border-color: #00d1b2; }
-  .card .img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 10px; background: #232763; display: block; }
-  .card .ph { width: 100%; aspect-ratio: 1/1; border-radius: 10px; background: #232763; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+  .card { background: linear-gradient(180deg, rgba(43,54,120,.58), rgba(17,22,58,.80)); border: 1.5px solid rgba(141,172,255,.42); border-radius: 20px; padding: 12px; box-shadow: 0 12px 26px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.11); cursor: pointer; }
+  .card.mine { border-color: #3dffc8; box-shadow: 0 0 14px rgba(61,255,200,.35), 0 12px 26px rgba(0,0,0,.48); }
+  .card .img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 14px; background: #232763; display: block; }
+  .card .ph { width: 100%; aspect-ratio: 1/1; border-radius: 14px; background: #232763; display: flex; align-items: center; justify-content: center; font-size: 40px; }
   .nick { font-size: 15px; font-weight: 900; margin-top: 8px; word-break: break-all; }
   .radio { font-size: 12px; color: #8fd8ff; margin-top: 2px; word-break: break-all; }
   .meta { font-size: 12px; color: #b9c2ff; margin-top: 4px; line-height: 1.6; }
-  .attrBadge { display: inline-block; font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: rgba(0,209,178,.18); border: 1px solid #00d1b2; color: #7dfce8; }
-  .panel { background: linear-gradient(180deg, rgba(31,36,86,.94), rgba(15,18,52,.96)); border: 2px solid #3d4276; border-radius: 16px; padding: 16px; box-shadow: 0 8px 18px rgba(0,0,0,.45); }
+  .attrBadge { display: inline-block; font-size: 12px; font-weight: 900; padding: 3px 11px; border-radius: 999px; background: linear-gradient(180deg, #ffe066, #ffb340); border: 1px solid rgba(255,224,102,.9); color: #4a2c00; box-shadow: 0 0 10px rgba(255,179,64,.35); white-space: nowrap; }
+  .panel { background: linear-gradient(180deg, rgba(43,54,120,.58), rgba(17,22,58,.80)); border: 1.5px solid rgba(141,172,255,.42); border-radius: 20px; padding: 16px; box-shadow: 0 12px 26px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.11); }
   .panel h2 { margin: 0 0 10px; font-size: 19px; }
-  .barWrap { background: #141842; border-radius: 999px; height: 14px; overflow: hidden; border: 1px solid #3d4276; }
-  .barFill { height: 100%; background: linear-gradient(90deg, #00d1b2, #7dfce8); }
+  .barWrap { background: rgba(8,11,38,.8); border-radius: 999px; height: 14px; overflow: hidden; border: 1px solid rgba(141,172,255,.35); box-shadow: inset 0 2px 5px rgba(0,0,0,.5); }
+  .barFill { height: 100%; background: linear-gradient(90deg, #00d1b2, #7dfce8); box-shadow: 0 0 8px rgba(61,255,200,.55); }
   .barFill.hp { background: linear-gradient(90deg, #37d67a, #b6f09c); }
   .row { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 14px; }
   .row .grow { flex: 1; }
-  .btn { display: inline-block; padding: 10px 16px; font-size: 15px; font-weight: 800; border-radius: 12px; border: 2px solid #00d1b2; background: rgba(0,80,66,.6); color: #eafffa; cursor: pointer; }
-  .btn.sub2 { border-color: #3d4276; background: rgba(20,24,64,.85); color: #b9c2ff; }
-  .btn:disabled { opacity: .45; cursor: default; }
-  .btn.small { padding: 5px 12px; font-size: 13px; }
+  .btn { display: inline-block; padding: 11px 18px; font-size: 15px; font-weight: 900; border-radius: 14px; border: none; background: linear-gradient(180deg, #5cffce, #17cfa5); color: #04241c; cursor: pointer; box-shadow: 0 0 16px rgba(61,255,200,.40), 0 6px 14px rgba(0,0,0,.4); font-family: inherit; }
+  .btn.sub2 { border: 1.5px solid rgba(141,172,255,.5); background: linear-gradient(180deg, rgba(43,54,120,.65), rgba(17,22,58,.85)); color: #cfd8ff; box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+  .btn:disabled { opacity: .45; cursor: default; box-shadow: none; }
+  .btn.small { padding: 6px 13px; font-size: 13px; border-radius: 999px; }
   .note { font-size: 12px; color: #9d92d6; line-height: 1.7; }
-  .warn { background: rgba(120,80,0,.35); border: 1px solid #d9a441; border-radius: 12px; padding: 12px; font-size: 14px; line-height: 1.7; margin: 0 0 14px; }
-  .rankRow { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(20,24,64,.7); border: 1px solid #3d4276; margin: 0 0 8px; font-size: 14px; }
+  .warn { background: rgba(120,80,0,.32); border: 1.5px solid rgba(217,164,65,.8); border-radius: 16px; padding: 12px; font-size: 14px; line-height: 1.7; margin: 0 0 14px; }
+  .rankRow { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-radius: 16px; background: linear-gradient(180deg, rgba(43,54,120,.5), rgba(17,22,58,.72)); border: 1.5px solid rgba(141,172,255,.35); margin: 0 0 8px; font-size: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.09); }
   .rankNo { font-size: 18px; font-weight: 900; width: 30px; text-align: center; color: #ffd34d; }
   .frame-gold { border-color: #ffd34d !important; box-shadow: 0 0 14px rgba(255,211,77,.45), 0 8px 18px rgba(0,0,0,.45); }
   .frame-silver { border-color: #cfd6e4 !important; box-shadow: 0 0 10px rgba(207,214,228,.35), 0 8px 18px rgba(0,0,0,.45); }
   .frame-bronze { border-color: #d08a4e !important; box-shadow: 0 0 10px rgba(208,138,78,.35), 0 8px 18px rgba(0,0,0,.45); }
-  .titleChip { display: inline-block; font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: rgba(255,211,77,.16); border: 1px solid #ffd34d; color: #ffe9a3; }
+  .titleChip { display: inline-block; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(255,211,77,.16); border: 1px solid #ffd34d; color: #ffe9a3; white-space: nowrap; }
   .crownBadge { font-size: 15px; }
   .foot { text-align: center; color: #9d92d6; font-size: 12px; margin-top: 16px; line-height: 1.7; }
-  #startOverlay { position: fixed; inset: 0; z-index: 50; overflow-y: auto; background: #05081f;
-    background-image: radial-gradient(680px 340px at 50% -6%, rgba(0,209,178,.22), rgba(0,209,178,0) 62%), radial-gradient(760px 420px at 96% 0%, rgba(88,80,236,.34), rgba(88,80,236,0) 60%), radial-gradient(620px 560px at 50% 112%, rgba(30,27,75,.95), rgba(30,27,75,0) 62%), radial-gradient(circle, rgba(255,255,255,.5) 1px, rgba(255,255,255,0) 1.7px);
+  #startOverlay { position: fixed; inset: 0; z-index: 50; overflow-y: auto; background: #04061a;
+    background-image: radial-gradient(680px 340px at 50% -6%, rgba(0,209,178,.24), rgba(0,209,178,0) 62%), radial-gradient(760px 420px at 96% 0%, rgba(88,80,236,.36), rgba(88,80,236,0) 60%), radial-gradient(620px 560px at 50% 112%, rgba(24,32,86,.95), rgba(24,32,86,0) 62%), radial-gradient(circle, rgba(255,255,255,.55) 1px, rgba(255,255,255,0) 1.7px);
     background-size: auto, auto, auto, 110px 110px; }
   #startOverlay .box { max-width: 560px; margin: 0 auto; padding: 18px 16px 30px; text-align: center; }
   .hidden { display: none !important; }
@@ -75,40 +78,40 @@
   /* タイトル画面（01-title） */
   .titleTop { display: flex; align-items: center; justify-content: space-between; }
   .titleSoundBtns { display: flex; gap: 8px; }
-  .titleSoundBtn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #4b4f8f; background: rgba(20,24,64,.85); color: #eef2ff; font-size: 19px; cursor: pointer; }
+  .titleSoundBtn { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(141,172,255,.45); background: rgba(24,32,80,.72); color: #eef2ff; font-size: 19px; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
   .titleLogo { margin-top: 30px; font-size: clamp(26px, 8.4vw, 40px); font-weight: 900; letter-spacing: .02em; line-height: 1.15; color: #fff; white-space: nowrap;
     text-shadow: 0 0 18px rgba(125,252,232,.75), 0 0 42px rgba(0,209,178,.45), 0 3px 0 rgba(6,63,54,.9); }
   .waveLogo { display: flex; align-items: center; justify-content: center; gap: 2.5px; height: 52px; margin-top: 8px; }
   .waveLogo i { flex: 1; max-width: 5px; border-radius: 3px; background: linear-gradient(180deg, #7dfce8, #00d1b2); box-shadow: 0 0 6px rgba(0,209,178,.55); }
   .titleSub { margin-top: 8px; font-size: 16px; letter-spacing: .18em; color: #d7dcff; text-shadow: 0 0 10px rgba(125,252,232,.5); }
-  .titleSlot { margin: 22px auto 0; max-width: 430px; border: 2px dashed rgba(61,255,200,.55); border-radius: 18px; padding: 10px; background: rgba(10,14,44,.55); box-shadow: inset 0 0 32px rgba(0,209,178,.12); }
-  .titleSlot img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 12px; display: block; }
+  .titleSlot { margin: 22px auto 0; max-width: 430px; border: 2px dashed rgba(61,255,200,.55); border-radius: 22px; padding: 10px; background: rgba(10,16,48,.55); box-shadow: inset 0 0 32px rgba(0,209,178,.14), 0 12px 28px rgba(0,0,0,.4); }
+  .titleSlot img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 14px; display: block; }
   .titleSlotCap { margin-top: 8px; font-size: 10px; letter-spacing: .22em; color: rgba(61,255,200,.75); text-align: left; }
   .titleSilhouette { display: flex; align-items: flex-end; justify-content: center; padding: 12px 0 2px; }
-  #startBtn { display: block; width: 100%; max-width: 430px; margin: 24px auto 0; font-size: 22px; padding: 17px 20px; border-radius: 16px; border: none; background: linear-gradient(180deg, #5cffce, #17cfa5); color: #04241c; font-weight: 900; letter-spacing: .04em; cursor: pointer; box-shadow: 0 0 26px rgba(61,255,200,.55), 0 10px 22px rgba(0,0,0,.45); }
+  #startBtn { display: block; width: 100%; max-width: 430px; margin: 24px auto 0; font-size: 22px; padding: 17px 20px; border-radius: 18px; border: none; background: linear-gradient(180deg, #5cffce, #17cfa5); color: #04241c; font-weight: 900; letter-spacing: .04em; cursor: pointer; box-shadow: 0 0 26px rgba(61,255,200,.55), 0 10px 22px rgba(0,0,0,.45); font-family: inherit; }
   .titleNav { display: flex; gap: 12px; max-width: 430px; margin: 14px auto 0; }
-  .titleNavBtn { flex: 1; padding: 13px 8px; font-size: 16px; font-weight: 800; white-space: nowrap; border-radius: 12px; border: 1.5px solid rgba(61,255,200,.65); background: rgba(16,22,58,.85); color: #7dfce8; cursor: pointer; }
+  .titleNavBtn { flex: 1; padding: 13px 8px; font-size: 16px; font-weight: 800; white-space: nowrap; border-radius: 14px; border: 1.5px solid rgba(61,255,200,.65); background: linear-gradient(180deg, rgba(31,40,100,.85), rgba(13,18,52,.9)); color: #7dfce8; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.12); font-family: inherit; }
   .fmDial { margin: 30px auto 0; max-width: 430px; text-align: center; color: #8f97d8; }
   .fmDial .dialFace { position: relative; height: 54px; overflow: hidden; }
-  .fmDial .dialArc { position: absolute; left: 50%; top: 6px; width: 190px; height: 190px; margin-left: -95px; border-radius: 50%; border: 2px solid #3d4276; background: radial-gradient(circle at 50% 42%, #232763 0 34%, #141842 70%); }
+  .fmDial .dialArc { position: absolute; left: 50%; top: 6px; width: 190px; height: 190px; margin-left: -95px; border-radius: 50%; border: 2px solid rgba(141,172,255,.4); background: radial-gradient(circle at 50% 42%, #2a3172 0 34%, #141842 70%); box-shadow: inset 0 0 24px rgba(0,209,178,.15); }
   .fmDial .dialNeedle { position: absolute; left: 50%; top: 10px; width: 3px; height: 34px; margin-left: -1.5px; background: #eafffa; border-radius: 2px; box-shadow: 0 0 6px rgba(234,255,250,.8); }
   .fmDial .dialTicks { font-size: 9px; letter-spacing: .3em; color: #5d64a3; margin-top: 2px; }
   .fmDial .dialLabel { margin-top: 5px; font-size: 12px; letter-spacing: .24em; color: #b9c2ff; }
   /* キャラ画面（02-character） */
   .mineHead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .mineHead .charName { font-size: 21px; font-weight: 900; word-break: break-all; }
-  .lvBadge { display: inline-block; font-size: 14px; font-weight: 900; padding: 3px 12px; border-radius: 999px; border: 2px solid #00d1b2; color: #3dffc8; background: rgba(0,80,66,.4); white-space: nowrap; }
-  .headSoundBtn { margin-left: auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid #4b4f8f; background: rgba(20,24,64,.85); color: #eef2ff; font-size: 18px; cursor: pointer; }
+  .lvBadge { display: inline-block; font-size: 14px; font-weight: 900; padding: 3px 13px; border-radius: 999px; border: 1.5px solid rgba(61,255,200,.8); color: #3dffc8; background: rgba(0,80,66,.42); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 0 10px rgba(61,255,200,.25); white-space: nowrap; }
+  .headSoundBtn { margin-left: auto; width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid rgba(141,172,255,.45); background: rgba(24,32,80,.72); color: #eef2ff; font-size: 18px; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
   .pairSwitch { margin-top: 14px; }
   .pairSwitchLabel { text-align: center; font-size: 12px; font-weight: 800; letter-spacing: .3em; color: #b9c2ff; margin-bottom: 6px; }
   .pairBtns { display: flex; gap: 10px; }
-  .pairBtn { flex: 1; padding: 9px 0; font-size: 22px; font-weight: 900; border-radius: 12px; border: 2px solid #3d4276; background: rgba(20,24,64,.8); color: #6d74ad; cursor: pointer; }
-  .pairBtn.sel { border-color: #00d1b2; color: #3dffc8; background: rgba(0,80,66,.45); box-shadow: inset 0 -3px 0 #00d1b2; }
-  .mineImgWrap { margin-top: 10px; border: 2px dashed rgba(125,252,232,.4); border-radius: 14px; padding: 8px; background: rgba(10,14,44,.5); }
-  .mineImgWrap img { width: 100%; border-radius: 10px; display: block; }
+  .pairBtn { flex: 1; padding: 9px 0; font-size: 22px; font-weight: 900; border-radius: 14px; border: 1.5px solid rgba(141,172,255,.4); background: linear-gradient(180deg, rgba(43,54,120,.5), rgba(17,22,58,.75)); color: #6d74ad; cursor: pointer; font-family: inherit; }
+  .pairBtn.sel { border-color: rgba(61,255,200,.75); color: #3dffc8; background: rgba(0,80,66,.4); box-shadow: inset 0 -3px 0 #00d1b2, 0 0 10px rgba(61,255,200,.25); }
+  .mineImgWrap { margin-top: 10px; border: 2px dashed rgba(125,252,232,.4); border-radius: 18px; padding: 8px; background: rgba(10,16,48,.5); }
+  .mineImgWrap img { width: 100%; border-radius: 12px; display: block; }
   .statusPanel { margin-top: 14px; }
   .panelHead { font-size: 16px; font-weight: 900; letter-spacing: .14em; color: #7dfce8; margin-bottom: 8px; }
-  .waveMeter { display: flex; align-items: flex-end; gap: 1.5px; height: 36px; padding: 3px 4px; background: rgba(8,10,36,.65); border: 1px solid #2c3168; border-radius: 8px; }
+  .waveMeter { display: flex; align-items: flex-end; gap: 1.5px; height: 36px; padding: 3px 4px; background: rgba(8,11,38,.7); border: 1px solid rgba(141,172,255,.3); border-radius: 10px; }
   .waveMeter i { flex: 1; min-height: 3px; border-radius: 1px; background: #272c5e; }
   .waveMeter i.on { background: linear-gradient(180deg, #7dfce8, #00c2a8); box-shadow: 0 0 4px rgba(0,209,178,.5); }
   .waveMeter.foe i.on { background: linear-gradient(180deg, #a8dcff, #3a7bd5); box-shadow: 0 0 4px rgba(88,160,255,.5); }
@@ -116,23 +119,27 @@
   .meterLabel { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 800; color: #b9c2ff; margin: 8px 0 4px; }
   .meterLabel b { color: #eafffa; font-variant-numeric: tabular-nums; }
   .statRows { flex: 1; min-width: 190px; }
-  .statRow { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(61,66,118,.6); font-size: 15px; }
+  .statRow { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(141,172,255,.22); font-size: 15px; }
   .statRow .sname { width: 58px; font-weight: 800; }
   .statRow .sval { flex: 1; text-align: right; font-size: 19px; font-weight: 900; font-variant-numeric: tabular-nums; }
   .allocPlus { width: 34px; height: 34px; border-radius: 50%; border: none; background: linear-gradient(180deg, #5cffce, #17cfa5); color: #04241c; font-size: 19px; font-weight: 900; line-height: 1; cursor: pointer; box-shadow: 0 0 10px rgba(61,255,200,.45); }
   .allocPlus:disabled { background: #2c3168; color: #6d74ad; box-shadow: none; cursor: default; }
-  .bpBox { min-width: 104px; text-align: center; border: 1.5px solid #3d4276; border-radius: 12px; padding: 10px 8px; background: rgba(13,16,48,.7); position: relative; cursor: pointer; }
+  .bpBox { min-width: 104px; text-align: center; border: 1.5px solid rgba(141,172,255,.42); border-radius: 16px; padding: 10px 8px; background: linear-gradient(180deg, rgba(43,54,120,.5), rgba(15,20,56,.75)); position: relative; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.10); }
   .bpBox .bpLabel { font-size: 11px; font-weight: 800; color: #b9c2ff; letter-spacing: .06em; }
   .bpBox .bpVal { font-size: 21px; font-weight: 900; color: #3dffc8; font-variant-numeric: tabular-nums; }
   .pointCol { display: flex; flex-direction: column; gap: 8px; align-self: center; }
-  .bpTip { display: none; position: absolute; top: calc(100% + 8px); right: 0; width: 216px; z-index: 30; background: #1b2050; border: 1.5px solid #3d4276; border-radius: 10px; padding: 9px 10px; font-size: 12px; font-weight: 700; line-height: 1.6; color: #eafffa; text-align: left; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+  .bpTip { display: none; position: absolute; top: calc(100% + 8px); right: 0; width: 216px; z-index: 30; background: rgba(23,30,76,.97); border: 1.5px solid rgba(141,172,255,.5); border-radius: 14px; padding: 9px 10px; font-size: 12px; font-weight: 700; line-height: 1.6; color: #eafffa; text-align: left; box-shadow: 0 10px 26px rgba(0,0,0,.5); }
   .bpTip.open { display: block; }
+  /* game132: 説明文のツールチップ収納（BP/SP窓と同じ流儀で、見出し横の「？」で開閉） */
+  .tipBtn132 { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-left: 7px; border-radius: 50%; border: 1.5px solid rgba(61,255,200,.7); background: rgba(0,80,66,.45); color: #7dfce8; font-size: 12px; font-weight: 900; cursor: pointer; vertical-align: middle; font-family: inherit; padding: 0; }
+  .infoTip132 { display: none; margin-top: 8px; background: rgba(23,30,76,.92); border: 1.5px solid rgba(141,172,255,.45); border-radius: 14px; padding: 10px 12px; font-size: 12px; font-weight: 700; line-height: 1.7; color: #dfe6ff; box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+  .infoTip132.open { display: block; }
   .sigTiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 8px; }
-  .sigTile { text-align: center; border: 1.5px solid #3d4276; border-radius: 12px; padding: 9px 2px 7px; background: rgba(20,24,64,.75); }
+  .sigTile { text-align: center; border: 1.5px solid rgba(141,172,255,.38); border-radius: 14px; padding: 9px 2px 7px; background: linear-gradient(180deg, rgba(43,54,120,.5), rgba(17,22,58,.72)); box-shadow: inset 0 1px 0 rgba(255,255,255,.09); }
   .sigTile .ic { font-size: 23px; line-height: 1.15; }
   .sigTile .lb { font-size: 11px; font-weight: 800; color: #b9c2ff; margin-top: 3px; white-space: nowrap; }
   .sigTile .vl { font-size: 13px; font-weight: 900; font-variant-numeric: tabular-nums; }
-  .rankBarArea { margin-top: 14px; border: 1.5px solid #3d4276; border-radius: 12px; padding: 10px 12px; background: rgba(20,24,64,.75); }
+  .rankBarArea { margin-top: 14px; border: 1.5px solid rgba(141,172,255,.42); border-radius: 16px; padding: 11px 13px; background: linear-gradient(180deg, rgba(43,54,120,.5), rgba(17,22,58,.72)); box-shadow: inset 0 1px 0 rgba(255,255,255,.09); }
   .rankBarArea .rbHead { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 800; }
   .rankBarArea .rbPct { color: #3dffc8; font-variant-numeric: tabular-nums; }
   .mineBottomBtns { display: flex; gap: 12px; margin-top: 16px; }
@@ -141,8 +148,8 @@
   @keyframes allocFlash { 0%, 100% { box-shadow: none; } 30% { box-shadow: 0 0 0 3px rgba(61,255,200,.8); } }
   /* バトル画面（03-battle） */
   .ptitle { font-size: 17px; font-weight: 900; margin-bottom: 6px; }
-  .chip { display: inline-block; font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: rgba(0,209,178,.16); border: 1px solid #3d4276; color: #b9c2ff; white-space: nowrap; }
-  .bar { background: #141842; border-radius: 999px; height: 10px; overflow: hidden; border: 1px solid #3d4276; }
+  .chip { display: inline-block; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(0,209,178,.16); border: 1px solid rgba(141,172,255,.4); color: #b9c2ff; white-space: nowrap; }
+  .bar { background: rgba(8,11,38,.8); border-radius: 999px; height: 10px; overflow: hidden; border: 1px solid rgba(141,172,255,.35); box-shadow: inset 0 2px 4px rgba(0,0,0,.5); }
   .bar i { display: block; height: 100%; }
   .empty { font-size: 14px; color: #b9c2ff; padding: 10px 0; }
   .battleTop { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
@@ -155,14 +162,14 @@
   .turnRing .ringNum { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; color: #3dffc8; line-height: 1; }
   .turnRing .ringNum .n { font-size: 21px; font-variant-numeric: tabular-nums; }
   .turnRing .ringNum .u { font-size: 9px; margin-top: 2px; }
-  .sideCard { display: flex; gap: 12px; border: 1.5px solid #3d4276; border-radius: 14px; padding: 10px; background: rgba(13,16,48,.72); }
-  .sideCard .cardImg { width: 96px; height: 96px; flex: none; object-fit: cover; border-radius: 10px; background: #232763; display: block; }
-  .sideCard .cardPh { width: 96px; height: 96px; flex: none; border-radius: 10px; background: #232763; display: flex; align-items: center; justify-content: center; font-size: 34px; }
+  .sideCard { display: flex; gap: 12px; border: 1.5px solid rgba(141,172,255,.42); border-radius: 18px; padding: 11px; background: linear-gradient(180deg, rgba(43,54,120,.5), rgba(15,20,56,.75)); box-shadow: inset 0 1px 0 rgba(255,255,255,.09); }
+  .sideCard .cardImg { width: 96px; height: 96px; flex: none; object-fit: cover; border-radius: 14px; background: #232763; display: block; }
+  .sideCard .cardPh { width: 96px; height: 96px; flex: none; border-radius: 14px; background: #232763; display: flex; align-items: center; justify-content: center; font-size: 34px; }
   .sideCard .cardMain { flex: 1; min-width: 0; }
   .sideCard .cardName { font-size: 18px; font-weight: 900; word-break: break-all; }
   .sideCard .cardMeta { display: flex; gap: 6px; align-items: center; margin-top: 4px; flex-wrap: wrap; }
-  .attrIcon { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; font-size: 14px; background: rgba(0,209,178,.18); border: 1px solid #00d1b2; }
-  .vsZone { position: relative; margin: 10px 0; border-radius: 14px; border: 1.5px solid #3d4276; background: radial-gradient(420px 120px at 50% 50%, rgba(0,209,178,.20), rgba(10,13,40,0) 70%), rgba(10,13,40,.8); padding: 12px 8px; overflow: hidden; }
+  .attrIcon { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; font-size: 14px; background: rgba(0,209,178,.18); border: 1px solid rgba(61,255,200,.7); box-shadow: 0 0 8px rgba(0,209,178,.3); }
+  .vsZone { position: relative; margin: 10px 0; border-radius: 18px; border: 1.5px solid rgba(141,172,255,.42); background: radial-gradient(420px 120px at 50% 50%, rgba(0,209,178,.22), rgba(10,13,40,0) 70%), rgba(10,14,44,.82); padding: 12px 8px; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
   .vsWave { display: flex; align-items: center; gap: 1.5px; height: 56px; }
   .vsWave i { flex: 1; min-height: 3px; border-radius: 1px; }
   .vsWave i.l { background: linear-gradient(180deg, #7dfce8, #00c2a8); box-shadow: 0 0 5px rgba(0,209,178,.55); }
@@ -173,14 +180,14 @@
   .vsDmg { position: absolute; top: 4px; right: 12px; font-size: 34px; font-weight: 900; color: #ffb340; text-shadow: 0 0 12px rgba(255,179,64,.8), 0 2px 0 rgba(90,45,0,.9); transform: rotate(6deg); }
   .chargeBanner { margin-top: 8px; text-align: center; font-size: 14px; font-weight: 900; color: #04241c; background: linear-gradient(180deg, #8ffce0, #3dffc8); border-radius: 999px; padding: 8px 10px; box-shadow: 0 0 14px rgba(61,255,200,.5); }
   .cmdGrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9px; margin-top: 12px; }
-  .cmdCard { position: relative; border: 2px solid #3d4276; border-radius: 14px; background: linear-gradient(180deg, #f4f6ff, #dfe4ff); color: #141842; padding: 12px 6px 10px; cursor: pointer; text-align: center; font-family: inherit; }
+  .cmdCard { position: relative; border: 2px solid rgba(141,172,255,.55); border-radius: 16px; background: linear-gradient(180deg, #f4f6ff, #dfe4ff); color: #141842; padding: 12px 6px 10px; cursor: pointer; text-align: center; font-family: inherit; box-shadow: 0 6px 14px rgba(0,0,0,.35); }
   .cmdCard .ci { font-size: 21px; line-height: 1.2; }
   .cmdCard .cn { display: block; font-size: 11px; font-weight: 900; margin-top: 5px; white-space: nowrap; letter-spacing: -.03em; }
   .cmdCard .cs { display: block; font-size: 11px; font-weight: 700; color: #8a6d1d; margin-top: 2px; white-space: nowrap; }
   .cmdCard:disabled { opacity: .45; cursor: default; }
   .cmdCard.sel { border-color: #3dffc8; background: linear-gradient(180deg, #d9fff3, #8ffce0); box-shadow: 0 0 16px rgba(61,255,200,.75); }
   .cmdBadge { position: absolute; top: -8px; right: -5px; min-width: 30px; padding: 2px 6px; border-radius: 999px; background: #e0483e; color: #fff; font-size: 12px; font-weight: 900; box-shadow: 0 2px 6px rgba(0,0,0,.4); }
-  .logline { font-size: 13px; line-height: 1.65; padding: 6px 8px; border-bottom: 1px solid rgba(61,66,118,.45); color: #d7dcff; }
+  .logline { font-size: 13px; line-height: 1.65; padding: 6px 8px; border-bottom: 1px solid rgba(141,172,255,.18); color: #d7dcff; }
   .logline .lt { color: #3dffc8; font-weight: 800; font-variant-numeric: tabular-nums; }
   .logPanel { margin-top: 12px; }
   /* ---- game87: エンカウント画面（赤×青の斜め分割＋VSスライドイン） ---- */
@@ -212,12 +219,16 @@
   .ultOverlay126 video { width: 100%; height: 100%; object-fit: contain; display: block; }
   /* ---- game93: お試しプレイのMOB選択グリッド ---- */
   .trialGrid93 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
-  .trialCard93 { display: block; width: 100%; padding: 10px 8px 12px; border-radius: 14px; border: 2px solid #3d4276; background: linear-gradient(180deg, rgba(31,36,86,.94), rgba(15,18,52,.96)); color: #eef2ff; cursor: pointer; text-align: center; font-family: inherit; box-sizing: border-box; }
-  .trialCard93 img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; }
+  .trialCard93 { display: block; width: 100%; padding: 10px 8px 12px; border-radius: 18px; border: 1.5px solid rgba(141,172,255,.42); background: linear-gradient(180deg, rgba(43,54,120,.58), rgba(17,22,58,.80)); color: #eef2ff; cursor: pointer; text-align: center; font-family: inherit; box-sizing: border-box; box-shadow: 0 10px 22px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.10); }
+  .trialCard93.sel132 { border-color: #3dffc8; box-shadow: 0 0 14px rgba(61,255,200,.4), 0 10px 22px rgba(0,0,0,.42); }
+  .trialCard93 img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; display: block; }
   .trialName93 { display: block; margin-top: 8px; font-size: 14px; font-weight: 900; line-height: 1.35; }
   .trialAttr93 { display: block; margin-top: 3px; font-size: 12px; font-weight: 700; color: #b9c2ff; white-space: nowrap; }
-  .trialCharBox127 { border: 2px solid #7fe3ff; border-radius: 14px; padding: 12px; margin-top: 12px; background: rgba(12,42,84,.55); text-align: left; }
-  .trialCharSel127 { width: 100%; box-sizing: border-box; margin-top: 8px; padding: 9px 8px; font-size: 14px; font-family: inherit; border-radius: 10px; border: 1px solid #3d4276; background: rgba(13,16,48,.85); color: #eef2ff; }
+  .trialCharBox127 { border: 1.5px solid rgba(127,227,255,.7); border-radius: 18px; padding: 13px; margin-top: 12px; background: linear-gradient(180deg, rgba(18,58,110,.55), rgba(10,30,70,.65)); text-align: left; box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+  .trialCharSel127 { width: 100%; box-sizing: border-box; margin-top: 8px; padding: 10px 9px; font-size: 14px; font-family: inherit; border-radius: 12px; border: 1.5px solid rgba(141,172,255,.45); background: rgba(13,18,52,.85); color: #eef2ff; }
+  /* game132: お試しで選んだMOBのステータス画面（テスト側と同じ項目立て） */
+  .trialMobPanel132 { margin-top: 12px; text-align: left; }
+  .trialMobPanel132 .mobImg132 { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 14px; display: block; margin-top: 10px; }
   .trialForce127 { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; font-weight: 700; color: #b9e6ff; cursor: pointer; }
   .trialForce127 input { width: 18px; height: 18px; accent-color: #00d1b2; }
 </style>
@@ -287,12 +298,12 @@
   var ULT_VIDEO_RATE = 0.33;
   // game127: キャラ別ボイスSE（対応表は公開時に焼き込み。空／OFF なら鳴らさない）
   var ULT_VOICE_ENABLED = true;
-  var ULT_VOICE_MAP = {"0e32e8bb1099246e61be72e701825de6ca64447a7f8e7f90c1db333c33ecaeaa":"hUooGCp0KaQn-5EswSh-3A-voice.mp3","4852c0ca50451d63714045d8fafb76b112007ac98b45d745f262f7f52a530ade":"-WeTXIQQZKnw7bOqcJfAhg-voice.wav","6ae80de3678ecdf9df119837a74da9cc73c431d333e867c08d14f2c36f1a62bb":"q9SVhkXF0qTVgm_bgnkMNw-voice.wav"};
+  var ULT_VOICE_MAP = {};
   var ULT_VOICE_VOLUME = 0.9;
   // game131: キャラ別カットインBGM（対応表は公開時に焼き込み。空／OFF なら鳴らさない。
   // 音量はボイスSEと同じ固定音量方式で、声より下に敷くため少し小さめ）
   var ULT_BGM_ENABLED = true;
-  var ULT_BGM_MAP = {"52803c87ccb66769346dba64b847e0915275b404cb4aed6b7617088be23a972d":"Lnrdo_b3TeGyRY8fNTyEhA-bgm.mp3","0e32e8bb1099246e61be72e701825de6ca64447a7f8e7f90c1db333c33ecaeaa":"hUooGCp0KaQn-5EswSh-3A-bgm.mp3"};
+  var ULT_BGM_MAP = {};
   var ULT_BGM_VOLUME = 0.5;
   // game127: お試しプレイで選べるリスナーキャラ（実データのスナップショット）
   var TRIAL_ROSTER127 = [{"tokenHash":"a4a3d479ae7142a3a2bc8f18389ec12e05bcb0235a5a9ec37f4306c5e352352c","nickname":"あかちゃん。𝒮⁶ 🌙🌞ꕥ","attr":"土","awaiting":true,"level":1,"atk":10,"def":5,"attrValue":10,"skillName":"岩壁","img":null},{"tokenHash":"52803c87ccb66769346dba64b847e0915275b404cb4aed6b7617088be23a972d","nickname":"しゅーくりーむ  ","attr":"氷","awaiting":true,"level":2,"atk":10,"def":5,"attrValue":10,"skillName":"凍結","img":"chars/Lnrdo_b3TeGyRY8fNTyEhA-a.png"},{"tokenHash":"d4d7a310bb1e5d42850173c3760252b4c3334d4ace11cf96aa644e981739bf27","nickname":"しょこ","attr":"土","awaiting":true,"level":1,"atk":10,"def":5,"attrValue":10,"skillName":"岩壁","img":"chars/gYutFvLTSj7NCj0XQuXOzQ-b.png"},{"tokenHash":"580653798fb924313bd1efa8d8b63ad0d22ac245954577c41881a3a71c7a3718","nickname":"瑠璃𓈒𓂂𖧷","attr":"闇","awaiting":true,"level":1,"atk":10,"def":5,"attrValue":10,"skillName":"影縫い","img":null},{"tokenHash":"4852c0ca50451d63714045d8fafb76b112007ac98b45d745f262f7f52a530ade","nickname":"kinou","attr":"氷","awaiting":true,"level":2,"atk":10,"def":5,"attrValue":10,"skillName":"凍結","img":"chars/-WeTXIQQZKnw7bOqcJfAhg-a.png"},{"tokenHash":"0e32e8bb1099246e61be72e701825de6ca64447a7f8e7f90c1db333c33ecaeaa","nickname":"ぁゎゎ","attr":"水","awaiting":true,"level":1,"atk":10,"def":5,"attrValue":10,"skillName":"癒しの雫","img":"chars/hUooGCp0KaQn-5EswSh-3A-a.png"},{"tokenHash":"6ae80de3678ecdf9df119837a74da9cc73c431d333e867c08d14f2c36f1a62bb","nickname":"⚔️👑うみいろくん👑⚔️","attr":"風","awaiting":true,"level":1,"atk":10,"def":5,"attrValue":10,"skillName":"疾風","img":"chars/q9SVhkXF0qTVgm_bgnkMNw-a.png"},{"tokenHash":"3b0e540c4acf7723d624964762335cb585731ea7773eb8c84f70887610cd73d0","nickname":"月野 弥太郎⑅︎◡̈︎*𓈒𓂂𖧷 ","attr":"光","awaiting":true,"level":1,"atk":10,"def":5,"attrValue":10,"skillName":"導き","img":null},{"tokenHash":"71f45c52207d1eb2cc2f1a41df4f5198decac84822548e7263ed80b7695e4e0b","nickname":"𖥨⋆͛いなもっち","attr":"光","awaiting":true,"level":1,"atk":10,"def":5,"attrValue":10,"skillName":"導き","img":null},{"tokenHash":"bc9e7aaf107c2c5770341038209493bde75fe2247311c95aa7ca6ffdd637693e","nickname":"月野詩織.","attr":"光","awaiting":true,"level":2,"atk":10,"def":5,"attrValue":10,"skillName":"導き","img":null},{"tokenHash":"74fadd7e02ac057fa2841dccdf3a2cd0b55155e1b4a74c2e5e085509343de48e","nickname":"涼さん-1.0","attr":"火","awaiting":true,"level":1,"atk":10,"def":5,"attrValue":10,"skillName":"燃え上がり","img":null},{"tokenHash":"153631356cb923b523650bce681752dbaaabacec11d4c730fef56b42402da967","nickname":"甘瞳ももか","attr":"光","awaiting":true,"level":2,"atk":10,"def":5,"attrValue":10,"skillName":"導き","img":"chars/sBVUqfp0A17e3SwGNApjWQ-b.png"},{"tokenHash":"ea82025f91ced4fd6fa0958aa98bbc0b7afd5be32810a928fd86a5e233a8ec69","nickname":"ザッキー【メルヘン調査員】","attr":"火","awaiting":true,"level":1,"atk":10,"def":5,"attrValue":10,"skillName":"燃え上がり","img":null},{"tokenHash":"cc55d1cb49464a991b7914a0e2ce4181fba9cd21c4a4560b3713deda94dc6f99","nickname":"スーザン","attr":"氷","awaiting":true,"level":1,"atk":10,"def":5,"attrValue":10,"skillName":"凍結","img":null}];
@@ -308,6 +319,15 @@
   // 独立の入口で、?test=1 と同時指定された場合は test を優先し、お試しは無効化する
   var TRIAL_MODE = !TEST_MODE && params.get('trial') === '1';
   // __TRIAL93_END__
+  // game132: リスナー用トライアル（?trial=1&guest=1）: ポータルから入る公開版。
+  // 選べるリスナーキャラはカットイン動画つきのキャラだけに絞り、相手プールは
+  // 従来のお試しと同じ NPC_MOBS のみ（GK の隠しキャラはプールに存在しない）。
+  // DJ 本人用の ?trial=1（guest なし）は従来どおり全 roster が選べる
+  var GUEST_MODE132 = TRIAL_MODE && params.get('guest') === '1';
+  function trialRosterForMode132() {
+    if (!GUEST_MODE132) return TRIAL_ROSTER127;
+    return TRIAL_ROSTER127.filter(function (r) { return r && ULT_VIDEO_MAP[r.tokenHash]; });
+  }
   var myHash = null;
   var data = null;
   var view = 'roster';
@@ -616,6 +636,8 @@
     prevChampion74 = champ;
   }
   // タイトル画面のキャラスロット（game82）: 自分のキャラ絵（選択中）があれば出し、無ければシルエット
+  // game132: 自分の絵が無いときは、深夜放送局スタジオのイラスト（title-studio.webp）を
+  // 出す。読み込めない場合は従来のシルエット・プレースホルダへフォールバックする
   function renderTitleSlot() {
     var slot = el('titleSlot');
     if (!slot) return;
@@ -625,8 +647,13 @@
       slot.innerHTML = '<img src="' + esc(img) + '" alt="">'
         + '<div class="titleSlotCap">ILLUSTRATION ― CHARACTER SLOT</div>';
     } else {
-      slot.innerHTML = '<div class="titleSilhouette">' + TITLE_SILHOUETTE82 + '</div>'
+      slot.innerHTML = '<img src="title-studio.webp" alt="">'
         + '<div class="titleSlotCap">ILLUSTRATION PLACEHOLDER ― CHARACTER SLOT</div>';
+      var timg132 = slot.querySelector('img');
+      if (timg132) timg132.addEventListener('error', function () {
+        slot.innerHTML = '<div class="titleSilhouette">' + TITLE_SILHOUETTE82 + '</div>'
+          + '<div class="titleSlotCap">ILLUSTRATION PLACEHOLDER ― CHARACTER SLOT</div>';
+      });
     }
   }
   function renderRoster() {
@@ -678,7 +705,10 @@
   function evolutionHtml(me) {
     var ev = me.evolution || {};
     var stage = ev.stage != null ? ev.stage : (me.evolutionStage || 0);
-    var html = '<div class="meta" style="margin-top:10px;">🌟 進化: ' + (stage >= 2 ? '最終進化済み！' : stage === 1 ? '第1進化済み' : '未進化') + '</div>';
+    // game132: 進捗の説明文はツールチップへ収納（状態の見出しと到達通知は画面に残す）
+    var evoTip132 = (stage < 2 && ev.nextKind && !ev.eligible)
+      ? tipBtnHtml132('evoTip132') : '';
+    var html = '<div class="meta" style="margin-top:10px;">🌟 進化: ' + (stage >= 2 ? '最終進化済み！' : stage === 1 ? '第1進化済み' : '未進化') + evoTip132 + '</div>';
     if (stage < 2 && ev.nextKind) {
       var winsLabel = ev.winsKind === 'pvp' ? 'PvP勝利' : 'バトル勝利';
       if (ev.eligible && ev.queued) {
@@ -686,7 +716,7 @@
       } else if (ev.eligible) {
         html += '<div class="warn">✨ 進化の条件を満たしました！ イラストの準備が始まります。</div>';
       } else {
-        html += '<div class="note">次の進化まで: Lv ' + (ev.levelNow || 1) + ' / ' + (ev.levelNeed || '―') + ' ・ ' + winsLabel + ' ' + (ev.winsNow || 0) + ' / ' + (ev.winsNeed || '―') + ' 勝</div>';
+        html += '<div class="infoTip132" id="evoTip132">次の進化まで: Lv ' + (ev.levelNow || 1) + ' / ' + (ev.levelNeed || '―') + ' ・ ' + winsLabel + ' ' + (ev.winsNow || 0) + ' / ' + (ev.winsNeed || '―') + ' 勝</div>';
       }
     }
     return html;
@@ -707,9 +737,9 @@
       if (reqs[kind] === 'done') return '<div class="meta">' + label + ': 生成済みです</div>';
       return '<div class="row"><span class="grow">' + label + '</span><button class="btn small" data-illust="' + kind + '" type="button"' + (capReached ? ' disabled' : '') + '>申請する</button></div>';
     }
-    var html = '<div style="margin-top:14px;"><div class="meta"><b>🎨 差分イラスト申請</b></div>'
-      + '<div class="note">対戦の結果画面で見せる、あなた専用の勝ちポーズ／敗北ポーズのイラストを申請できます。生成は週に全体で ' + capAll + ' 枚まで・1人 ' + capPer + ' 枚までです（今週は全体で ' + doneAll + ' 枚、あなたは ' + doneMe + ' 枚が生成済み）。</div>'
-      + '<div class="note">※敗北ポーズはコミカルな表現だけです（ホコリ・スス汚れ、絆創膏、包帯ぐるぐる巻き、目を回すなど）。怪我や流血のような表現はしません。</div>'
+    // game132: 申請の説明文はツールチップへ収納（見出し・申請ボタン・希望欄は残す）
+    var html = '<div style="margin-top:14px;"><div class="meta"><b>🎨 差分イラスト申請</b>' + tipBtnHtml132('illustTip132') + '</div>'
+      + '<div class="infoTip132" id="illustTip132">対戦の結果画面で見せる、あなた専用の勝ちポーズ／敗北ポーズのイラストを申請できます。生成は週に全体で ' + capAll + ' 枚まで・1人 ' + capPer + ' 枚までです（今週は全体で ' + doneAll + ' 枚、あなたは ' + doneMe + ' 枚が生成済み）。<br>※敗北ポーズはコミカルな表現だけです（ホコリ・スス汚れ、絆創膏、包帯ぐるぐる巻き、目を回すなど）。怪我や流血のような表現はしません。</div>'
       + poseRow('win', '🏆 勝ちポーズ')
       + poseRow('lose', '💦 敗北ポーズ');
     if (!il.win && reqs.win !== 'queued' && reqs.win !== 'done' || !il.lose && reqs.lose !== 'queued' && reqs.lose !== 'done') {
@@ -724,14 +754,15 @@
     var sk = me.skill || {};
     if (!sk.name) return '';
     var price = sk.price != null ? sk.price : 30;
-    var html = '<div style="margin-top:14px;"><div class="meta"><b>✨ 属性スキル</b></div>';
+    // game132: スキルの説明文（効果・相性・習得条件）はツールチップへ収納。
+    // スキル名と習得ボタンは画面に残す
+    var html = '<div style="margin-top:14px;"><div class="meta"><b>✨ 属性スキル</b>' + tipBtnHtml132('skillTip132') + '</div>';
     if (sk.learned) {
       html += '<div class="meta">習得済み: <b>' + esc(sk.name) + '</b>（' + esc(me.attr) + '属性）</div>'
-        + '<div class="note">' + esc(sk.desc) + '</div>';
+        + '<div class="infoTip132" id="skillTip132">' + esc(sk.desc) + '</div>';
     } else {
       html += '<div class="meta">あなたの属性（' + esc(me.attr) + '）のスキル: <b>' + esc(sk.name) + '</b></div>'
-        + '<div class="note">' + esc(sk.desc) + '</div>'
-        + '<div class="note">習得には ' + price + ' BP が必要です（いま ' + me.bp + ' BP）。スキルは対戦が始まる時点で固定されるため、対戦の途中で習得しても次の対戦から反映されます。</div>'
+        + '<div class="infoTip132" id="skillTip132">' + esc(sk.desc) + '<br>習得には ' + price + ' BP が必要です（いま ' + me.bp + ' BP）。スキルは対戦が始まる時点で固定されるため、対戦の途中で習得しても次の対戦から反映されます。</div>'
         + '<div class="row"><button class="btn small" id="skillLearnBtn" type="button"' + (me.bp >= price ? '' : ' disabled') + '>' + price + 'BPで習得する</button></div>'
         + '<div class="note" id="skillMsg"></div>';
     }
@@ -857,6 +888,17 @@
     var tips = document.querySelectorAll('.bpTip.open');
     for (var i = 0; i < tips.length; i++) tips[i].classList.remove('open');
   }
+  // game132: 説明文ツールチップ（見出し横の「？」ボタン＋開閉する説明箱）。
+  // BP/SP窓と同じ流儀で、1つ開いたら他は閉じる
+  function tipBtnHtml132(tipId) {
+    return '<button type="button" class="tipBtn132" data-tip132="' + tipId + '" aria-label="説明を表示">？</button>';
+  }
+  function toggleInfoTip132(tipId) {
+    var tips = document.querySelectorAll('.infoTip132');
+    for (var i = 0; i < tips.length; i++) { if (tips[i].id !== tipId) tips[i].classList.remove('open'); }
+    var t = el(tipId);
+    if (t) t.classList.toggle('open');
+  }
   function sigTile82(ic, lb, vl) {
     return '<div class="sigTile"><div class="ic">' + ic + '</div><div class="lb">' + lb + '</div><div class="vl">' + Number(vl || 0).toLocaleString('ja-JP') + '</div></div>';
   }
@@ -928,25 +970,27 @@
       + '<button class="btn small" id="healBtn" type="button">回復する</button></div>'
       + '<div class="note" id="healMsg"></div>'
       + '</div>'
-      + (sigTot82 ? '<div class="panelHead" style="margin-top:16px;">シグナル内訳</div><div class="sigTiles">'
+      + (sigTot82 ? '<div class="panelHead" style="margin-top:16px;">シグナル内訳' + tipBtnHtml132('sigTip132') + '</div><div class="sigTiles">'
         + sigTile82('❤️', 'ハート', sigTot82.hearts)
         + sigTile82('🥄', 'スプーン', sigTot82.spoons)
         + sigTile82('💬', 'コメント', sigTot82.comments)
         + sigTile82('🚶', '訪問', sigTot82.visits)
         + sigTile82('🛏️', '滞在', sigTot82.stayMin)
-        + '</div><div class="note">配信で集まったシグナルの累計です（滞在は分数）。</div>' : '')
-      + '<div class="rankBarArea"><div class="rbHead"><span>' + (rk82.nextName ? esc(rk82.nextName) + '昇格まであと…' : '最高ランクに到達しています') + '</span><span class="rbPct">' + rkPct82 + '%</span></div>'
+        + '</div><div class="infoTip132" id="sigTip132">配信で集まったシグナルの累計です（滞在は分数）。</div>' : '')
+      + '<div class="rankBarArea"><div class="rbHead"><span>' + (rk82.nextName ? esc(rk82.nextName) + '昇格まであと…' : '最高ランクに到達しています') + '</span><span><span class="rbPct">' + rkPct82 + '%</span>' + tipBtnHtml132('rankTip132') + '</span></div>'
       + '<div class="barWrap" style="margin-top:6px;"><div class="barFill" style="width:' + rkPct82 + '%;"></div></div>'
-      + '<div class="meta" style="margin-top:6px;">DJランク：' + rankLabel(me) + '</div></div>'
-      + '<div class="meta" style="margin-top:12px;">📈 配信でもらえる力まで: ハート あと' + (sig.heartsLeft != null ? sig.heartsLeft : '―') + '個 ／ コメント あと' + (sig.commentsLeft != null ? sig.commentsLeft : '―') + '件 ／ 来場 あと' + (sig.visitsLeft != null ? sig.visitsLeft : '―') + '回 ／ 滞在 あと' + (sig.stayLeftSec != null ? Math.ceil(sig.stayLeftSec / 60) : '―') + '分</div>'
-      + '<div class="meta">🎯 ジャイアントキリング残り: 今日 ' + (me.gkLeft ? me.gkLeft.day : 0) + '回 ／ 今週 ' + (me.gkLeft ? me.gkLeft.week : 0) + '回</div>'
+      + '<div class="meta" style="margin-top:6px;">DJランク：' + rankLabel(me) + '</div>'
+      // game132: 昇格窓の下の説明文（もらえる力の内訳・GK残り）はツールチップへ収納
+      + '<div class="infoTip132" id="rankTip132">📈 配信でもらえる力まで: ハート あと' + (sig.heartsLeft != null ? sig.heartsLeft : '―') + '個 ／ コメント あと' + (sig.commentsLeft != null ? sig.commentsLeft : '―') + '件 ／ 来場 あと' + (sig.visitsLeft != null ? sig.visitsLeft : '―') + '回 ／ 滞在 あと' + (sig.stayLeftSec != null ? Math.ceil(sig.stayLeftSec / 60) : '―') + '分<br>🎯 ジャイアントキリング残り: 今日 ' + (me.gkLeft ? me.gkLeft.day : 0) + '回 ／ 今週 ' + (me.gkLeft ? me.gkLeft.week : 0) + '回</div></div>'
       + evolutionHtml(me)
       + illustHtml(me)
       + skillHtml(me)
       + '<div id="resumeBox"></div>'
+      // game132: 「＋ 振り分け」ボタンは削除（振り分けは各ステータス行の＋で行う）。
+      // 対戦の注意書きはツールチップへ収納
       + '<div class="mineBottomBtns"><button class="btn" id="toLobbyBtn" type="button">⚔️ 対戦する</button>'
-      + '<button class="btn sub2" id="allocJumpBtn" type="button">＋ 振り分け</button></div>'
-      + '<div class="note">対戦は bot が配信中のときだけできます。体力10以上が必要です。</div>'
+      + tipBtnHtml132('lobbyTip132') + '</div>'
+      + '<div class="infoTip132" id="lobbyTip132">対戦は bot が配信中のときだけできます。体力10以上が必要です。</div>'
       + '</div>';
     box.innerHTML = html;
     var pairBtns82 = box.querySelectorAll('[data-pair]');
@@ -959,16 +1003,11 @@
     if (bpBox84) bpBox84.addEventListener('click', function () { togglePointTip84('bpTip84', 'spTip84'); });
     var spBox84 = el('spBox84');
     if (spBox84) spBox84.addEventListener('click', function () { togglePointTip84('spTip84', 'bpTip84'); });
-    var jumpBtn82 = el('allocJumpBtn');
-    if (jumpBtn82) jumpBtn82.addEventListener('click', function () {
+    // game132: 説明文ツールチップの開閉（data-tip132 ボタンを一括で束ねる）
+    var tipBtns132 = box.querySelectorAll('[data-tip132]');
+    for (var ti132 = 0; ti132 < tipBtns132.length; ti132++) tipBtns132[ti132].addEventListener('click', function () {
       playSlot('se.uiTap');
-      var area = el('allocArea');
-      if (area) {
-        if (area.scrollIntoView) area.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        area.classList.remove('flashAlloc');
-        void area.offsetWidth;
-        area.classList.add('flashAlloc');
-      }
+      toggleInfoTip132(this.getAttribute('data-tip132'));
     });
     var allocBtns = box.querySelectorAll('[data-alloc]');
     for (var i = 0; i < allocBtns.length; i++) allocBtns[i].addEventListener('click', function () {
@@ -2302,6 +2341,8 @@
   // NPC_MOBS から自分を除いた残りだけなので、隠しキャラ・GK大御所は構造的に出現しない。
   var TRIAL_LEVEL93 = 10;
   var trialMob93 = null;
+  // game132: お試しで選択中のMOB（ステータス画面を出してから開始する）
+  var trialMobSel132 = null;
   // game127: お試しプレイで選んだリスナーキャラ（TRIAL_ROSTER127 の要素）と、
   // 直近の選択状態（セレクトの選択と「カットイン必ず出す」トグル）を覚える
   var trialChar127 = null;
@@ -2324,7 +2365,7 @@
     var pool = NPC_MOBS.filter(function (m) { return m.id !== self.id; });
     return pool[Math.floor(Math.random() * pool.length)];
   }
-  function showTrialSelect93() { switchView('trial'); }
+  function showTrialSelect93() { trialMobSel132 = null; switchView('trial'); }
   function backToTitle93() {
     train = null;
     if (battleBgm) { battleBgm.pause(); battleBgm = null; }
@@ -2333,6 +2374,27 @@
     startTitleBgm();
     switchView('roster');
     el('startOverlay').className = '';
+  }
+  // game132: 選んだMOBのステータス画面（テスト側と同じ項目立て: 属性・Lv・HP・
+  // 攻撃・防御・属性値）。能力値は trialBuild93 の実ビルド、HP は trial の満タン値
+  function trialMobDetailHtml132(mob) {
+    var build = trialBuild93(TRIAL_LEVEL93);
+    return '<div class="panel trialMobPanel132">'
+      + '<div class="mineHead"><span class="charName">' + esc(mob.name) + '</span>'
+      + attrBadge({ attr: mob.attr })
+      + '<span class="lvBadge">Lv.' + TRIAL_LEVEL93 + '</span></div>'
+      + '<img class="mobImg132" src="' + esc(mob.img) + '" alt="">'
+      + '<div class="statusPanel"><div class="panelHead">― ステータス ―</div>'
+      + '<div class="meterLabel"><span>🎚 ボリューム（体力）</span><b>HP 100 / 100</b></div>'
+      + waveMeter82(100, '', 5)
+      + '<div class="statRows" style="margin-top:6px;">'
+      + '<div class="statRow"><span class="sname">攻撃力</span><span class="sval">' + build.atk + '</span></div>'
+      + '<div class="statRow"><span class="sname">防御力</span><span class="sval">' + build.def + '</span></div>'
+      + '<div class="statRow"><span class="sname">属性値</span><span class="sval">' + build.attrValue + '</span></div>'
+      + '</div></div>'
+      + '<div class="row" style="margin-top:12px;"><button class="btn" id="trialMobStart132" type="button">このキャラでお試し開始</button>'
+      + '<button class="btn sub2" id="trialMobBack132" type="button">選び直す</button></div>'
+      + '</div>';
   }
   function renderTrial93() {
     if (view !== 'trial') return;
@@ -2343,12 +2405,14 @@
     // game127: ?trial=1 のときは、リスナーキャラを選んで試せる。
     // 実パラメータで戦い、属性技は習得済みとして BP 消費なしで使える（記録は残らない）
     // game129: 属性待ちのキャラは初期案の属性で試せる（選択肢に「属性待ち・初期案：X」と出す）
-    if (TRIAL_MODE && TRIAL_ROSTER127.length) {
+    // game132: guest（リスナー用トライアル）では動画つきキャラだけに絞る
+    var roster132 = trialRosterForMode132();
+    if (TRIAL_MODE && roster132.length) {
       html += '<div class="trialCharBox127"><div class="ptitle" style="font-size:15px;">⚔️ リスナーキャラで試す</div>'
         + '<div class="note">実際のキャラの強さで模擬戦できます。属性待ちの人は初期案の属性で試せます。必殺技カットイン動画（🎬）やボイスSE（🔊）、カットインBGM（🎵）の「アタリ」確認用です。</div>'
         + '<select class="trialCharSel127" id="trialCharSel127">';
-      for (var ci = 0; ci < TRIAL_ROSTER127.length; ci++) {
-        var rc127 = TRIAL_ROSTER127[ci];
+      for (var ci = 0; ci < roster132.length; ci++) {
+        var rc127 = roster132[ci];
         var marks127 = (ULT_VIDEO_MAP[rc127.tokenHash] ? ' 🎬' : '') + (ULT_VOICE_MAP[rc127.tokenHash] ? ' 🔊' : '') + (ULT_BGM_MAP[rc127.tokenHash] ? ' 🎵' : '');
         var label127 = rc127.awaiting
           ? esc(rc127.nickname) + '（属性待ち・初期案：' + esc(rc127.attr) + '・Lv' + rc127.level + '）'
@@ -2360,10 +2424,12 @@
         + '<label class="trialForce127"><input type="checkbox" id="trialForceCutin127"' + (trialForceCutin127 ? ' checked' : '') + '> カットイン必ず出す</label>'
         + '<div style="margin-top:10px;"><button class="btn" id="trialCharStartBtn127" type="button">このキャラでお試し</button></div></div>';
     }
+    // game132: MOBを選んだら、まずステータス画面を出してから開始する
+    if (trialMobSel132) html += trialMobDetailHtml132(trialMobSel132);
     html += '<div class="trialGrid93">';
     for (var i = 0; i < NPC_MOBS.length; i++) {
       var m = NPC_MOBS[i];
-      html += '<button type="button" class="trialCard93" data-trialmob="' + esc(m.id) + '">'
+      html += '<button type="button" class="trialCard93' + (trialMobSel132 && trialMobSel132.id === m.id ? ' sel132' : '') + '" data-trialmob="' + esc(m.id) + '">'
         + '<img src="' + esc(m.img) + '" alt="">'
         + '<span class="trialName93">' + esc(m.name) + '</span>'
         + '<span class="trialAttr93">' + attrIcon82(m.attr) + ' ' + esc(m.attr) + '属性・Lv' + TRIAL_LEVEL93 + '</span>'
@@ -2377,8 +2443,16 @@
       var id = this.getAttribute('data-trialmob');
       var mob = null;
       for (var k = 0; k < NPC_MOBS.length; k++) if (NPC_MOBS[k].id === id) mob = NPC_MOBS[k];
+      if (mob) { playSlot('se.uiTap'); trialMobSel132 = mob; renderTrial93(); }
+    });
+    var mobStart132 = el('trialMobStart132');
+    if (mobStart132) mobStart132.addEventListener('click', function () {
+      var mob = trialMobSel132;
+      trialMobSel132 = null;
       if (mob) { playSlot('se.uiDecide'); startTrialBattle93(mob); }
     });
+    var mobBack132 = el('trialMobBack132');
+    if (mobBack132) mobBack132.addEventListener('click', function () { playSlot('se.uiCancel'); trialMobSel132 = null; renderTrial93(); });
     var back93 = el('trialBackTitleBtn');
     if (back93) back93.addEventListener('click', function () { playSlot('se.uiCancel'); backToTitle93(); });
     // game127: リスナーキャラ選択の開始ボタン（?trial=1 のときだけ描画される）
