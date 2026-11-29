@@ -1,33 +1,34 @@
 <!DOCTYPE html>
-<!-- spoon-battle-settings v4 -->
+<!-- spoon-battle-settings v5 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>⚙️ ゲーム設定 | Spoon</title>
 <style>
+  /* game132: バトルページと同じデザインシステム（深い紺／ガラス／ミント発光／ピル） */
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; color: #eef2ff; background-color: #0d1030;
-    background-image: radial-gradient(620px 320px at 12% -5%, rgba(0,209,178,.16), rgba(0,209,178,0) 60%), radial-gradient(720px 360px at 92% -10%, rgba(88,80,236,.28), rgba(88,80,236,0) 60%);
-    background-attachment: fixed; min-height: 100vh; }
+  body { margin: 0; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; color: #eef2ff; background-color: #070b26;
+    background-image: radial-gradient(620px 320px at 12% -5%, rgba(0,209,178,.20), rgba(0,209,178,0) 60%), radial-gradient(720px 360px at 92% -10%, rgba(88,80,236,.32), rgba(88,80,236,0) 60%), radial-gradient(circle, rgba(255,255,255,.5) 1px, rgba(255,255,255,0) 1.7px);
+    background-size: auto, auto, 110px 110px; background-attachment: fixed; min-height: 100vh; }
   .wrap { max-width: 560px; margin: 0 auto; padding: 16px 14px 44px; }
-  h1.title { text-align: center; margin: 2px 0 6px; font-size: 28px; font-weight: 900; color: #7dfce8; }
+  h1.title { text-align: center; margin: 2px 0 6px; font-size: 28px; font-weight: 900; color: #fff; text-shadow: 0 0 16px rgba(125,252,232,.6), 0 3px 0 rgba(6,63,54,.9); }
   .sub { text-align: center; font-size: 13px; color: #b9c2ff; line-height: 1.7; margin: 0 0 14px; }
-  .panel { background: linear-gradient(180deg, rgba(31,36,86,.94), rgba(15,18,52,.96)); border: 2px solid #3d4276; border-radius: 16px; padding: 16px; box-shadow: 0 8px 18px rgba(0,0,0,.45); margin: 0 0 14px; }
+  .panel { background: linear-gradient(180deg, rgba(43,54,120,.58), rgba(17,22,58,.80)); border: 1.5px solid rgba(141,172,255,.42); border-radius: 20px; padding: 16px; box-shadow: 0 12px 26px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.11); margin: 0 0 14px; }
   .panel h2 { margin: 0 0 10px; font-size: 17px; color: #7dfce8; }
   .row { display: flex; align-items: center; gap: 8px; margin: 9px 0; font-size: 14px; flex-wrap: wrap; }
   .row .grow { flex: 1; min-width: 120px; }
   .note { font-size: 12px; color: #9d92d6; line-height: 1.7; }
-  .warn { background: rgba(120,80,0,.35); border: 1px solid #d9a441; border-radius: 12px; padding: 12px; font-size: 14px; line-height: 1.7; margin: 0 0 14px; }
+  .warn { background: rgba(120,80,0,.32); border: 1.5px solid rgba(217,164,65,.8); border-radius: 16px; padding: 12px; font-size: 14px; line-height: 1.7; margin: 0 0 14px; }
   .hidden { display: none !important; }
-  input[type="text"], input[type="number"] { padding: 7px 9px; border-radius: 8px; border: 1px solid #3d4276; background: #141842; color: #fff; font-size: 14px; }
+  input[type="text"], input[type="number"] { padding: 8px 10px; border-radius: 10px; border: 1.5px solid rgba(141,172,255,.45); background: rgba(13,18,52,.85); color: #fff; font-size: 14px; font-family: inherit; }
   input[type="text"] { flex: 1; min-width: 140px; }
   input[type="number"] { width: 76px; }
-  input[type="checkbox"] { width: 20px; height: 20px; }
-  .btn { display: inline-block; padding: 12px 20px; font-size: 16px; font-weight: 800; border-radius: 12px; border: 2px solid #00d1b2; background: rgba(0,80,66,.6); color: #eafffa; cursor: pointer; width: 100%; }
-  .btn:disabled { opacity: .45; cursor: default; }
+  input[type="checkbox"] { width: 20px; height: 20px; accent-color: #00d1b2; }
+  .btn { display: inline-block; padding: 13px 20px; font-size: 16px; font-weight: 900; border-radius: 16px; border: none; background: linear-gradient(180deg, #5cffce, #17cfa5); color: #04241c; cursor: pointer; width: 100%; box-shadow: 0 0 16px rgba(61,255,200,.4), 0 6px 14px rgba(0,0,0,.4); font-family: inherit; }
+  .btn:disabled { opacity: .45; cursor: default; box-shadow: none; }
   table.rates { width: 100%; border-collapse: collapse; font-size: 13px; }
-  table.rates td, table.rates th { border-bottom: 1px solid #3d4276; padding: 6px 4px; text-align: left; }
+  table.rates td, table.rates th { border-bottom: 1px solid rgba(141,172,255,.25); padding: 6px 4px; text-align: left; }
   a.back { color: #8fd8ff; font-size: 14px; }
   .slotName { font-size: 12px; color: #9d92d6; }
 </style>
@@ -66,6 +67,7 @@
   <div class="panel"><h2>🔊 ページ側の音</h2>
     <div class="note">ファイルは GitHub Pages 上の相対パス（例: battle-sounds/bgm-title.mp3）。空欄＝無音。音量は 0〜1。</div>
     <div class="note">レベルアップ・進化・GK開始・ランクインの音もここで設定します（game74 で bot 側から移行）。これらの音はバトルページを開いている人の端末で鳴り、配信には乗りません。以前 bot 側に設定していた音は、ページ側が未設定のスロットへ自動で引き継がれます。</div>
+    <div class="note">勝利・敗北・引き分けの音は BGM として設定します（game90 で SE から移行）。結果画面では対戦BGM・タイトルBGMと入れ替わって鳴ります。以前 SE（勝利ジングル・敗北音・引き分け）に設定していた音は、BGM 側が未設定のスロットへ自動で引き継がれます。</div>
     <div id="pageSlots"></div>
   </div>
 
@@ -93,13 +95,14 @@
 (function () {
   var DB_URL = "https://podcastse-default-rtdb.firebaseio.com";
   var ROOM_ID = "78f48ea742f74d19a3";
-  var PAGE_SLOTS = ["bgm.title","bgm.battle","bgm.pvp","se.encounter","se.uiTap","se.uiDecide","se.uiCancel","se.moveSelect","se.attackNormal","se.attackAttr","se.charge","se.hit","se.hitBig","se.turnStart","se.win","se.lose","se.draw","se.levelUp","se.heal","se.alloc","se.evolution","se.ranking","se.gkStart","se.rankIn"];
+  var PAGE_SLOTS = ["bgm.title","bgm.battle","bgm.pvp","bgm.win","bgm.lose","bgm.draw","se.encounter","se.uiTap","se.uiDecide","se.uiCancel","se.moveSelect","se.attackNormal","se.attackAttr","se.charge","se.hit","se.hitBig","se.turnStart","se.levelUp","se.heal","se.alloc","se.evolution","se.ranking","se.gkStart","se.rankIn"];
   var LABELS = {
     'bgm.title': 'BGM：名鑑・自分のキャラ・ロビー', 'bgm.battle': 'BGM：対戦画面', 'bgm.pvp': 'BGM：PvP対戦画面',
+    'bgm.win': 'BGM：勝利', 'bgm.lose': 'BGM：敗北', 'bgm.draw': 'BGM：引き分け',
     'se.encounter': 'エンカウント演出', 'se.uiTap': 'タップ音', 'se.uiDecide': '決定音', 'se.uiCancel': 'キャンセル音',
     'se.moveSelect': '行動を選んだとき', 'se.attackNormal': '通常攻撃', 'se.attackAttr': '属性攻撃', 'se.charge': '溜める',
-    'se.hit': 'ダメージ（小）', 'se.hitBig': 'ダメージ（大・有利相性）', 'se.turnStart': '自分の手番', 'se.win': '勝利ジングル',
-    'se.lose': '敗北音', 'se.draw': '引き分け', 'se.levelUp': 'レベルアップ', 'se.heal': 'HP回復', 'se.alloc': '振り分け',
+    'se.hit': 'ダメージ（小）', 'se.hitBig': 'ダメージ（大・有利相性）', 'se.turnStart': '自分の手番',
+    'se.levelUp': 'レベルアップ', 'se.heal': 'HP回復', 'se.alloc': '振り分け',
     'se.evolution': '進化ファンファーレ', 'se.ranking': 'ランキング入り',
     'se.gkStart': 'GK挑戦の開始', 'se.rankIn': '金ランク到達'
   };
