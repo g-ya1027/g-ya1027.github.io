@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<!-- spoon-ehon-page v1 -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>📖 絵本の本棚 | Spoon</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; color: #fff; background-color: #0b0821;
+    background-image: radial-gradient(620px 320px at 12% -5%, rgba(255,170,60,.30), rgba(255,170,60,0) 60%), radial-gradient(720px 360px at 92% -10%, rgba(25,191,255,.26), rgba(25,191,255,0) 60%), radial-gradient(560px 520px at 50% 112%, rgba(123,47,247,.32), rgba(123,47,247,0) 62%), radial-gradient(circle, rgba(255,255,255,.5) 1px, rgba(255,255,255,0) 1.7px);
+    background-size: auto, auto, auto, 110px 110px; background-attachment: fixed; min-height: 100vh; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 20px 14px 40px; }
+  .mascot { text-align: center; font-size: 15px; letter-spacing: .25em; color: #ffe1b0; text-shadow: 0 0 10px rgba(255,170,60,.8); }
+  h1.title { text-align: center; margin: 4px 0 0; font-size: 38px; font-weight: 900; letter-spacing: .03em; line-height: 1.25;
+    background: linear-gradient(180deg, #fff6c9 5%, #ffd34d 35%, #ff9d2e 62%, #ffe98a 96%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 3px 0 #7a2c00) drop-shadow(0 8px 16px rgba(0,0,0,.55)); }
+  .sub { text-align: center; font-size: 14px; color: #cfc6ff; line-height: 1.7; margin: 10px 0 16px; }
+  .topRow { display: flex; justify-content: center; gap: 10px; margin-bottom: 14px; }
+  .toolBtn { background: linear-gradient(180deg, #3a2a6e, #241650); color: #ffd76a; border: 2px solid #d9a441; border-radius: 999px; padding: 7px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .liveBanner { display: none; width: 100%; text-align: left; background: linear-gradient(90deg, #7a1f3d, #b3234f); color: #fff; border: 2px solid #ff8fab; border-radius: 14px; padding: 12px 16px; font-size: 16px; font-weight: 800; cursor: pointer; margin-bottom: 14px; }
+  .shelfCard { background: linear-gradient(180deg, #4a3220, #33220f); border: 2px solid #8a6134; border-radius: 16px; padding: 18px 14px 8px; box-shadow: 0 10px 22px rgba(0,0,0,.5); }
+  .shelfRow { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; padding: 0 6px; }
+  .plank { height: 14px; border-radius: 4px; background: linear-gradient(180deg, #a97c46, #7c5527); box-shadow: 0 6px 10px rgba(0,0,0,.45); margin: 4px 0 16px; }
+  .spine { width: 58px; height: 208px; border-radius: 6px 10px 10px 6px; border: none; cursor: pointer; position: relative; color: #fff;
+    box-shadow: inset 6px 0 10px rgba(255,255,255,.18), inset -6px 0 10px rgba(0,0,0,.35), 0 4px 8px rgba(0,0,0,.4);
+    display: flex; align-items: center; justify-content: center; transition: transform .45s cubic-bezier(.2,.9,.3,1.2), box-shadow .45s; }
+  .spine:hover { transform: translateY(-6px); }
+  .spine.pullout { transform: translateY(-26px) scale(1.07) rotate(-2.5deg); box-shadow: 0 18px 26px rgba(0,0,0,.55); z-index: 2; }
+  .spine .t { writing-mode: vertical-rl; font-size: 16px; font-weight: 900; letter-spacing: .08em; max-height: 176px; overflow: hidden; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+  .spine .liveDot { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); background: #ff4f79; color: #fff; font-size: 10px; font-weight: 900; border-radius: 999px; padding: 2px 7px; display: none; }
+  .spine.reading .liveDot { display: block; }
+  .empty { text-align: center; color: #e8d9bd; padding: 22px 6px; font-size: 15px; }
+  /* 本の表示 */
+  #bookView { display: none; }
+  #bookView.open { display: block; animation: bookIn .55s ease; }
+  @keyframes bookIn { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+  .bookCard { background: linear-gradient(180deg, rgba(43,30,96,.94), rgba(20,14,54,.96)); border: 2px solid #d9a441; border-radius: 16px; padding: 16px; box-shadow: 0 10px 22px rgba(0,0,0,.5); }
+  .bookHead { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .bookTitle { font-size: 21px; font-weight: 900; flex: 1; min-width: 0; }
+  .bookAuthor { font-size: 13px; color: #cfc6ff; white-space: nowrap; }
+  .modeBadge { font-size: 12px; font-weight: 900; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  .modeBadge.live { background: #b3234f; color: #fff; }
+  .modeBadge.prev { background: #3a2f6b; color: #e8e2ff; }
+  .stage { position: relative; perspective: 1400px; max-width: 520px; margin: 0 auto; }
+  .pageImg { display: block; width: 100%; border-radius: 10px; border: 2px solid rgba(255,255,255,.25); background: #1a1440; }
+  .sheet { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+  .sheet .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 10px; overflow: hidden; }
+  .sheet .face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sheet .back { transform: rotateY(180deg); }
+  .sheet.flipNext { transform-origin: left center; animation: flipNext .72s ease forwards; }
+  .sheet.flipPrev { transform-origin: right center; animation: flipPrev .72s ease forwards; }
+  @keyframes flipNext { from { transform: rotateY(0deg); } to { transform: rotateY(-180deg); } }
+  @keyframes flipPrev { from { transform: rotateY(0deg); } to { transform: rotateY(180deg); } }
+  .pageText { background: #fff8ea; color: #3a2a18; border-radius: 12px; padding: 16px 18px; margin-top: 14px; font-size: 20px; line-height: 1.85; font-weight: 600; min-height: 84px; white-space: pre-wrap; }
+  .pageMeta { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; gap: 10px; }
+  .pageNum { font-size: 15px; font-weight: 800; color: #ffd76a; }
+  .closeBtn { background: linear-gradient(180deg, #3a2a6e, #241650); color: #ffd76a; border: 2px solid #d9a441; border-radius: 999px; padding: 7px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .previewBox { margin-top: 14px; }
+  .previewBox .cap { font-size: 13px; font-weight: 800; color: #ffd76a; margin: 10px 0 6px; }
+  .note { font-size: 13px; color: #cfc6ff; line-height: 1.7; margin-top: 12px; }
+  .foot { text-align: center; color: #9d92d6; font-size: 12px; margin-top: 16px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mascot">📚 SPOON 📚</div>
+  <h1 class="title">絵本の本棚</h1>
+  <p class="sub">朗読枠のときは、DJ と同じページがここに開きます。<br>ふだんは背表紙を選ぶと、表紙と最初のページが見られます。</p>
+  <div class="topRow"><button class="toolBtn" id="soundBtn" type="button">🔊 音あり</button><a class="toolBtn" href="ehon-idea.html" style="text-decoration:none">💡 題材アイデアを送る</a></div>
+  <button class="liveBanner" id="liveBanner" type="button"></button>
+  <div class="shelfCard" id="shelfCard">
+    <div class="shelfRow" id="shelfRow"></div>
+    <div class="plank"></div>
+    <div class="empty" id="shelfEmpty" style="display:none">本棚はまだ空っぽです</div>
+  </div>
+  <div id="bookView">
+    <div class="bookCard">
+      <div class="bookHead">
+        <span class="bookTitle" id="bookTitle"></span>
+        <span class="bookAuthor" id="bookAuthor"></span>
+        <span class="modeBadge prev" id="modeBadge">プレビュー</span>
+      </div>
+      <div id="liveArea">
+        <div class="stage" id="stage">
+          <img class="pageImg" id="pageImg" alt="絵本のページ">
+        </div>
+        <div class="pageText" id="pageText"></div>
+        <div class="pageMeta">
+          <span class="pageNum" id="pageNum"></span>
+          <button class="closeBtn" id="closeBtn" type="button">本棚にもどる</button>
+        </div>
+      </div>
+      <div id="previewArea" style="display:none">
+        <div class="previewBox">
+          <div class="cap">表紙</div>
+          <img class="pageImg" id="pvCover" alt="表紙">
+          <div class="pageText" id="pvCoverText"></div>
+          <div class="cap">最初のページ</div>
+          <img class="pageImg" id="pvFirst" alt="最初のページ">
+          <div class="pageText" id="pvFirstText"></div>
+        </div>
+        <p class="note">プレビューで見られるのは表紙と最初のページだけです。朗読が始まると、DJ と同じページが自動で開きます。</p>
+        <div class="pageMeta"><span></span><button class="closeBtn" id="closeBtn2" type="button">本棚にもどる</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">ページ捲りの音は、上の「音あり／音なし」で切り替えられます</div>
+</div>
+<audio id="turnSe" src="ehon/page-turn.mp3" preload="auto"></audio>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+  var DB_URL = "https://podcastse-default-rtdb.firebaseio.com";
+  var ROOM_ID = "78f48ea742f74d19a3";
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var books = [];
+  var booksById = {};
+  var live = { status: 'idle', bookId: null, page: 0, seq: -1 };
+  var view = { mode: 'shelf', bookId: null, page: 0 }; // mode: shelf | preview | live
+  var flipping = false;
+  var soundOn = true;
+  try { soundOn = localStorage.getItem('ehonSound') !== '0'; } catch (e) {}
+  var soundBtn = document.getElementById('soundBtn');
+  function renderSoundBtn() { soundBtn.textContent = soundOn ? '🔊 音あり' : '🔇 音なし'; }
+  renderSoundBtn();
+  soundBtn.onclick = function () {
+    soundOn = !soundOn;
+    try { localStorage.setItem('ehonSound', soundOn ? '1' : '0'); } catch (e) {}
+    renderSoundBtn();
+    if (soundOn) playSe();
+  };
+  var seUnlocked = false;
+  document.addEventListener('pointerdown', function () {
+    if (seUnlocked) return;
+    seUnlocked = true;
+    var a = document.getElementById('turnSe');
+    if (a) { try { var p = a.play(); if (p && p.catch) p.then(function () { a.pause(); a.currentTime = 0; }).catch(function () {}); } catch (e) {} }
+  }, { once: false });
+  function playSe() {
+    if (!soundOn) return;
+    var a = document.getElementById('turnSe');
+    if (!a) return;
+    try { a.currentTime = 0; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
+  function bookOf(id) { return booksById[id] || null; }
+  function renderShelf() {
+    var row = document.getElementById('shelfRow');
+    document.getElementById('shelfEmpty').style.display = books.length ? 'none' : 'block';
+    row.innerHTML = books.map(function (b) {
+      var liveMark = live.status === 'reading' && live.bookId === b.id ? '<span class="liveDot">朗読中</span>' : '';
+      return '<button type="button" class="spine' + (live.status === 'reading' && live.bookId === b.id ? ' reading' : '') + '" data-book="' + esc(b.id) + '" style="background:' + esc(b.color || '#2b4a8f') + '">' + liveMark + '<span class="t">' + esc(b.title) + '</span></button>';
+    }).join('');
+    Array.prototype.forEach.call(row.querySelectorAll('.spine'), function (sp) {
+      sp.onclick = function () { onSpine(sp.getAttribute('data-book'), sp); };
+    });
+    var banner = document.getElementById('liveBanner');
+    if (live.status === 'reading' && bookOf(live.bookId)) {
+      banner.style.display = 'block';
+      banner.textContent = '📖 朗読中: 「' + bookOf(live.bookId).title + '」（' + (live.page + 1) + 'ページ）— タップで開く';
+    } else {
+      banner.style.display = 'none';
+    }
+  }
+  function onSpine(id, el) {
+    if (live.status === 'reading' && live.bookId === id) { openLive(id, live.page, false); return; }
+    if (el) {
+      el.classList.add('pullout');
+      setTimeout(function () { el.classList.remove('pullout'); openPreview(id); }, 460);
+    } else {
+      openPreview(id);
+    }
+  }
+  function setHead(b, liveMode) {
+    document.getElementById('bookTitle').textContent = b.title;
+    document.getElementById('bookAuthor').textContent = b.author ? '作: ' + b.author : '';
+    var badge = document.getElementById('modeBadge');
+    badge.textContent = liveMode ? '朗読中' : 'プレビュー';
+    badge.className = 'modeBadge ' + (liveMode ? 'live' : 'prev');
+  }
+  function showBook() {
+    document.getElementById('bookView').classList.add('open');
+    document.getElementById('shelfCard').style.display = 'none';
+  }
+  function openPreview(id) {
+    var b = bookOf(id);
+    if (!b || !b.pages.length) return;
+    view = { mode: 'preview', bookId: id, page: 0 };
+    setHead(b, false);
+    document.getElementById('liveArea').style.display = 'none';
+    document.getElementById('previewArea').style.display = 'block';
+    document.getElementById('pvCover').src = b.pages[0].image;
+    document.getElementById('pvCoverText').textContent = b.pages[0].text || '';
+    if (b.pages.length > 1) {
+      document.getElementById('pvFirst').src = b.pages[1].image;
+      document.getElementById('pvFirstText').textContent = b.pages[1].text || '';
+      document.getElementById('pvFirst').style.display = 'block';
+    } else {
+      document.getElementById('pvFirst').style.display = 'none';
+      document.getElementById('pvFirstText').textContent = '';
+    }
+    showBook();
+  }
+  function setPage(b, page, animateFrom) {
+    var img = document.getElementById('pageImg');
+    img.src = b.pages[page].image;
+    document.getElementById('pageText').textContent = b.pages[page].text || '';
+    document.getElementById('pageNum').textContent = (page + 1) + ' / ' + b.pages.length + ' ページ';
+    view.page = page;
+  }
+  function openLive(id, page, animate) {
+    var b = bookOf(id);
+    if (!b || !b.pages.length) return;
+    var sameBook = view.mode === 'live' && view.bookId === id;
+    view = { mode: 'live', bookId: id, page: view.page };
+    setHead(b, true);
+    document.getElementById('previewArea').style.display = 'none';
+    document.getElementById('liveArea').style.display = 'block';
+    showBook();
+    if (!sameBook || !animate) { setPage(b, page, null); return; }
+    flipTo(b, page);
+  }
+  function flipTo(b, target) {
+    if (target === view.page) return;
+    var stage = document.getElementById('stage');
+    var base = document.getElementById('pageImg');
+    if (flipping || !stage || !base) { setPage(b, target, null); return; }
+    flipping = true;
+    var dirNext = target > view.page;
+    var sheet = document.createElement('div');
+    sheet.className = 'sheet ' + (dirNext ? 'flipNext' : 'flipPrev');
+    var front = document.createElement('div');
+    front.className = 'face front';
+    front.innerHTML = '<img src="' + esc(b.pages[view.page].image) + '" alt="">';
+    var back = document.createElement('div');
+    back.className = 'face back';
+    back.innerHTML = '<img src="' + esc(b.pages[target].image) + '" alt="">';
+    sheet.appendChild(front);
+    sheet.appendChild(back);
+    stage.appendChild(sheet);
+    playSe();
+    // 捲り終わる少し前に下のページを新しいページへ差し替える（裏面と一致させる）
+    setTimeout(function () { setPage(b, target, null); }, dirNext ? 690 : 690);
+    setTimeout(function () { if (sheet.parentNode) sheet.parentNode.removeChild(sheet); flipping = false; }, 760);
+  }
+  function closeBook() {
+    view = { mode: 'shelf', bookId: null, page: 0 };
+    document.getElementById('bookView').classList.remove('open');
+    document.getElementById('shelfCard').style.display = 'block';
+  }
+  document.getElementById('closeBtn').onclick = closeBook;
+  document.getElementById('closeBtn2').onclick = closeBook;
+  document.getElementById('liveBanner').onclick = function () {
+    if (live.status === 'reading') openLive(live.bookId, live.page, false);
+  };
+  function applyState(s) {
+    if (!s || typeof s !== 'object') return;
+    var next = {
+      status: s.status === 'reading' ? 'reading' : 'idle',
+      bookId: typeof s.bookId === 'string' ? s.bookId : null,
+      page: Math.max(0, Math.floor(Number(s.page) || 0)),
+      seq: Number(s.seq) || 0,
+    };
+    var changed = next.status !== live.status || next.bookId !== live.bookId || next.page !== live.page;
+    live = next;
+    renderShelf();
+    if (!changed) return;
+    if (live.status === 'reading' && bookOf(live.bookId)) {
+      // プレビュー中・本棚表示中でも、朗読が始まったら自動でその本へ切り替える
+      if (view.mode === 'live' && view.bookId === live.bookId) flipTo(bookOf(live.bookId), live.page);
+      else openLive(live.bookId, live.page, false);
+    } else if (live.status === 'idle' && view.mode === 'live') {
+      closeBook();
+    }
+  }
+  var fbLive = false;
+  function pollState() {
+    if (fbLive) return;
+    fetch('ehon-state.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!fbLive && j) applyState(j);
+    }).catch(function () {});
+  }
+  function startFirebase() {
+    if (!DB_URL || !ROOM_ID) return;
+    try {
+      if (!window.firebase || !window.firebase.database) return;
+      if (!window.firebase.apps || !window.firebase.apps.length) window.firebase.initializeApp({ databaseURL: DB_URL });
+      window.firebase.database().ref('rooms/' + ROOM_ID + '/ehonState').on('value', function (snap) {
+        var v = snap.val();
+        if (!v) return;
+        fbLive = true;
+        applyState(v);
+      }, function () {});
+    } catch (e) {}
+  }
+  function loadBooks() {
+    fetch('ehon.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      books = (j && Array.isArray(j.books)) ? j.books : [];
+      booksById = {};
+      books.forEach(function (b) { booksById[b.id] = b; });
+      renderShelf();
+      // すでに朗読が始まっていたら（本の目録より先に状態が来た場合）開き直す
+      if (live.status === 'reading' && bookOf(live.bookId) && view.mode !== 'live') openLive(live.bookId, live.page, false);
+    }).catch(function () {
+      document.getElementById('shelfEmpty').style.display = 'block';
+      document.getElementById('shelfEmpty').textContent = '本の目録を読み込めませんでした';
+    });
+  }
+  loadBooks();
+  startFirebase();
+  pollState();
+  setInterval(pollState, 3000);
+</script>
+</body>
+</html>
