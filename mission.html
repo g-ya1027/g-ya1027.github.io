@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- spoon-mission-page v1 -->
+<!-- growth-sig: 4bs6xr -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🌱 育成ミッション | Spoon</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; color: #fff; background-color: #0b0821;
+    background-image: radial-gradient(620px 320px at 12% -5%, rgba(63,224,127,.30), rgba(63,224,127,0) 60%), radial-gradient(720px 360px at 92% -10%, rgba(25,191,255,.28), rgba(25,191,255,0) 60%), radial-gradient(560px 520px at 50% 112%, rgba(123,47,247,.34), rgba(123,47,247,0) 62%), radial-gradient(circle, rgba(255,255,255,.5) 1px, rgba(255,255,255,0) 1.7px);
+    background-size: auto, auto, auto, 110px 110px; background-attachment: fixed; min-height: 100vh; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 20px 14px 40px; }
+  .mascot { text-align: center; font-size: 15px; letter-spacing: .25em; color: #c9f7d4; text-shadow: 0 0 10px rgba(63,224,127,.8); }
+  h1.title { text-align: center; margin: 4px 0 0; font-size: 36px; font-weight: 900; letter-spacing: .03em; line-height: 1.25;
+    background: linear-gradient(180deg, #eaffea 5%, #9df0ae 40%, #3fe07f 70%, #d8ffd9 96%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 3px 0 #0d5c2e) drop-shadow(0 8px 16px rgba(0,0,0,.55)); }
+  .sub { text-align: center; font-size: 14px; color: #cfc6ff; line-height: 1.7; margin: 10px 0 18px; }
+  .card { background: linear-gradient(180deg, rgba(43,30,96,.92), rgba(20,14,54,.95)); border: 2px solid #3fe07f; border-radius: 16px; padding: 16px; margin: 0 0 14px; box-shadow: 0 8px 18px rgba(0,0,0,.45); }
+  .card h2 { margin: 0 0 10px; font-size: 19px; font-weight: 900; }
+  .stageImgWrap { text-align: center; }
+  .stageImg { width: 100%; max-width: 420px; border-radius: 14px; border: 2px solid rgba(255,255,255,.25); }
+  .stageName { text-align: center; font-size: 24px; font-weight: 900; margin-top: 10px; }
+  .totalPt { text-align: center; font-size: 17px; color: #ffe98a; font-weight: 700; margin-top: 4px; }
+  .barOuter { background: rgba(255,255,255,.14); border-radius: 999px; height: 16px; overflow: hidden; margin: 12px 0 6px; }
+  .barInner { background: linear-gradient(90deg, #3fe07f, #b6ff5e); height: 100%; border-radius: 999px; }
+  .barNote { text-align: center; font-size: 13px; color: #cfc6ff; }
+  .dots { display: flex; justify-content: space-between; margin-top: 12px; gap: 4px; }
+  .dot { flex: 1; text-align: center; font-size: 11px; color: #9d92d6; }
+  .dot .ball { display: block; width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,.18); margin: 0 auto 4px; }
+  .dot.done { color: #fff; font-weight: 700; }
+  .dot.done .ball { background: #3fe07f; box-shadow: 0 0 8px rgba(63,224,127,.9); }
+  .radarWrap { text-align: center; }
+  .legend { margin: 8px 0 0; padding: 0; list-style: none; }
+  .legend li { display: flex; justify-content: space-between; padding: 4px 2px; border-bottom: 1px dashed rgba(255,255,255,.12); font-size: 14px; }
+  .attrChip { display: inline-block; min-width: 2em; text-align: center; border-radius: 999px; padding: 0 8px; color: #101010; font-weight: 900; }
+  table.rank { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.rank td, table.rank th { padding: 6px 4px; border-bottom: 1px dashed rgba(255,255,255,.12); text-align: left; }
+  table.rank td.pt, table.rank th.pt { text-align: right; font-weight: 700; color: #ffe98a; white-space: nowrap; }
+  .titleBadge { display: inline-block; background: linear-gradient(180deg, #ffe98a, #ffb52e); color: #5c2e00; font-weight: 900; border-radius: 999px; padding: 1px 10px; font-size: 13px; margin-left: 6px; }
+  .resultName { text-align: center; font-size: 30px; font-weight: 900; margin: 6px 0 2px; }
+  .resultWord { text-align: center; font-size: 17px; color: #ffe98a; margin: 0 0 8px; }
+  .note { font-size: 13px; color: #cfc6ff; line-height: 1.7; }
+  .foot { text-align: center; color: #9d92d6; font-size: 12px; margin-top: 8px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mascot">🌱 SPOON 🌱</div>
+  <h1 class="title">みんなで育てる木</h1>
+  <p class="sub">配信でのコメント・ハート・スプーン・来場・滞在がポイントになって、<br>みんなの力で少しずつ育っていきます。</p>
+<div class="card"><h2>🌱 育成ミッション</h2><p class="note">現在、開催中のミッションはありません。次のミッションをお楽しみに！</p></div>
+  <div class="foot">ページは配信の合間に自動で更新されます。開き直すと最新の様子が見られます</div>
+</div>
+</body>
+</html>
