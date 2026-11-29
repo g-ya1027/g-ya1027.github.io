@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-ehon-page v7 -->
+<!-- spoon-ehon-page v8 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -91,13 +91,44 @@
   .spineV145c { width: 41px; width: 6.6cqw; height: 88px; height: 14.6cqw; }
   .spine:hover { transform: translateY(-3px); }
   .spine.pullout { transform: translateY(-9%) scale(1.06) rotate(-2deg); box-shadow: 0 14px 20px rgba(25,14,4,.55); z-index: 3; }
-  /* 背表紙のタイトルは明朝系セリフ体＋金色で、革装丁の箔押しらしく見せる
-     （game144 の書体指定を継承。外部フォントは読み込まず端末の標準フォントで
-     表現する）。切り出し画像の紋様の上でも読めるよう、タイトルの後ろにだけ
-     薄い暗色の帯を敷く */
-  .spine .t { writing-mode: vertical-rl; font-family: 'Zen Old Mincho', "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", serif; font-size: 10px; font-size: 1cqw; font-weight: 700; letter-spacing: .05em; max-height: 95%; overflow: hidden; color: #f2ddab; background: rgba(26,15,5,.48); padding: .7cqw .15cqw; border-radius: 3px; text-shadow: 0 1px 3px rgba(0,0,0,.85); line-height: 1.25; }
-  /* game146: 長い題名（表示12文字以上）は一段小さい字にして1列に収める */
-  .spine .t.long146 { font-size: 7px; font-size: .74cqw; }
+  /* game147: 選択できる実本の目印として、背表紙の縁取りをほのかに光らせる。
+     金の細い縁光＋柔らかいグローで、絵の中の飾り本と区別できる程度に留める
+     （派手にしない）。ゆっくり明滅させ、ホバー／フォーカス／選択中は少し強める */
+  .spine::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+    border: 1px solid rgba(255, 216, 140, .55);
+    box-shadow: 0 0 7px rgba(255, 203, 105, .45), inset 0 0 7px rgba(255, 216, 140, .28);
+    animation: spineGlow147 3.4s ease-in-out infinite alternate; }
+  @keyframes spineGlow147 { from { opacity: .5; } to { opacity: .95; } }
+  .spine:hover::after, .spine:focus-visible::after, .spine.sel147::after { animation: none; opacity: 1;
+    border-color: rgba(255, 226, 160, .92);
+    box-shadow: 0 0 11px rgba(255, 203, 105, .7), inset 0 0 9px rgba(255, 216, 140, .4); }
+  @media (prefers-reduced-motion: reduce) { .spine::after { animation: none; } }
+  .spine:hover, .spine.sel147 { z-index: 4; }
+  /* game147: タイトルは背表紙に直書きせず、本の下部のツールチップに収納する。
+     背表紙の下端あたり（棚板に重なる位置）に、濃色の下地＋金の明朝で全文を
+     横書き表示する。通常は隠れていて、ホバー／キーボードフォーカス／タッチの
+     選択中（.sel147）だけ現れる */
+  .spineTip147 { --tipX147: -50%; position: absolute; left: 50%; top: calc(100% - 5px); transform: translate(var(--tipX147), 4px); z-index: 5;
+    width: max-content; max-width: 46cqw; white-space: normal; text-align: center;
+    font-family: 'Zen Old Mincho', "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+    font-size: 12px; font-size: clamp(11px, 2.6cqw, 16px); font-weight: 700; line-height: 1.5; letter-spacing: .04em;
+    color: #f2ddab; background: linear-gradient(180deg, rgba(46,29,12,.96), rgba(30,18,7,.96));
+    border: 1px solid rgba(233,207,154,.75); border-radius: 8px; padding: 7px 12px;
+    box-shadow: 0 8px 16px rgba(20,10,2,.5);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity .22s ease, transform .22s ease, visibility .22s; }
+  .spineTip147::before { content: ''; position: absolute; left: 50%; top: -5px; width: 9px; height: 9px;
+    transform: translateX(-50%) rotate(45deg); background: rgba(46,29,12,.96);
+    border-left: 1px solid rgba(233,207,154,.75); border-top: 1px solid rgba(233,207,154,.75); }
+  .spine:hover .spineTip147, .spine:focus .spineTip147, .spine:focus-visible .spineTip147, .spine.sel147 .spineTip147 {
+    opacity: 1; visibility: visible; transform: translate(var(--tipX147), 0); }
+  /* 左寄りの本は、長い題名のツールチップが場面の左端で切れないよう寄せを
+     弱める（1冊目は背表紙の左端基準、2冊目は少しだけ左寄り）。吹き出しの
+     三角も本の中心に合わせてずらす */
+  .shelfSpines145 .spine:first-child .spineTip147 { left: -6px; --tipX147: 0%; }
+  .shelfSpines145 .spine:first-child .spineTip147::before { left: 34px; }
+  .shelfSpines145 .spine:nth-child(2) .spineTip147 { --tipX147: -36%; }
+  .shelfSpines145 .spine:nth-child(2) .spineTip147::before { left: 36%; }
   .spine .liveDot { position: absolute; top: 3px; left: 50%; transform: translateX(-50%); background: #ff4f79; color: #fff; font-size: 10px; font-weight: 900; border-radius: 999px; padding: 2px 7px; display: none; white-space: nowrap; z-index: 2; line-height: 1.4; }
   .spine.reading .liveDot { display: block; }
   .empty { position: absolute; left: 50%; top: 41%; transform: translate(-50%, -50%); z-index: 3; text-align: center; white-space: nowrap;
@@ -407,37 +438,58 @@
   }
   // game145: 本棚は確定イラストの場面の上に、実在の本を中段の棚へ重ねて描く。
   // 背表紙は CSS の汎用デザインではなく、場面イラストの中段から切り出した
-  // 実際の背表紙画像（spine-1..3.webp）を使い、タイトルだけを金の明朝体・
-  // 縦書きで重ねる。3冊はそれぞれ別の切り出しを使う。表示は当面
-  // SHELF_MAX_BOOKS145（サーバ側の EHON_SHELF_MAX_BOOKS145 と同じ値）までで、
-  // 4冊目以降は並べない（蔵書が増えたら定数と並び位置を広げる）
+  // 実際の背表紙画像（spine-1..3.webp）をそのまま使う。3冊はそれぞれ別の
+  // 切り出しを使う。表示は当面 SHELF_MAX_BOOKS145（サーバ側の
+  // EHON_SHELF_MAX_BOOKS145 と同じ値）までで、4冊目以降は並べない
+  // （蔵書が増えたら定数と並び位置を広げる）
+  // game147: 背表紙へのタイトル直書きは廃止した。タイトルは本の下部に出る
+  // ツールチップ（.spineTip147）に全文を収納し、通常は隠れている。表示の
+  // きっかけは CSS のホバー／フォーカスと、タッチ端末での選択中クラス
+  // （.sel147）。選択できる実本は縁取りの淡いグロー（.spine::after）で示す
   var SHELF_MAX_BOOKS145 = 3;
   var SHELF_SPINE_SRCS145 = ["ehon/spine-1.webp","ehon/spine-2.webp","ehon/spine-3.webp"];
   var SHELF_SPINE_CLASSES145 = ['spineV145a', 'spineV145b', 'spineV145c'];
-  // game146: 背表紙のタイトルは縦書き1列に収める。15文字を超える題名は
-  // 背表紙の表示だけ末尾を「…」で切り、12文字以上は小さい字のクラス
-  // （long146）を付ける。フルタイトルは title 属性と aria-label に残す
-  function spineTitle146(title) {
-    var t = String(title == null ? '' : title);
-    return t.length > 15 ? t.slice(0, 14) + '…' : t;
-  }
   function spineHtml145(b, i) {
     var reading = live.status === 'reading' && live.bookId === b.id;
     var liveMark = reading ? '<span class="liveDot">朗読中</span>' : '';
     var src = SHELF_SPINE_SRCS145[i % SHELF_SPINE_SRCS145.length];
     var cls = SHELF_SPINE_CLASSES145[i % SHELF_SPINE_CLASSES145.length];
-    var disp146 = spineTitle146(b.title);
-    var tOpen146 = disp146.length >= 12 ? '<span class="t long146">' : '<span class="t">';
-    return '<button type="button" class="spine ' + cls + (reading ? ' reading' : '') + '" data-book="' + esc(b.id) + '" title="' + esc(b.title) + '" aria-label="' + esc(b.title) + '" style="background-image:url(' + src + ')">' + liveMark + tOpen146 + esc(disp146) + '</span></button>';
+    return '<button type="button" class="spine ' + cls + (reading ? ' reading' : '') + '" data-book="' + esc(b.id) + '" aria-label="' + esc(b.title) + '" style="background-image:url(' + src + ')">' + liveMark + '<span class="spineTip147" aria-hidden="true">' + esc(b.title) + '</span></button>';
   }
+  // game147: タッチ端末での「選択中」の本（ツールチップ表示中）。直近の
+  // ポインタ種別も覚えておき、タップとマウスクリックを区別する
+  var selectedBook147 = null;
+  var lastPointer147 = '';
+  document.addEventListener('pointerdown', function (e) {
+    if (e && e.pointerType) lastPointer147 = e.pointerType;
+  }, true);
+  function clearSpineSel147() {
+    selectedBook147 = null;
+    Array.prototype.forEach.call(document.querySelectorAll('.spine.sel147'), function (sp) { sp.classList.remove('sel147'); });
+  }
+  // 本以外の場所をタップ／クリックしたら選択（ツールチップ）を解除する
+  document.addEventListener('click', function (e) {
+    if (!e.target || !e.target.closest || !e.target.closest('.spine')) clearSpineSel147();
+  });
+  // game147: 本棚の再構築は「並ぶ本と朗読中の印」が変わったときだけにする。
+  // 状態ポーリング（1秒間隔）のたびに作り直すと、キーボードフォーカスや
+  // タッチの選択（ツールチップ表示）が消えてしまうため。再構築した場合は
+  // 選択中の本の印を引き継ぐ（対象の本が棚から消えていたら選択を解除する）
+  var shelfSig147 = '';
   function renderShelf() {
     var box = document.getElementById('shelfSpines');
     document.getElementById('shelfEmpty').style.display = books.length ? 'none' : 'block';
     var shown = books.slice(0, SHELF_MAX_BOOKS145);
-    box.innerHTML = shown.map(function (b, i) { return spineHtml145(b, i); }).join('');
-    Array.prototype.forEach.call(box.querySelectorAll('.spine'), function (sp) {
-      sp.onclick = function () { onSpine(sp.getAttribute('data-book'), sp); };
-    });
+    var sig147 = shown.map(function (b) { return b.id + ':' + ((live.status === 'reading' && live.bookId === b.id) ? '1' : '0'); }).join('|');
+    if (sig147 !== shelfSig147) {
+      shelfSig147 = sig147;
+      box.innerHTML = shown.map(function (b, i) { return spineHtml145(b, i); }).join('');
+      Array.prototype.forEach.call(box.querySelectorAll('.spine'), function (sp) {
+        sp.onclick = function (ev) { onSpine(sp.getAttribute('data-book'), sp, ev); };
+        if (selectedBook147 && sp.getAttribute('data-book') === selectedBook147) sp.classList.add('sel147');
+      });
+      if (selectedBook147 && !box.querySelector('.spine.sel147')) selectedBook147 = null;
+    }
     var banner = document.getElementById('liveBanner');
     if (live.status === 'reading' && bookOf(live.bookId)) {
       banner.style.display = 'block';
@@ -446,8 +498,22 @@
       banner.style.display = 'none';
     }
   }
-  function onSpine(id, el) {
-    if (live.status === 'reading' && live.bookId === id) { openLive(id, live.page, false); return; }
+  function onSpine(id, el, ev) {
+    if (live.status === 'reading' && live.bookId === id) { clearSpineSel147(); openLive(id, live.page, false); return; }
+    // game147: タッチ操作では1回目のタップは選択＋ツールチップ表示だけにし、
+    // 2回目のタップで従来どおり引き出し→プレビューを開く。マウス操作では
+    // ホバーでツールチップが出るので、クリックは従来どおり1回で開く。
+    // キーボード操作（detail 0 のクリック）もそのまま開く
+    var touch147 = lastPointer147 ? (lastPointer147 === 'touch' || lastPointer147 === 'pen')
+      : !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    var keyboard147 = !!ev && ev.detail === 0;
+    if (touch147 && !keyboard147 && selectedBook147 !== id) {
+      clearSpineSel147();
+      selectedBook147 = id;
+      if (el) el.classList.add('sel147');
+      return;
+    }
+    clearSpineSel147();
     if (el) {
       el.classList.add('pullout');
       setTimeout(function () { el.classList.remove('pullout'); openPreview(id); }, 460);
