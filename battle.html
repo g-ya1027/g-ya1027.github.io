@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-battle-page v32 -->
+<!-- spoon-battle-page v33 -->
 <!-- ultvideos:31c39a7f6458cd76|ultvoices:1b711c794e696001|ultbgms:1b711c794e696001|trialroster:8865edd7b6fe1931 -->
 <html lang="ja">
 <head>
@@ -319,15 +319,10 @@
   // 独立の入口で、?test=1 と同時指定された場合は test を優先し、お試しは無効化する
   var TRIAL_MODE = !TEST_MODE && params.get('trial') === '1';
   // __TRIAL93_END__
-  // game132: リスナー用トライアル（?trial=1&guest=1）: ポータルから入る公開版。
-  // 選べるリスナーキャラはカットイン動画つきのキャラだけに絞り、相手プールは
-  // 従来のお試しと同じ NPC_MOBS のみ（GK の隠しキャラはプールに存在しない）。
-  // DJ 本人用の ?trial=1（guest なし）は従来どおり全 roster が選べる
-  var GUEST_MODE132 = TRIAL_MODE && params.get('guest') === '1';
-  function trialRosterForMode132() {
-    if (!GUEST_MODE132) return TRIAL_ROSTER127;
-    return TRIAL_ROSTER127.filter(function (r) { return r && ULT_VIDEO_MAP[r.tokenHash]; });
-  }
+  // game135: トライアルは一本化（2026-11-29）。game132 の guest モード
+  // （?trial=1&guest=1 で選べるキャラを動画つきだけに絞る）は廃止し、?trial=1 では
+  // 常に全 roster が選べる。guest=1 が付いた古いリンクから来ても無視して通常の
+  // トライアルとして動く。相手プールは NPC_MOBS のみ（GK の隠しキャラは出ない）
   var myHash = null;
   var data = null;
   var view = 'roster';
@@ -2437,8 +2432,8 @@
     // game127: ?trial=1 のときは、リスナーキャラを選んで試せる。
     // 実パラメータで戦い、属性技は習得済みとして BP 消費なしで使える（記録は残らない）
     // game129: 属性待ちのキャラは初期案の属性で試せる（選択肢に「属性待ち・初期案：X」と出す）
-    // game132: guest（リスナー用トライアル）では動画つきキャラだけに絞る
-    var roster132 = trialRosterForMode132();
+    // game135: トライアル一本化により常に全 roster（game132 の guest 絞り込みは廃止）
+    var roster132 = TRIAL_ROSTER127;
     if (TRIAL_MODE && roster132.length) {
       html += '<div class="trialCharBox127"><div class="ptitle" style="font-size:15px;">⚔️ リスナーキャラで試す</div>'
         + '<div class="note">実際のキャラの強さで模擬戦できます。属性待ちの人は初期案の属性で試せます。必殺技カットイン動画（🎬）やボイスSE（🔊）、カットインBGM（🎵）の「アタリ」確認用です。</div>'
