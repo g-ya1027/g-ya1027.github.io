@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T16:25:10.541Z",
+  "updatedAt": "2026-11-29T15:00:13.346Z",
   "live": false,
   "gkEnabled": true,
   "gkTiers": [
@@ -27,7 +27,7 @@
   },
   "illustWeeklyCap": 5,
   "illustWeeklyCapPerUser": 1,
-  "illustWeekDoneAll": 2,
+  "illustWeekDoneAll": 0,
   "people": [
     {
       "tokenHash": "a4a3d479ae7142a3a2bc8f18389ec12e05bcb0235a5a9ec37f4306c5e352352c",
@@ -501,7 +501,7 @@
           "status": "done"
         }
       ],
-      "illustWeekDone": 1,
+      "illustWeekDone": 0,
       "skill": {
         "learned": false,
         "name": null,
@@ -1206,7 +1206,7 @@
           "status": "done"
         }
       ],
-      "illustWeekDone": 1,
+      "illustWeekDone": 0,
       "skill": {
         "learned": false,
         "name": null,
