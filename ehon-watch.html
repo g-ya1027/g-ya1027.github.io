@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!-- spoon-ehon-watch-page v1 -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>朗読・上演（視聴）</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; font-family: -apple-system, "Hiragino Sans", sans-serif; background: #14161a; color: #f2f3f5; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .sub { color: #9aa3ad; font-size: 13px; margin-bottom: 14px; line-height: 1.7; }
+  video { width: 100%; background: #000; border-radius: 12px; display: block; }
+  .stage { position: relative; }
+  #playBtn { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.45); border: 0; border-radius: 12px; color: #fff; font-size: 20px; font-weight: 700; cursor: pointer; }
+  .row { display: flex; gap: 8px; flex-wrap: nowrap; margin: 12px 0; }
+  button { flex: 1; white-space: nowrap; font-size: 15px; font-weight: 600; padding: 12px 6px; border: 0; border-radius: 10px; background: #2f6fed; color: #fff; cursor: pointer; }
+  button.sub2 { background: #3a3f46; }
+  button:disabled { opacity: .45; cursor: default; }
+  .card { background: #1d2026; border: 1px solid #2c3038; border-radius: 12px; padding: 12px; margin: 12px 0; }
+  .url { font-size: 12px; word-break: break-all; color: #9fd0ff; text-align: center; margin-top: 6px; }
+  #lkLog, #status { font-size: 13px; color: #c8cdd4; white-space: pre-wrap; line-height: 1.7; }
+  .note { color: #9aa3ad; font-size: 12px; text-align: center; margin-top: 5px; line-height: 1.7; }
+  .steps { background: #1d2026; border: 1px solid #3a3f46; border-radius: 10px; padding: 8px 10px; font-size: 12.5px; line-height: 1.7; color: #c9d1d9; margin-bottom: 10px; }
+  .ok { color: #7ee2a0; } .ng { color: #ff9c9c; }
+</style>
+</head>
+<body>
+<h1>📖 朗読・上演（視聴）</h1>
+
+<div class="steps">①映像が出たら「浮かせる」をタップ → ②Spoon アプリに戻ると、映像が浮いたままコメントできます。<br>iPhoneは全画面にしてから PiP アイコンをタップしてください。</div>
+
+<div class="stage">
+  <video id="video" autoplay playsinline></video>
+  <button id="playBtn" type="button">▶ 再生する</button>
+</div>
+
+<div class="row">
+  <button class="act" id="btnPip" type="button" style="flex:1">⛶ 浮かせる（PiP）</button>
+  <button class="act sub2" id="btnRetry" type="button" style="flex:1">再接続</button>
+</div>
+<div id="pipNote" class="note" style="display:none"></div>
+
+<div id="status">接続しています…</div>
+
+<script src="ehon/livekit-client.umd.js"></script>
+<script>
+(function () {
+  'use strict';
+  var DB_URL = "https://podcastse-default-rtdb.firebaseio.com";
+  var ROOM_ID = "78f48ea742f74d19a3";
+  var NODE_URL149 = DB_URL + '/rooms/' + ROOM_ID + '/ehonLivekit.json';
+  var $ = function (id) { return document.getElementById(id); };
+  var video = $('video');
+  var statusEl = $('status');
+  function setStatus(msg, cls) { statusEl.innerHTML = ''; var d = document.createElement('div'); if (cls) d.className = cls; d.textContent = msg; statusEl.appendChild(d); }
+
+  function fetchNode149() {
+    return fetch(NODE_URL149 + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+
+  var room149 = null;
+  var gotTrack149 = false;
+
+  function connect149() {
+    if (!window.LivekitClient) { setStatus('LiveKit SDK を読み込めませんでした。ページを再読み込みしてください。', 'ng'); return; }
+    if (room149) { try { room149.disconnect(); } catch (e) {} room149 = null; }
+    gotTrack149 = false;
+    setStatus('接続しています…');
+    fetchNode149().then(function (node) {
+      if (!node || !node.configured || !node.url || !node.viewers || !node.viewers.length) {
+        setStatus('SFU未設定のため、まだ見られません。DJ 側の設定が終わるまでお待ちください。', 'ng');
+        return;
+      }
+      // 視聴者トークンの束から1つを選んで使います（identity の重複で先客が
+      // 切られないよう、bot が identity の異なるトークンを複数用意しています）
+      var entry = node.viewers[Math.floor(Math.random() * node.viewers.length)];
+      var LK = window.LivekitClient;
+      var room = new LK.Room({ adaptiveStream: true, dynacast: false });
+      room149 = room;
+      room.on(LK.RoomEvent.TrackSubscribed, function (track) {
+        if (track && (track.kind === 'video' || (LK.Track && track.kind === LK.Track.Kind.Video))) {
+          gotTrack149 = true;
+          track.attach(video);
+          setStatus('映像が届きました。', 'ok');
+          var p = video.play();
+          if (p && p.catch) p.catch(function () { $('playBtn').style.display = 'flex'; });
+        }
+      });
+      room.on(LK.RoomEvent.TrackUnsubscribed, function (track) {
+        if (track && (track.kind === 'video' || (LK.Track && track.kind === LK.Track.Kind.Video))) {
+          try { track.detach(video); } catch (e) {}
+          gotTrack149 = false;
+          setStatus('映像が止まりました。送信側で停止したか、接続が切れました。再接続を試してください。', 'ng');
+        }
+      });
+      room.on(LK.RoomEvent.Disconnected, function () {
+        if (room149 === room) { room149 = null; setStatus('接続が切れました。再接続を試してください。', 'ng'); }
+      });
+      room.connect(node.url, entry.token).then(function () {
+        if (!gotTrack149) setStatus('接続しました。送信側の開始を待っています…');
+      }).catch(function (e) {
+        setStatus('接続で問題が起きました: ' + (e && e.message ? e.message : e), 'ng');
+      });
+    });
+  }
+
+  $('btnRetry').addEventListener('click', connect149);
+  $('playBtn').addEventListener('click', function () { video.play(); $('playBtn').style.display = 'none'; });
+
+  // ---- picture-in-picture（既存の視聴ページ watch.html と同じ作法） ----
+  var pipBtn = $('btnPip');
+  var pipNote = $('pipNote');
+  function pipMsg(msg) { pipNote.textContent = msg; pipNote.style.display = msg ? 'block' : 'none'; }
+  var pipOk = (typeof video.requestPictureInPicture === 'function') ||
+    (typeof video.webkitSetPresentationMode === 'function') ||
+    (typeof video.webkitEnterFullscreen === 'function');
+  if (!pipOk) pipBtn.style.display = 'none';
+  pipBtn.addEventListener('click', function () {
+    pipMsg('');
+    if (document.pictureInPictureElement) { try { document.exitPictureInPicture(); } catch (e) {} return; }
+    if (typeof video.requestPictureInPicture === 'function') {
+      try {
+        var pr = video.requestPictureInPicture();
+        if (pr && pr.catch) pr.catch(function () { pipMsg('浮かせませんでした。映像が再生中か確認してください。'); });
+      } catch (e) { pipMsg('このブラウザでは浮かせません'); }
+      return;
+    }
+    if (typeof video.webkitSupportsPresentationMode === 'function' &&
+        video.webkitSupportsPresentationMode('picture-in-picture') &&
+        typeof video.webkitSetPresentationMode === 'function') {
+      try { video.webkitSetPresentationMode('picture-in-picture'); return; } catch (e) {}
+    }
+    if (typeof video.webkitEnterFullscreen === 'function') {
+      try {
+        video.webkitEnterFullscreen();
+        pipMsg('全画面にしました。再生画面の PiP アイコンを押すか、ホームに戻ると小さく浮きます。');
+        return;
+      } catch (e) {}
+    }
+    pipMsg('このブラウザでは浮かせません');
+  });
+
+  connect149();
+})();
+</script>
+</body>
+</html>
