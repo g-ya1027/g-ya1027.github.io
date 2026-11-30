@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-ehon-page v8 -->
+<!-- spoon-ehon-page v9 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -613,8 +613,9 @@
   // 窓辺の書見台へ置かれ、表紙が開き、ページが風に数枚めくれて、開いたままの
   // 本が立って最初の見開きが表示される（フル約3.6秒／プレビューから同じ本を
   // 開く場合は短縮版約2.2秒。タップでスキップ可）。演出中も状態は受け付け、
-  // 終了時点で最新の見開きに合わせる。途中参加（このページで最初に受けた状態が
-  // すでに朗読中）は演出を省略して現在の見開きへ直行する
+  // 終了時点で最新の見開きに合わせる。game148: ページを開いた時点で朗読中
+  // でも、最初の見開き（page 0）のうちは演出を再生してから着地する。
+  // 本が進んでいる（page > 0）途中参加だけ演出を省略して現在の見開きへ直行する
   var introPlaying143 = false;
   var introTimers143 = [];
   var stateSeen143 = false;
@@ -789,12 +790,16 @@
     if (!changed) return;
     if (live.status === 'reading' && bookOf(live.bookId)) {
       // プレビュー中・本棚表示中でも、朗読が始まったら自動でその本へ切り替える。
-      // game143: 切替時は開始演出（startIntro143）を挟む。ただしこのページで最初に
-      // 受けた状態がすでに朗読中なら途中参加として演出を省略する。演出中は状態の
-      // 記録だけ行い、終了時に finishIntro143 が最新の見開きへ合わせる
+      // game143: 切替時は開始演出（startIntro143）を挟む。演出中は状態の
+      // 記録だけ行い、終了時に finishIntro143 が最新の見開きへ合わせる。
+      // game148: このページで最初に受けた状態がすでに朗読中でも、本がまだ
+      // 最初の見開き（page 0）にいるうちは開始演出を再生してから着地する
+      // （DJ が先に朗読を始めてからリスナーがページを開いた場合に、演出を
+      // 一度も見られない問題の修正）。本が進んでいる（page > 0）途中参加は
+      // 従来どおり演出なしで現在の見開きへ直行する
       if (introPlaying143) { /* 演出中: 状態だけ記録する */ }
       else if (view.mode === 'live' && view.bookId === live.bookId) flipTo(bookOf(live.bookId), live.page);
-      else if (firstState143) openLive(live.bookId, live.page, false);
+      else if (firstState143 && live.page > 0) openLive(live.bookId, live.page, false);
       else startIntro143(bookOf(live.bookId), view.mode === 'preview' && view.bookId === live.bookId);
     } else if (live.status === 'idle' && view.mode === 'live') {
       if (introPlaying143) cancelIntro143();
@@ -838,8 +843,13 @@
       booksById = {};
       books.forEach(function (b) { booksById[b.id] = b; });
       renderShelf();
-      // すでに朗読が始まっていたら（本の目録より先に状態が来た場合）開き直す
-      if (live.status === 'reading' && bookOf(live.bookId) && view.mode !== 'live') openLive(live.bookId, live.page, false);
+      // すでに朗読が始まっていたら（本の目録より先に状態が来た場合）開き直す。
+      // game148: applyState 側と同じく、最初の見開き（page 0）のうちは開始
+      // 演出を再生してから着地し、本が進んでいれば演出なしで直行する
+      if (live.status === 'reading' && bookOf(live.bookId) && view.mode !== 'live' && !introPlaying143) {
+        if (live.page > 0) openLive(live.bookId, live.page, false);
+        else startIntro143(bookOf(live.bookId), false);
+      }
     }).catch(function () {
       document.getElementById('shelfEmpty').style.display = 'block';
       document.getElementById('shelfEmpty').textContent = '本の目録を読み込めませんでした';
