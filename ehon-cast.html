@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!-- spoon-ehon-cast-page v1 -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>朗読・上演共有（送信）</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; font-family: -apple-system, "Hiragino Sans", sans-serif; background: #14161a; color: #f2f3f5; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .sub { color: #9aa3ad; font-size: 13px; margin-bottom: 14px; line-height: 1.7; }
+  video { width: 100%; background: #000; border-radius: 12px; display: block; }
+  .stage { position: relative; }
+  #playBtn { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.45); border: 0; border-radius: 12px; color: #fff; font-size: 20px; font-weight: 700; cursor: pointer; }
+  .row { display: flex; gap: 8px; flex-wrap: nowrap; margin: 12px 0; }
+  button { flex: 1; white-space: nowrap; font-size: 15px; font-weight: 600; padding: 12px 6px; border: 0; border-radius: 10px; background: #2f6fed; color: #fff; cursor: pointer; }
+  button.sub2 { background: #3a3f46; }
+  button:disabled { opacity: .45; cursor: default; }
+  .card { background: #1d2026; border: 1px solid #2c3038; border-radius: 12px; padding: 12px; margin: 12px 0; }
+  .url { font-size: 12px; word-break: break-all; color: #9fd0ff; text-align: center; margin-top: 6px; }
+  #lkLog, #status { font-size: 13px; color: #c8cdd4; white-space: pre-wrap; line-height: 1.7; }
+  .note { color: #9aa3ad; font-size: 12px; text-align: center; margin-top: 5px; line-height: 1.7; }
+  .steps { background: #1d2026; border: 1px solid #3a3f46; border-radius: 10px; padding: 8px 10px; font-size: 12.5px; line-height: 1.7; color: #c9d1d9; margin-bottom: 10px; }
+  .ok { color: #7ee2a0; } .ng { color: #ff9c9c; }
+</style>
+</head>
+<body>
+<h1>📖 朗読・上演共有（送信）</h1>
+<div class="sub">上演ページ（ehon-stage.html）のタブを画面共有して、LiveKit（SFU）経由でリスナーへ送ります。先に上演ページを別タブで開いておいてください。音声は Spoon 側に任せる前提で、映像だけ送ります。</div>
+
+<video id="lkPreview" autoplay muted playsinline></video>
+
+<div class="row">
+  <button id="lkStartBtn" type="button">画面を開始</button>
+  <button id="lkStopBtn" type="button" class="sub2" disabled>停止</button>
+</div>
+
+<div class="card">
+  <div style="text-align:center;font-size:13px;color:#9aa3ad;">リスナー向け視聴ページ（SFU）</div>
+  <div class="url" id="lkWatchUrl"></div>
+  <div class="row" style="margin-bottom:0;">
+    <button id="lkCopyBtn" type="button" class="sub2">視聴ページのURLをコピー</button>
+  </div>
+</div>
+
+<div class="card">
+  <div style="font-size:13px;color:#9aa3ad;margin-bottom:4px;">状態</div>
+  <div id="lkLog">準備中…</div>
+</div>
+
+<script src="ehon/livekit-client.umd.js"></script>
+<script>
+(function () {
+  'use strict';
+  var DB_URL = "https://podcastse-default-rtdb.firebaseio.com";
+  var ROOM_ID = "78f48ea742f74d19a3";
+  var NODE_URL149 = DB_URL + '/rooms/' + ROOM_ID + '/ehonLivekit.json';
+  var $ = function (id) { return document.getElementById(id); };
+  var logEl = $('lkLog');
+  function log(msg, cls) {
+    var line = document.createElement('div');
+    if (cls) line.className = cls;
+    line.textContent = msg;
+    logEl.appendChild(line);
+  }
+  function setLog(msg, cls) { logEl.innerHTML = ''; log(msg, cls); }
+  function watchUrl149() {
+    return location.href.replace(/[^/]*$/, 'ehon-watch.html');
+  }
+  $('lkWatchUrl').textContent = watchUrl149();
+  $('lkCopyBtn').addEventListener('click', function () {
+    if (navigator.clipboard) navigator.clipboard.writeText(watchUrl149()).then(function () { log('視聴ページのURLをコピーしました。'); });
+  });
+
+  function fetchNode149() {
+    return fetch(NODE_URL149 + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+
+  var room149 = null;
+  var rawStream149 = null;
+
+  function stop149() {
+    if (room149) { try { room149.disconnect(); } catch (e) {} room149 = null; }
+    if (rawStream149) { rawStream149.getTracks().forEach(function (t) { t.stop(); }); rawStream149 = null; }
+    $('lkPreview').srcObject = null;
+    $('lkStopBtn').disabled = true;
+    $('lkStartBtn').disabled = false;
+  }
+
+  $('lkStopBtn').addEventListener('click', function () { stop149(); log('停止しました。'); });
+  window.addEventListener('pagehide', function () { stop149(); });
+
+  $('lkStartBtn').addEventListener('click', function () {
+    if (!window.LivekitClient) { setLog('LiveKit SDK を読み込めませんでした。ページを再読み込みしてください。', 'ng'); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+      setLog('このブラウザでは画面取り込みが使えません。Chromeで開いてください。', 'ng'); return;
+    }
+    $('lkStartBtn').disabled = true;
+    setLog('接続情報を確認しています…');
+    fetchNode149().then(function (node) {
+      if (!node || !node.configured || !node.stage || !node.stage.token || !node.url) {
+        setLog('SFU未設定です。bot の .env に LiveKit の接続情報（LIVEKIT_URL / LIVEKIT_API_KEY / LIVEKIT_API_SECRET）を入れて、bot を再起動してください。', 'ng');
+        $('lkStartBtn').disabled = false;
+        return;
+      }
+      navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: false })
+        .then(function (stream) { publish149(node, stream, false); })
+        .catch(function () {
+          setLog('画面の取り込みがキャンセルされたか、許可されませんでした。', 'ng');
+          $('lkStartBtn').disabled = false;
+        });
+    });
+  });
+
+  function publish149(node, stream, retried) {
+    rawStream149 = stream;
+    $('lkPreview').srcObject = stream;
+    var LK = window.LivekitClient;
+    var room = new LK.Room({ adaptiveStream: false, dynacast: false });
+    room149 = room;
+    room.on(LK.RoomEvent.Disconnected, function () {
+      if (room149 === room) { room149 = null; log('LiveKit から切断されました。'); }
+    });
+    room.connect(node.url, node.stage.token).then(function () {
+      var track = stream.getVideoTracks()[0];
+      return room.localParticipant.publishTrack(track, { name: 'ehon-stage-screen' }).then(function () {
+        setLog('送信を開始しました。上演ページの映像がリスナーへ届きます。', 'ok');
+        $('lkStopBtn').disabled = false;
+        track.addEventListener('ended', function () { stop149(); log('画面共有が終わりました。'); });
+      });
+    }).catch(function (e) {
+      // トークンの期限切れなどでは、ノードを取り直して1回だけ再試行します
+      if (!retried) {
+        log('接続に失敗しました。接続情報を取り直して再試行します…');
+        try { room.disconnect(); } catch (err) {}
+        if (room149 === room) room149 = null;
+        fetchNode149().then(function (fresh) {
+          if (fresh && fresh.configured && fresh.stage && fresh.stage.token) publish149(fresh, stream, true);
+          else { setLog('接続情報を取り直せませんでした。', 'ng'); $('lkStartBtn').disabled = false; }
+        });
+        return;
+      }
+      setLog('LiveKit へ接続できませんでした: ' + (e && e.message ? e.message : e), 'ng');
+      stop149();
+      $('lkStartBtn').disabled = false;
+    });
+  }
+
+  setLog('「画面を開始」を押して、上演ページのタブを選んでください。');
+})();
+</script>
+</body>
+</html>
