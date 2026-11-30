@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29T12:31:48.227Z",
+  "updatedAt": "2026-11-30T12:44:53.148Z",
   "people": [
     {
       "token": "5ba6ffcd77bfe2f6",
@@ -84,8 +84,8 @@
         "kind": "gender"
       },
       "chosen": "a",
-      "reroll": "cooldown",
-      "rerollNextAt": "2026-11-30T07:42:54.546Z",
+      "reroll": "ok",
+      "rerollNextAt": null,
       "battle": {
         "level": 2,
         "rankName": "見習いDJ",
