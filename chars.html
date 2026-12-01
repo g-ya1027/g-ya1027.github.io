@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-radio-chars v9 -->
+<!-- spoon-radio-chars v10 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -449,6 +449,24 @@
       }
       if (hist.since) {
         html += '<div class="msg">※ 日別の参加履歴は ' + esc(hist.since) + ' から記録しています。それより前の分は日別には残っていません。</div>';
+      }
+    }
+    if (p.listenStamps) {
+      var st = p.listenStamps;
+      html += '<div class="lbl">👂 聴いた日スタンプ</div>';
+      html += '<div class="msg">聴いた日: 通算 ' + (st.totalDays || 0) + '日' + (st.lastDay ? '（最後に聴いた日: ' + esc(st.lastDay) + '）' : '') + '</div>';
+      if (st.milestone) {
+        html += '<div class="msg">🏅 ' + st.milestone + '日到達！ いつも聴いてくれてありがとう</div>';
+      }
+      if (st.nextMilestone) {
+        html += '<div class="msg">次の節目（' + st.nextMilestone + '日）まで あと ' + (st.nextMilestone - (st.totalDays || 0)) + '日</div>';
+      }
+      if (st.days && st.days.length) {
+        var recentSt = st.days.slice(-30);
+        html += '<div class="msg">スタンプの日（直近' + recentSt.length + '日分）<br>' + recentSt.map(function (d) { return esc(d); }).join('<br>') + '</div>';
+      }
+      if (st.since) {
+        html += '<div class="msg">※ 聴いた日スタンプは ' + esc(st.since) + ' から記録しています。それより前の分は残っていません。</div>';
       }
     }
     html += '<div class="msg" id="opMsg"></div></div>';
