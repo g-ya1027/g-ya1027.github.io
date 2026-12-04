@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<!-- spoon-pet-page v1 -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🐾 リスナーペット | Spoon</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; color: #4a3b2c;
+    background-color: #fdf6e3;
+    background-image: radial-gradient(500px 220px at 15% 0%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%), radial-gradient(620px 260px at 85% 0%, rgba(255,236,190,.9), rgba(255,236,190,0) 70%), linear-gradient(180deg, #bfe3f7 0%, #e8f6fd 34%, #fdf6e3 78%, #fdf1d7 100%);
+    background-attachment: fixed; min-height: 100vh; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 20px 14px 44px; }
+  .mascot { text-align: center; font-size: 13px; letter-spacing: .3em; color: #b08954; }
+  h1.title { text-align: center; margin: 4px 0 0; font-size: 30px; font-weight: 900; color: #6b4f2a; text-shadow: 0 2px 0 #fff; }
+  .sub { text-align: center; font-size: 13.5px; color: #8a7355; line-height: 1.7; margin: 8px 0 16px; }
+  .card { background: rgba(255,255,255,.88); border: 2px solid #ecd9ae; border-radius: 18px; padding: 16px; margin: 0 0 14px; box-shadow: 0 8px 18px rgba(150,110,40,.14); }
+  .stageBox { position: relative; border-radius: 14px; overflow: hidden; background: #f7ecd2; }
+  .stageBox video, .stageBox img.pet { width: 100%; display: block; aspect-ratio: 1 / 1; object-fit: cover; }
+  .stageBox.grown4 video, .stageBox.grown4 img.pet { transform: scale(1.07); }
+  .sleepBadge { position: absolute; top: 10px; right: 10px; background: rgba(70,54,110,.82); color: #fff; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 5px 12px; }
+  .petName { text-align: center; font-size: 22px; font-weight: 900; margin: 12px 0 2px; color: #5d4525; }
+  .petMeta { text-align: center; font-size: 13px; color: #97835f; line-height: 1.7; }
+  .dots { text-align: center; font-size: 15px; letter-spacing: .35em; margin-top: 6px; color: #d9a441; }
+  .dots .off { color: #e3d5b3; }
+  .bar { height: 10px; background: #efe3c2; border-radius: 999px; overflow: hidden; margin: 10px 4px 2px; }
+  .bar > div { height: 100%; background: linear-gradient(90deg, #ffc95e, #ff9d2e); border-radius: 999px; transition: width .6s; }
+  .timerBox { text-align: center; background: #fff8e6; border: 2px dashed #e8c87a; border-radius: 14px; padding: 10px; margin-top: 12px; }
+  .timerBox .big { font-size: 24px; font-weight: 900; color: #b57e1e; font-variant-numeric: tabular-nums; }
+  .timerBox .cap { font-size: 12.5px; color: #97835f; line-height: 1.6; }
+  .btnRow { display: flex; gap: 10px; margin-top: 12px; }
+  button.act { flex: 1; border: none; border-radius: 999px; padding: 12px 8px; font-size: 15px; font-weight: 900; color: #fff; cursor: pointer; background: linear-gradient(90deg, #ff9d2e, #ff7e47); box-shadow: 0 4px 0 #c25e1e; font-family: inherit; }
+  button.act:active { transform: translateY(3px); box-shadow: 0 1px 0 #c25e1e; }
+  button.sub2 { flex: 1; border: 2px solid #d9bc7a; border-radius: 999px; padding: 10px 8px; font-size: 14px; font-weight: 700; color: #8a6a34; background: #fffdf6; cursor: pointer; font-family: inherit; }
+  button[disabled] { opacity: .45; cursor: default; box-shadow: none; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pick { border: 2px solid #ecd9ae; border-radius: 14px; overflow: hidden; background: #fff; cursor: pointer; padding: 0; font-family: inherit; text-align: center; }
+  .pick img { width: 100%; display: block; aspect-ratio: 1 / 1; object-fit: cover; }
+  .pick .cap { padding: 8px 6px 10px; font-size: 14px; font-weight: 900; color: #6b4f2a; }
+  .pick .cap small { display: block; font-size: 12px; font-weight: 700; color: #a68d5f; margin-top: 2px; }
+  .msg { text-align: center; font-size: 13px; color: #97835f; min-height: 18px; margin-top: 10px; line-height: 1.6; }
+  .note { color: #a68d5f; font-size: 12px; line-height: 1.8; margin-top: 14px; }
+  .banner { display: none; text-align: center; background: #ffefc2; border: 2px solid #e8c87a; color: #8a5d10; font-weight: 900; font-size: 15px; border-radius: 12px; padding: 10px; margin: 0 0 12px; }
+  .banner.show { display: block; }
+  label.lbl { display: block; font-size: 13px; font-weight: 700; color: #8a6a34; margin: 10px 0 6px; }
+  input[type="text"] { width: 100%; border: 2px solid #e3d0a0; border-radius: 10px; padding: 10px; font-size: 15px; font-family: inherit; background: #fffdf6; color: #4a3b2c; }
+  .hearts { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .hearts span { position: absolute; bottom: 8px; font-size: 22px; animation: floatUp 1.6s ease-out forwards; }
+  @keyframes floatUp { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-190px); opacity: 0; } }
+  @keyframes bouncePet { 0%,100% { transform: translateY(0); } 30% { transform: translateY(-14px); } 60% { transform: translateY(0); } }
+  .bouncing video, .bouncing img.pet { animation: bouncePet .55s ease; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mascot">🐾 PET ROOM 🐾</div>
+  <h1 class="title">リスナーペット</h1>
+  <p class="sub">配信中だけ会える、あなた専用のペットです。<br>ハートやコメントの積み重ねで、少しずつ育ちます。</p>
+  <div class="banner" id="cryBanner">🔔 ハートの時間だよ！</div>
+  <div id="main"><p class="sub">読み込み中…</p></div>
+  <p class="note">※ペットに会えるのは配信中だけです。配信が終わると眠ってしまいます。<br>※音が出るのは、このページが画面に出ているときだけです。PiP（小さな窓）で浮かせているときは、ペットの動きでお知らせします。</p>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(function () {
+  var DB_URL = "https://podcastse-default-rtdb.firebaseio.com";
+  var ROOM_ID = "78f48ea742f74d19a3";
+  var CATS = [{"key":"dog","label":"犬","speciesId":"shiba","speciesName":"柴犬"},{"key":"cat","label":"猫","speciesId":"mike","speciesName":"三毛猫"},{"key":"bird","label":"鳥","speciesId":"buncho","speciesName":"文鳥"},{"key":"sea","label":"海の生物","speciesId":"jellyfish","speciesName":"クラゲ"},{"key":"dragon","label":"ドラゴン","speciesId":"kodragon","speciesName":"子ドラゴン"},{"key":"spirit","label":"精霊","speciesId":"spirit","speciesName":"光の精霊"}];
+  var INTERVAL = 10 * 60 * 1000;
+  var token = new URLSearchParams(location.search).get('t') || '';
+  var main = document.getElementById('main');
+  var banner = document.getElementById('cryBanner');
+  var myHash = null;
+  var data = null;       // pet.json
+  var fbState = null;    // petState（Firebase）
+  var lastCryKey = '';
+  var callUntil = 0;
+  var audioCtx = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+  function stillFile(speciesId, stage) {
+    if (!speciesId || stage <= 1) return 'pet/egg.webp';
+    var n = stage === 2 ? 2 : (stage === 5 ? 5 : 3);
+    return 'pet/' + speciesId + '-' + n + '.webp';
+  }
+  function videoFile(speciesId, stage, call) {
+    var suffix = call ? '-call' : '';
+    if (!speciesId || stage <= 1) return 'pet/egg' + suffix + '.mp4';
+    var n = Math.min(5, Math.max(2, stage));
+    return 'pet/' + speciesId + '-' + n + suffix + '.mp4';
+  }
+  function catOf(me) {
+    for (var i = 0; i < CATS.length; i++) if (CATS[i].key === (me && me.category)) return CATS[i];
+    return null;
+  }
+  function isLive() {
+    if (fbState && typeof fbState.live === 'boolean') return fbState.live;
+    return !!(data && data.live);
+  }
+  function heartStartAt(me) {
+    if (fbState && fbState.hearts && myHash && typeof fbState.hearts[myHash] === 'number') return fbState.hearts[myHash];
+    return me && typeof me.heartStartAt === 'number' ? me.heartStartAt : null;
+  }
+  function playSe(src) {
+    try {
+      var a = new Audio(src);
+      a.volume = 0.9;
+      var p = a.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+  function sendOp(op) {
+    if (!DB_URL || !ROOM_ID) return Promise.resolve(false);
+    return fetch(DB_URL + '/rooms/' + encodeURIComponent(ROOM_ID) + '/petOps.json', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(op),
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+
+  function renderIntro(unknown) {
+    var cards = CATS.map(function (c) {
+      return '<div class="pick" style="cursor:default"><img src="' + stillFile(c.speciesId, 5) + '" alt=""><div class="cap">' + esc(c.label) + '<small>' + esc(c.speciesName) + '</small></div></div>';
+    }).join('');
+    main.innerHTML = '<div class="card"><p class="sub" style="margin-top:0">'
+      + (unknown ? 'このリンクではペットが見つかりませんでした。<br>' : '')
+      + 'ペットは、DJからもらった「個人リンク」から開くと会えます。<br>（名鑑ページの自分のリンクから、このページへ進んでください）</p>'
+      + '<div class="grid">' + cards + '</div></div>';
+  }
+
+  function renderSelect(me) {
+    var cards = CATS.map(function (c) {
+      return '<button type="button" class="pick" data-cat="' + c.key + '"><img src="' + stillFile(c.speciesId, 2) + '" alt=""><div class="cap">' + esc(c.label) + '<small>' + esc(c.speciesName) + '</small></div></button>';
+    }).join('');
+    main.innerHTML = '<div class="card"><p class="sub" style="margin-top:0">はじめまして、' + esc(me.nickname || '') + 'さん！<br>一緒に過ごすペットを選んでください。<br><b>種類はあとから変えられない</b>ので、よく考えて選んでね。</p>'
+      + '<div class="grid">' + cards + '</div><p class="msg" id="selMsg"></p></div>';
+    var picks = main.querySelectorAll('.pick');
+    for (var i = 0; i < picks.length; i++) {
+      picks[i].addEventListener('click', function () {
+        var key = this.getAttribute('data-cat');
+        var cat = null;
+        for (var j = 0; j < CATS.length; j++) if (CATS[j].key === key) cat = CATS[j];
+        if (!cat) return;
+        if (!window.confirm(cat.label + '（' + cat.speciesName + '）に決めますか？\n種類はあとから変えられません。')) return;
+        var msg = document.getElementById('selMsg');
+        if (msg) msg.textContent = '選んだ内容を送っています…';
+        sendOp({ kind: 'select', token: token, category: key, t: Date.now() }).then(function (ok) {
+          if (msg) msg.textContent = ok ? '決まりました！ 少し待つとペットが現れます（このまま開いておいてください）' : 'うまく送れませんでした。少し待ってからもう一度試してください';
+          if (ok) setTimeout(loadData, 2500);
+        });
+      });
+    }
+  }
+
+  function renderPet(me) {
+    var cat = catOf(me);
+    var live = isLive();
+    var stage = me.stage || 1;
+    var dispName = me.name || '（まだ名前がありません）';
+    var dots = '';
+    for (var i = 1; i <= 5; i++) dots += i <= stage ? '●' : '<span class="off">●</span>';
+    var progress = '';
+    if (me.nextStagePoints != null) {
+      var prev = [0, 10, 30, 70, 150][stage - 1] || 0;
+      var pct = Math.max(0, Math.min(100, Math.round(((me.points - prev) / (me.nextStagePoints - prev)) * 100)));
+      progress = '<div class="bar"><div style="width:' + pct + '%"></div></div><p class="petMeta">あと ' + (me.nextStagePoints - me.points) + ' ポイントで次の段階（現在 ' + me.points + ' ポイント）</p>';
+    } else {
+      progress = '<p class="petMeta">いちばん大きく育ちました（' + me.points + ' ポイント）</p>';
+    }
+    var mediaHtml = live
+      ? '<video id="petVideo" src="' + videoFile(me.speciesId, stage, false) + '" poster="' + stillFile(me.speciesId, stage) + '" autoplay loop muted playsinline></video>'
+      : '<img class="pet" src="' + stillFile(me.speciesId, stage) + '" alt="">'
+        + '<div class="sleepBadge">💤 眠っています</div>';
+    var html = '<div class="card">'
+      + '<div class="stageBox' + (stage === 4 ? ' grown4' : '') + '" id="stageBox">' + mediaHtml + '<div class="hearts" id="hearts"></div></div>'
+      + '<div class="petName">' + esc(dispName) + '</div>'
+      + '<p class="petMeta">' + esc(cat ? cat.speciesName : '') + ' ／ 段階: ' + esc(me.stageName || '') + '</p>'
+      + '<div class="dots">' + dots + '</div>'
+      + progress
+      + (live ? '<div class="timerBox" id="timerBox"><div class="cap">読み込み中…</div></div>' : '<p class="petMeta" style="margin-top:10px">配信が始まると、ここで会えます。次の配信で待ってるね。</p>')
+      + (live ? '<div class="btnRow"><button type="button" class="act" id="petBtn">なでる</button><button type="button" class="act" id="playBtn">あそぶ</button><button type="button" class="sub2" id="pipBtn">小さな窓で浮かせる</button></div>' : '')
+      + '<p class="msg" id="petMsg"></p>'
+      + '<label class="lbl">ペットの名前（付け直しは週に1回まで）</label>'
+      + '<div class="btnRow" style="margin-top:0"><input type="text" id="nameInput" maxlength="12" placeholder="名前を入力（12文字まで）" value="' + (me.name ? esc(me.name) : '') + '"><button type="button" class="sub2" id="nameBtn" style="flex:none;padding-left:18px;padding-right:18px">名前を付ける</button></div>'
+      + '<p class="msg" id="nameMsg"></p>'
+      + '</div>';
+    main.innerHTML = html;
+    var vid = document.getElementById('petVideo');
+    if (vid) {
+      vid.addEventListener('error', function () {
+        var img = document.createElement('img');
+        img.className = 'pet';
+        img.src = stillFile(me.speciesId, stage);
+        vid.replaceWith(img);
+      }, true);
+    }
+    var nameMsg = document.getElementById('nameMsg');
+    var nameBtn = document.getElementById('nameBtn');
+    if (me.nextRenameAt) {
+      var until = new Date(me.nextRenameAt);
+      if (nameBtn) nameBtn.disabled = true;
+      if (nameMsg) nameMsg.textContent = '次の付け直しは ' + until.toLocaleDateString('ja-JP') + ' 以降にできます';
+    }
+    if (nameBtn) nameBtn.addEventListener('click', function () {
+      var v = (document.getElementById('nameInput').value || '').trim();
+      if (!v) { if (nameMsg) nameMsg.textContent = '名前を入力してください'; return; }
+      sendOp({ kind: 'rename', token: token, name: v, t: Date.now() }).then(function (ok) {
+        if (nameMsg) nameMsg.textContent = ok ? '名前を受け付けました。少し待つと反映されます' : 'うまく送れませんでした。少し待ってからもう一度試してください';
+        if (ok) setTimeout(loadData, 2500);
+      });
+    });
+    var react = function () {
+      if (cat) playSe('pet/se/' + cat.key + '-react.mp3');
+      callUntil = Date.now() + 2500;
+      swapVideo(me, true);
+      var box = document.getElementById('stageBox');
+      if (box) {
+        box.classList.remove('bouncing');
+        void box.offsetWidth;
+        box.classList.add('bouncing');
+        var h = document.getElementById('hearts');
+        if (h) {
+          var s = document.createElement('span');
+          s.textContent = '💗';
+          s.style.left = (30 + Math.random() * 40) + '%';
+          h.appendChild(s);
+          setTimeout(function () { s.remove(); }, 1700);
+        }
+      }
+      setTimeout(function () { if (Date.now() >= callUntil) swapVideo(me, false); }, 2600);
+    };
+    var petBtn = document.getElementById('petBtn');
+    if (petBtn) petBtn.addEventListener('click', react);
+    var playBtn = document.getElementById('playBtn');
+    if (playBtn) playBtn.addEventListener('click', react);
+    var pipBtn = document.getElementById('pipBtn');
+    if (pipBtn) pipBtn.addEventListener('click', function () {
+      var v = document.getElementById('petVideo');
+      var msg = document.getElementById('petMsg');
+      if (v && v.requestPictureInPicture) {
+        v.requestPictureInPicture().catch(function () { if (msg) msg.textContent = '小さな窓にできませんでした（ブラウザが対応していない場合があります）'; });
+      } else if (msg) {
+        msg.textContent = 'このブラウザでは小さな窓にできませんでした';
+      }
+    });
+    tickTimer(me);
+  }
+
+  function swapVideo(me, call) {
+    var v = document.getElementById('petVideo');
+    if (!v) return;
+    var src = videoFile(me.speciesId, me.stage || 1, call);
+    if (v.getAttribute('src') !== src) {
+      v.src = src;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+  }
+
+  function tickTimer(me) {
+    var box = document.getElementById('timerBox');
+    if (!box) return;
+    if (!isLive()) { box.innerHTML = '<div class="cap">配信が始まるとタイマーが動き出します</div>'; return; }
+    var startAt = heartStartAt(me);
+    if (!startAt) {
+      box.innerHTML = '<div class="cap">💗 ハートタイマー<br>この配信で最初のハートを押すと、そこから10分ごとにペットが鳴いて知らせます</div>';
+      return;
+    }
+    var nowMs = Date.now();
+    var elapsed = nowMs - startAt;
+    var k = Math.floor(elapsed / INTERVAL) + 1;
+    var nextAt = startAt + k * INTERVAL;
+    var remain = Math.max(0, nextAt - nowMs);
+    var mm = Math.floor(remain / 60000);
+    var ss = Math.floor((remain % 60000) / 1000);
+    box.innerHTML = '<div class="cap">💗 次のハートまで</div><div class="big">' + mm + ':' + (ss < 10 ? '0' : '') + ss + '</div><div class="cap">10分ごとにペットが鳴いて知らせます</div>';
+    var cryKey = myHash + ':' + (k - 1);
+    if (elapsed >= INTERVAL && lastCryKey !== cryKey && elapsed % INTERVAL < 1500) {
+      lastCryKey = cryKey;
+      var cat = catOf(me);
+      if (cat) playSe('pet/se/' + cat.key + '-cry.mp3');
+      callUntil = Date.now() + 6000;
+      swapVideo(me, true);
+      banner.classList.add('show');
+      setTimeout(function () { banner.classList.remove('show'); if (Date.now() >= callUntil) swapVideo(me, false); }, 6000);
+    }
+  }
+
+  var renderSig = '';
+  function render() {
+    if (!data) { main.innerHTML = '<p class="sub">読み込み中…</p>'; return; }
+    if (!myHash || !data.people || !data.people[myHash]) {
+      if (renderSig !== 'intro') { renderSig = 'intro'; renderIntro(Boolean(token)); }
+      return;
+    }
+    var me = data.people[myHash];
+    if (!me.hasPet) {
+      if (renderSig !== 'select') { renderSig = 'select'; renderSelect(me); }
+      return;
+    }
+    // 表示に影響する値が変わったときだけ描き直す（動画や名前入力を守るため）
+    var sig = ['pet', me.category, me.stage, me.points, me.name || '', isLive() ? '1' : '0', heartStartAt(me) || '', me.nextRenameAt || ''].join('|');
+    if (sig === renderSig) { tickTimer(me); return; }
+    renderSig = sig;
+    renderPet(me);
+  }
+
+  function loadData() {
+    fetch('pet.json?ts=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j) { data = j; render(); } })
+      .catch(function () {});
+  }
+
+  function startFirebase() {
+    if (!DB_URL || !ROOM_ID) return;
+    try {
+      if (!window.firebase || !window.firebase.database) return;
+      if (!window.firebase.apps || !window.firebase.apps.length) window.firebase.initializeApp({ databaseURL: DB_URL });
+      window.firebase.database().ref('rooms/' + ROOM_ID + '/petState').on('value', function (snap) {
+        fbState = snap.val();
+        if (data) render();
+      });
+    } catch (e) {}
+  }
+
+  function hashToken(t) {
+    if (!t || !window.crypto || !crypto.subtle) return Promise.resolve(null);
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    }).catch(function () { return null; });
+  }
+
+  hashToken(token).then(function (h) {
+    myHash = h;
+    loadData();
+    startFirebase();
+    setInterval(loadData, 30000);
+    setInterval(function () {
+      if (data && myHash && data.people && data.people[myHash] && data.people[myHash].hasPet) tickTimer(data.people[myHash]);
+    }, 1000);
+  });
+})();
+</script>
+</body>
+</html>
