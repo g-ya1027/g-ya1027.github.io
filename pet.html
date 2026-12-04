@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-pet-page v1 -->
+<!-- spoon-pet-page v2 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -58,6 +58,7 @@
   <h1 class="title">リスナーペット</h1>
   <p class="sub">配信中だけ会える、あなた専用のペットです。<br>ハートやコメントの積み重ねで、少しずつ育ちます。</p>
   <div class="banner" id="cryBanner">🔔 ハートの時間だよ！</div>
+  <div id="trialBar"></div>
   <div id="main"><p class="sub">読み込み中…</p></div>
   <p class="note">※ペットに会えるのは配信中だけです。配信が終わると眠ってしまいます。<br>※音が出るのは、このページが画面に出ているときだけです。PiP（小さな窓）で浮かせているときは、ペットの動きでお知らせします。</p>
 </div>
@@ -69,9 +70,18 @@
   var ROOM_ID = "78f48ea742f74d19a3";
   var CATS = [{"key":"dog","label":"犬","speciesId":"shiba","speciesName":"柴犬"},{"key":"cat","label":"猫","speciesId":"mike","speciesName":"三毛猫"},{"key":"bird","label":"鳥","speciesId":"buncho","speciesName":"文鳥"},{"key":"sea","label":"海の生物","speciesId":"jellyfish","speciesName":"クラゲ"},{"key":"dragon","label":"ドラゴン","speciesId":"kodragon","speciesName":"子ドラゴン"},{"key":"spirit","label":"精霊","speciesId":"spirit","speciesName":"光の精霊"}];
   var INTERVAL = 10 * 60 * 1000;
-  var token = new URLSearchParams(location.search).get('t') || '';
+  var params = new URLSearchParams(location.search);
+  var token = params.get('t') || '';
+  // トライアル（体験）モード（game154）: ?trial=1 でトークン不要のサンドボックス。
+  // 選択・名前付け・タイマーはすべてブラウザ内だけで完結し、sendOp（petOps への
+  // 書き込み）・pet.json の取得・Firebase 購読は一切行わない（バトルの ?trial=1 と同方式）。
+  var TRIAL = params.get('trial') === '1';
+  var STAGE_NAMES = ["たまご","あかちゃん","こども","わかもの","せいちょう"];
+  var THRESHOLDS = [0, 10, 30, 70, 150];
+  var trialState = { category: null, name: null, stage: 1, live: true };
   var main = document.getElementById('main');
   var banner = document.getElementById('cryBanner');
+  var trialBar = document.getElementById('trialBar');
   var myHash = null;
   var data = null;       // pet.json
   var fbState = null;    // petState（Firebase）
@@ -98,6 +108,7 @@
     return null;
   }
   function isLive() {
+    if (TRIAL) return trialState.live;
     if (fbState && typeof fbState.live === 'boolean') return fbState.live;
     return !!(data && data.live);
   }
@@ -146,6 +157,13 @@
         for (var j = 0; j < CATS.length; j++) if (CATS[j].key === key) cat = CATS[j];
         if (!cat) return;
         if (!window.confirm(cat.label + '（' + cat.speciesName + '）に決めますか？\n種類はあとから変えられません。')) return;
+        if (TRIAL) {
+          // トライアル: 書き込みはせず、その場の表示だけ進める
+          trialState.category = key;
+          trialState.stage = 1;
+          renderTrial();
+          return;
+        }
         var msg = document.getElementById('selMsg');
         if (msg) msg.textContent = '選んだ内容を送っています…';
         sendOp({ kind: 'select', token: token, category: key, t: Date.now() }).then(function (ok) {
@@ -208,6 +226,14 @@
     if (nameBtn) nameBtn.addEventListener('click', function () {
       var v = (document.getElementById('nameInput').value || '').trim();
       if (!v) { if (nameMsg) nameMsg.textContent = '名前を入力してください'; return; }
+      if (TRIAL) {
+        // トライアル: 書き込みはせず、その場の表示だけ変える（週1回制限でブロックもしない）
+        trialState.name = v;
+        renderTrial();
+        var tmsg = document.getElementById('nameMsg');
+        if (tmsg) tmsg.textContent = '名前を付けました（トライアルなので、実際には保存されません）';
+        return;
+      }
       sendOp({ kind: 'rename', token: token, name: v, t: Date.now() }).then(function (ok) {
         if (nameMsg) nameMsg.textContent = ok ? '名前を受け付けました。少し待つと反映されます' : 'うまく送れませんでした。少し待ってからもう一度試してください';
         if (ok) setTimeout(loadData, 2500);
@@ -281,13 +307,78 @@
     var cryKey = myHash + ':' + (k - 1);
     if (elapsed >= INTERVAL && lastCryKey !== cryKey && elapsed % INTERVAL < 1500) {
       lastCryKey = cryKey;
-      var cat = catOf(me);
-      if (cat) playSe('pet/se/' + cat.key + '-cry.mp3');
-      callUntil = Date.now() + 6000;
-      swapVideo(me, true);
-      banner.classList.add('show');
-      setTimeout(function () { banner.classList.remove('show'); if (Date.now() >= callUntil) swapVideo(me, false); }, 6000);
+      presentCry(me);
     }
+  }
+
+  // ハートタイマーのお知らせの見せ方そのもの（鳴き声＋呼びかけ動画＋バナー）。
+  // トライアルのお知らせデモからも同じものを使う（game154）
+  function presentCry(me) {
+    var cat = catOf(me);
+    if (cat) playSe('pet/se/' + cat.key + '-cry.mp3');
+    callUntil = Date.now() + 6000;
+    swapVideo(me, true);
+    banner.classList.add('show');
+    setTimeout(function () { banner.classList.remove('show'); if (Date.now() >= callUntil) swapVideo(me, false); }, 6000);
+  }
+
+  // ===== トライアル（体験）モード（game154）: すべてブラウザ内サンドボックス =====
+  // trialState だけを相手に renderSelect / renderPet をそのまま使い回す。
+  // この一群は sendOp・fetch・Firebase に一切触れない（書き込み経路を呼ばない）。
+  function trialMe() {
+    var cat = null;
+    for (var i = 0; i < CATS.length; i++) if (CATS[i].key === trialState.category) cat = CATS[i];
+    var stage = trialState.stage;
+    return {
+      nickname: 'あなた',
+      hasPet: Boolean(cat),
+      category: cat ? cat.key : null,
+      speciesId: cat ? cat.speciesId : null,
+      speciesName: cat ? cat.speciesName : null,
+      name: trialState.name,
+      stage: stage,
+      stageName: STAGE_NAMES[stage - 1],
+      points: THRESHOLDS[stage - 1],
+      nextStagePoints: stage < 5 ? THRESHOLDS[stage] : null,
+      heartStartAt: null,
+      nextRenameAt: null,
+    };
+  }
+  function renderTrialBar() {
+    if (!trialBar) return;
+    var stageBtns = '';
+    for (var i = 1; i <= 5; i++) {
+      stageBtns += '<button type="button" class="sub2" data-tstage="' + i + '"' + (trialState.category ? '' : ' disabled') + ' style="flex:none;padding-left:12px;padding-right:12px' + (trialState.stage === i ? ';background:#ffe9bd' : '') + '">' + i + '</button>';
+    }
+    trialBar.innerHTML = '<div class="card" style="border-color:#c9a6e8;background:#f8f1ff">'
+      + '<p class="sub" style="margin:0 0 4px"><b>🧪 トライアル（体験）モードです</b><br>ここでの操作は、実際のペットには反映されません。飼い主さんの画面をそのまま試せます。</p>'
+      + '<label class="lbl">成長段階のプレビュー（1〜5）</label><div class="btnRow" style="margin-top:0">' + stageBtns + '</div>'
+      + '<div class="btnRow"><button type="button" class="sub2" id="trialLiveBtn">' + (trialState.live ? '💤 配信外（眠っています）表示に切り替え' : '▶ 配信中の表示に切り替え') + '</button>'
+      + '<button type="button" class="sub2" id="trialCryBtn">🔔 お知らせデモを再生</button></div>'
+      + '<p class="msg" id="trialMsg"></p></div>';
+    var btns = trialBar.querySelectorAll('[data-tstage]');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].addEventListener('click', function () {
+        trialState.stage = Number(this.getAttribute('data-tstage')) || 1;
+        renderTrial();
+      });
+    }
+    var liveBtn = document.getElementById('trialLiveBtn');
+    if (liveBtn) liveBtn.addEventListener('click', function () { trialState.live = !trialState.live; renderTrial(); });
+    var cryBtn = document.getElementById('trialCryBtn');
+    if (cryBtn) cryBtn.addEventListener('click', function () {
+      var msg = document.getElementById('trialMsg');
+      if (!trialState.category) { if (msg) msg.textContent = '先にペットの種類を選んでください'; return; }
+      if (!trialState.live) { if (msg) msg.textContent = 'お知らせは配信中の表示で再生できます（上のボタンで切り替え）'; return; }
+      if (msg) msg.textContent = 'お知らせデモを再生しました（本番では、最初のハートから10分ごとに自動で鳴ります）';
+      presentCry(trialMe());
+    });
+  }
+  function renderTrial() {
+    renderTrialBar();
+    var me = trialMe();
+    if (!me.hasPet) { renderSelect(me); return; }
+    renderPet(me);
   }
 
   var renderSig = '';
@@ -335,15 +426,20 @@
     }).catch(function () { return null; });
   }
 
-  hashToken(token).then(function (h) {
-    myHash = h;
-    loadData();
-    startFirebase();
-    setInterval(loadData, 30000);
-    setInterval(function () {
-      if (data && myHash && data.people && data.people[myHash] && data.people[myHash].hasPet) tickTimer(data.people[myHash]);
-    }, 1000);
-  });
+  if (TRIAL) {
+    // トライアルは pet.json の取得も Firebase 購読も行わず、その場で完結させる
+    renderTrial();
+  } else {
+    hashToken(token).then(function (h) {
+      myHash = h;
+      loadData();
+      startFirebase();
+      setInterval(loadData, 30000);
+      setInterval(function () {
+        if (data && myHash && data.people && data.people[myHash] && data.people[myHash].hasPet) tickTimer(data.people[myHash]);
+      }, 1000);
+    });
+  }
 })();
 </script>
 </body>
