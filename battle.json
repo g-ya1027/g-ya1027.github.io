@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T18:16:59.511Z",
+  "updatedAt": "2026-12-05T18:18:38.131Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -746,14 +746,14 @@
       "status": "awaiting",
       "attr": null,
       "attrInitial": "光",
-      "level": 1,
+      "level": 2,
       "rank": {
         "name": "見習いDJ",
         "nextName": "レギュラーDJ",
-        "progress": 0
+        "progress": 0.1111111111111111
       },
-      "exp": 9,
-      "expNext": 10,
+      "exp": 10,
+      "expNext": 30,
       "params": {
         "atk": 10,
         "def": 5,
@@ -764,7 +764,7 @@
         "updatedAt": "2026-12-05T16:23:35.174Z"
       },
       "bp": 0,
-      "unspentAlloc": 0,
+      "unspentAlloc": 1,
       "record": {
         "npcWin": 0,
         "npcLose": 0,
@@ -788,7 +788,7 @@
         "eligible": false,
         "queued": false,
         "winsKind": "total",
-        "levelNow": 1,
+        "levelNow": 2,
         "levelNeed": 50,
         "winsNow": 0,
         "winsNeed": 50
@@ -821,14 +821,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 19,
         "visitsLeft": 2,
-        "stayLeftSec": 991
+        "stayLeftSec": 691
       },
       "signalsTotal": {
         "hearts": 10,
         "spoons": 0,
         "comments": 81,
         "visits": 6,
-        "stayMin": 163
+        "stayMin": 168
       },
       "img": "chars/dOKX_qA4YFBFYT1wVyAPLQ-a.png",
       "pair": {
@@ -1502,14 +1502,14 @@
       "rank": 5,
       "nickname": "月野 弥太郎⑅︎◡̈︎*𓈒𓂂𖧷 ",
       "radioName": "黄昏の流れ星の星",
-      "level": 1,
+      "level": 2,
       "attr": null,
       "titleId": "top10",
       "titleText": "FMスプニ レギュラーDJ",
       "frame": null,
       "crown": false,
       "pvpWin": 0,
-      "exp": 9
+      "exp": 10
     },
     {
       "rank": 6,
