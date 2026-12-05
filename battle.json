@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T17:32:59.154Z",
+  "updatedAt": "2026-12-05T17:34:01.285Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -675,7 +675,7 @@
         "draw": 0
       },
       "honors": {
-        "rank": 8,
+        "rank": 9,
         "titleId": "top10",
         "titleText": "FMスプニ レギュラーDJ",
         "frame": null,
@@ -752,7 +752,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0
       },
-      "exp": 3,
+      "exp": 4,
       "expNext": 10,
       "params": {
         "atk": 10,
@@ -775,7 +775,7 @@
         "draw": 0
       },
       "honors": {
-        "rank": 10,
+        "rank": 8,
         "titleId": "top10",
         "titleText": "FMスプニ レギュラーDJ",
         "frame": null,
@@ -819,16 +819,16 @@
       "signals": {
         "heartsLeft": 3,
         "spoonsLeft": 0,
-        "commentsLeft": 3,
-        "visitsLeft": 3,
-        "stayLeftSec": 44
+        "commentsLeft": 2,
+        "visitsLeft": 2,
+        "stayLeftSec": 1592
       },
       "signalsTotal": {
         "hearts": 7,
         "spoons": 0,
-        "comments": 17,
-        "visits": 5,
-        "stayMin": 119
+        "comments": 18,
+        "visits": 6,
+        "stayMin": 123
       },
       "img": null,
       "pair": {
@@ -1075,7 +1075,7 @@
         "draw": 0
       },
       "honors": {
-        "rank": 9,
+        "rank": 10,
         "titleId": "top10",
         "titleText": "FMスプニ レギュラーDJ",
         "frame": null,
@@ -1539,6 +1539,19 @@
     },
     {
       "rank": 8,
+      "nickname": "月野 弥太郎⑅︎◡̈︎*𓈒𓂂𖧷 ",
+      "radioName": "黄昏の流れ星の星",
+      "level": 1,
+      "attr": null,
+      "titleId": "top10",
+      "titleText": "FMスプニ レギュラーDJ",
+      "frame": null,
+      "crown": false,
+      "pvpWin": 0,
+      "exp": 4
+    },
+    {
+      "rank": 9,
       "nickname": "⚔️👑うみいろくん👑⚔️",
       "radioName": "彗星の狼将軍",
       "level": 1,
@@ -1551,22 +1564,9 @@
       "exp": 3
     },
     {
-      "rank": 9,
+      "rank": 10,
       "nickname": "涼さん-1.0",
       "radioName": "伝説の猫又先生",
-      "level": 1,
-      "attr": null,
-      "titleId": "top10",
-      "titleText": "FMスプニ レギュラーDJ",
-      "frame": null,
-      "crown": false,
-      "pvpWin": 0,
-      "exp": 3
-    },
-    {
-      "rank": 10,
-      "nickname": "月野 弥太郎⑅︎◡̈︎*𓈒𓂂𖧷 ",
-      "radioName": "黄昏の流れ星の星",
       "level": 1,
       "attr": null,
       "titleId": "top10",
