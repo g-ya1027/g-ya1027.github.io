@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T17:53:01.899Z",
+  "updatedAt": "2026-12-05T17:54:03.954Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -575,7 +575,7 @@
         "draw": 0
       },
       "honors": {
-        "rank": 6,
+        "rank": 7,
         "titleId": "top10",
         "titleText": "FMスプニ レギュラーDJ",
         "frame": null,
@@ -752,7 +752,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0
       },
-      "exp": 5,
+      "exp": 6,
       "expNext": 10,
       "params": {
         "atk": 10,
@@ -775,7 +775,7 @@
         "draw": 0
       },
       "honors": {
-        "rank": 7,
+        "rank": 6,
         "titleId": "top10",
         "titleText": "FMスプニ レギュラーDJ",
         "frame": null,
@@ -819,16 +819,16 @@
       "signals": {
         "heartsLeft": 2,
         "spoonsLeft": 0,
-        "commentsLeft": 16,
+        "commentsLeft": 14,
         "visitsLeft": 2,
-        "stayLeftSec": 692
+        "stayLeftSec": 392
       },
       "signalsTotal": {
         "hearts": 8,
         "spoons": 0,
-        "comments": 44,
+        "comments": 46,
         "visits": 6,
-        "stayMin": 138
+        "stayMin": 143
       },
       "img": "chars/dOKX_qA4YFBFYT1wVyAPLQ-a.png",
       "pair": {
@@ -1513,8 +1513,8 @@
     },
     {
       "rank": 6,
-      "nickname": "ぁゎゎ",
-      "radioName": "疾風の船長将軍",
+      "nickname": "月野 弥太郎⑅︎◡̈︎*𓈒𓂂𖧷 ",
+      "radioName": "黄昏の流れ星の星",
       "level": 1,
       "attr": null,
       "titleId": "top10",
@@ -1522,12 +1522,12 @@
       "frame": null,
       "crown": false,
       "pvpWin": 0,
-      "exp": 5
+      "exp": 6
     },
     {
       "rank": 7,
-      "nickname": "月野 弥太郎⑅︎◡̈︎*𓈒𓂂𖧷 ",
-      "radioName": "黄昏の流れ星の星",
+      "nickname": "ぁゎゎ",
+      "radioName": "疾風の船長将軍",
       "level": 1,
       "attr": null,
       "titleId": "top10",
