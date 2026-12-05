@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-pet-page v2 -->
+<!-- spoon-pet-page v3 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -47,7 +47,17 @@
   input[type="text"] { width: 100%; border: 2px solid #e3d0a0; border-radius: 10px; padding: 10px; font-size: 15px; font-family: inherit; background: #fffdf6; color: #4a3b2c; }
   .hearts { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
   .hearts span { position: absolute; bottom: 8px; font-size: 22px; animation: floatUp 1.6s ease-out forwards; }
+  .hearts span.spark { animation: floatUp 2.2s ease-out forwards; }
   @keyframes floatUp { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-190px); opacity: 0; } }
+  .zzz { position: absolute; top: 12px; left: 14px; pointer-events: none; }
+  .zzz span { position: absolute; font-weight: 900; color: #7a68b8; opacity: 0; animation: zFloat 3.6s ease-in-out infinite; }
+  .zzz span:nth-child(1) { font-size: 17px; animation-delay: 0s; }
+  .zzz span:nth-child(2) { font-size: 23px; animation-delay: 1.2s; }
+  .zzz span:nth-child(3) { font-size: 30px; animation-delay: 2.4s; }
+  @keyframes zFloat { 0% { transform: translate(0, 10px); opacity: 0; } 30% { opacity: .9; } 100% { transform: translate(16px, -34px); opacity: 0; } }
+  .stageBox.clickable { cursor: pointer; }
+  .stageBox.amae video, .stageBox.amae img.pet { transform: scale(1.09); transition: transform .45s ease; }
+  .stageBox video, .stageBox img.pet { transition: transform .45s ease; }
   @keyframes bouncePet { 0%,100% { transform: translateY(0); } 30% { transform: translateY(-14px); } 60% { transform: translateY(0); } }
   .bouncing video, .bouncing img.pet { animation: bouncePet .55s ease; }
 </style>
@@ -88,6 +98,12 @@
   var lastCryKey = '';
   var callUntil = 0;
   var audioCtx = null;
+  // 行動パターン（game155）: idle（待機）／joy（喜び）／call（呼んでいる）／
+  // sleep（眠い）／act（ランダム仕草）。joy と act はワンショットで、終わったら
+  // 待機（お知らせ中は call）へ戻る
+  var pattern = 'idle';
+  var lastHeartCount = null; // petState.heartCounts の前回値（増加検知用）
+  var nextActAt = Date.now() + 20000 + Math.random() * 25000; // ランダム仕草の次回予定
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
@@ -97,11 +113,14 @@
     var n = stage === 2 ? 2 : (stage === 5 ? 5 : 3);
     return 'pet/' + speciesId + '-' + n + '.webp';
   }
-  function videoFile(speciesId, stage, call) {
-    var suffix = call ? '-call' : '';
-    if (!speciesId || stage <= 1) return 'pet/egg' + suffix + '.mp4';
-    var n = Math.min(5, Math.max(2, stage));
-    return 'pet/' + speciesId + '-' + n + suffix + '.mp4';
+  function videoFile(speciesId, stage, pat) {
+    // サーバ側 petVideoFile と同じ解決（段階4は段階3の動画を共用。卵は2種のみ）
+    if (!speciesId || stage <= 1) {
+      return (pat === 'call' || pat === 'joy' || pat === 'act') ? 'pet/egg-call.mp4' : 'pet/egg-idle.mp4';
+    }
+    var n = stage === 2 ? 2 : (stage === 5 ? 5 : 3);
+    var p = (pat === 'joy' || pat === 'call' || pat === 'sleep' || pat === 'act') ? pat : 'idle';
+    return 'pet/' + speciesId + '-' + n + '-' + p + '.mp4';
   }
   function catOf(me) {
     for (var i = 0; i < CATS.length; i++) if (CATS[i].key === (me && me.category)) return CATS[i];
@@ -190,8 +209,9 @@
       progress = '<p class="petMeta">いちばん大きく育ちました（' + me.points + ' ポイント）</p>';
     }
     var mediaHtml = live
-      ? '<video id="petVideo" src="' + videoFile(me.speciesId, stage, false) + '" poster="' + stillFile(me.speciesId, stage) + '" autoplay loop muted playsinline></video>'
-      : '<img class="pet" src="' + stillFile(me.speciesId, stage) + '" alt="">'
+      ? '<video id="petVideo" src="' + videoFile(me.speciesId, stage, 'idle') + '" poster="' + stillFile(me.speciesId, stage) + '" autoplay loop muted playsinline></video>'
+      : '<video id="petVideo" src="' + videoFile(me.speciesId, stage, 'sleep') + '" poster="' + stillFile(me.speciesId, stage) + '" autoplay loop muted playsinline></video>'
+        + '<div class="zzz"><span>Z</span><span>Z</span><span>Z</span></div>'
         + '<div class="sleepBadge">💤 眠っています</div>';
     var html = '<div class="card">'
       + '<div class="stageBox' + (stage === 4 ? ' grown4' : '') + '" id="stageBox">' + mediaHtml + '<div class="hearts" id="hearts"></div></div>'
@@ -207,14 +227,27 @@
       + '<p class="msg" id="nameMsg"></p>'
       + '</div>';
     main.innerHTML = html;
+    pattern = live ? 'idle' : 'sleep';
     var vid = document.getElementById('petVideo');
     if (vid) {
       vid.addEventListener('error', function () {
+        // 動画が無い環境（キット等）では静止画に倒れる
         var img = document.createElement('img');
         img.className = 'pet';
         img.src = stillFile(me.speciesId, stage);
         vid.replaceWith(img);
       }, true);
+      vid.addEventListener('ended', function () {
+        // ワンショット（喜び・仕草）が終わったら待機（お知らせ中は呼びかけ）へ
+        if (pattern === 'joy' || pattern === 'act') backToIdle(me);
+      });
+    }
+    var stageBoxEl = document.getElementById('stageBox');
+    if (stageBoxEl && live) {
+      stageBoxEl.classList.add('clickable');
+      // ペットをタップ＝喜び。ダブルタップ＝甘え（寄ってくる＋仕草）
+      stageBoxEl.addEventListener('click', function () { react(me); });
+      stageBoxEl.addEventListener('dblclick', function () { amaeru(me); });
     }
     var nameMsg = document.getElementById('nameMsg');
     var nameBtn = document.getElementById('nameBtn');
@@ -240,24 +273,10 @@
       });
     });
     var react = function () {
+      // タップ／ボタン共通の反応（game155）: 喜びモーション＋反応音＋ハート
+      playJoy(me);
       if (cat) playSe('pet/se/' + cat.key + '-react.mp3');
-      callUntil = Date.now() + 2500;
-      swapVideo(me, true);
-      var box = document.getElementById('stageBox');
-      if (box) {
-        box.classList.remove('bouncing');
-        void box.offsetWidth;
-        box.classList.add('bouncing');
-        var h = document.getElementById('hearts');
-        if (h) {
-          var s = document.createElement('span');
-          s.textContent = '💗';
-          s.style.left = (30 + Math.random() * 40) + '%';
-          h.appendChild(s);
-          setTimeout(function () { s.remove(); }, 1700);
-        }
-      }
-      setTimeout(function () { if (Date.now() >= callUntil) swapVideo(me, false); }, 2600);
+      floatMarks('💗', 1, '');
     };
     var petBtn = document.getElementById('petBtn');
     if (petBtn) petBtn.addEventListener('click', react);
@@ -274,22 +293,110 @@
       }
     });
     tickTimer(me);
+    checkCelebration(me);
   }
 
-  function swapVideo(me, call) {
+  // ===== 行動パターンの切り替え（game155） =====
+  function setPattern(me, pat) {
+    pattern = pat;
     var v = document.getElementById('petVideo');
     if (!v) return;
-    var src = videoFile(me.speciesId, me.stage || 1, call);
-    if (v.getAttribute('src') !== src) {
-      v.src = src;
-      var p = v.play();
-      if (p && p.catch) p.catch(function () {});
+    var src = videoFile(me.speciesId, me.stage || 1, pat);
+    v.loop = (pat === 'idle' || pat === 'call' || pat === 'sleep');
+    if (v.getAttribute('src') !== src) v.src = src;
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  function backToIdle(me) {
+    // お知らせ表示の残り時間がある間は呼びかけを優先し、喜びで上書きしない
+    setPattern(me, Date.now() < callUntil ? 'call' : 'idle');
+  }
+  function playJoy(me) {
+    if (Date.now() < callUntil) return; // お知らせ中は呼びかけ優先
+    setPattern(me, 'joy');
+  }
+  function floatMarks(ch, count, cls) {
+    var h = document.getElementById('hearts');
+    if (!h) return;
+    for (var i = 0; i < count; i++) {
+      var s = document.createElement('span');
+      s.textContent = ch;
+      if (cls) s.className = cls;
+      s.style.left = (18 + Math.random() * 64) + '%';
+      s.style.animationDelay = (i * 0.18) + 's';
+      h.appendChild(s);
+      setTimeout(function (el) { el.remove(); }, 2400, s);
+    }
+  }
+  // 甘え（ダブルタップ）: 寄ってくる（拡大）＋仕草＋ハート。タップの喜びとは別モーション
+  function amaeru(me) {
+    if (!isLive() || Date.now() < callUntil) return;
+    var cat = catOf(me);
+    if (cat) playSe('pet/se/' + cat.key + '-react.mp3');
+    setPattern(me, 'act');
+    var box = document.getElementById('stageBox');
+    if (box) {
+      box.classList.add('amae');
+      setTimeout(function () { box.classList.remove('amae'); }, 2400);
+    }
+    floatMarks('💗', 2, '');
+  }
+  // 待機中のランダム仕草（Idle_Action）: たまに短い仕草を差し込む
+  function maybeAct(me) {
+    if (pattern !== 'idle' || !isLive() || Date.now() < callUntil) return;
+    if (Date.now() < nextActAt) return;
+    nextActAt = Date.now() + 25000 + Math.random() * 35000;
+    setPattern(me, 'act');
+  }
+  // 自分のハートが増えたら喜ぶ（petState.heartCounts の購読で検知。配信中のみ）
+  function checkHeartJoy(me) {
+    if (!fbState || !fbState.heartCounts || !myHash || !me) return;
+    var c = fbState.heartCounts[myHash];
+    if (typeof c !== 'number') return;
+    if (lastHeartCount === null) { lastHeartCount = c; return; }
+    if (c <= lastHeartCount) return;
+    lastHeartCount = c;
+    if (!isLive() || Date.now() < callUntil) return;
+    playJoy(me);
+    var cat = catOf(me);
+    if (cat) playSe('pet/se/' + cat.key + '-react.mp3');
+    floatMarks('💗', 1, '');
+  }
+  // 成長演出: 段階が上がったあと本人が開いたときに1回だけ祝う（ページ内だけ。
+  // チャット投稿や外部通知はしない）。段階1→2 は孵化の文言にする
+  function celebrate(me, fromStage) {
+    var hatch = (fromStage || 9) <= 1 && (me.stage || 1) >= 2;
+    banner.textContent = hatch ? '🐣 たまごから ペットが生まれました！' : '🎉 ペットが「' + (me.stageName || '') + '」に育ちました！';
+    banner.classList.add('show');
+    var cat = catOf(me);
+    if (cat) playSe('pet/se/' + cat.key + '-cry.mp3');
+    playJoy(me);
+    floatMarks('✨', 5, 'spark');
+    setTimeout(function () {
+      banner.classList.remove('show');
+      banner.textContent = '🔔 ハートの時間だよ！';
+    }, 6000);
+  }
+  function checkCelebration(me) {
+    if (TRIAL || !myHash || !me) return;
+    var key = 'petSeenStage:' + myHash;
+    var seen = null;
+    try { seen = Number(localStorage.getItem(key)); } catch (e) {}
+    if (!seen || !isFinite(seen) || seen < 1) {
+      try { localStorage.setItem(key, String(me.stage || 1)); } catch (e) {}
+      return;
+    }
+    if ((me.stage || 1) > seen) {
+      try { localStorage.setItem(key, String(me.stage)); } catch (e) {}
+      celebrate(me, seen);
     }
   }
 
   function tickTimer(me) {
     var box = document.getElementById('timerBox');
     if (!box) return;
+    maybeAct(me);
+    checkHeartJoy(me);
     if (!isLive()) { box.innerHTML = '<div class="cap">配信が始まるとタイマーが動き出します</div>'; return; }
     var startAt = heartStartAt(me);
     if (!startAt) {
@@ -317,9 +424,9 @@
     var cat = catOf(me);
     if (cat) playSe('pet/se/' + cat.key + '-cry.mp3');
     callUntil = Date.now() + 6000;
-    swapVideo(me, true);
+    setPattern(me, 'call');
     banner.classList.add('show');
-    setTimeout(function () { banner.classList.remove('show'); if (Date.now() >= callUntil) swapVideo(me, false); }, 6000);
+    setTimeout(function () { banner.classList.remove('show'); if (Date.now() >= callUntil) backToIdle(me); }, 6000);
   }
 
   // ===== トライアル（体験）モード（game154）: すべてブラウザ内サンドボックス =====
@@ -355,6 +462,13 @@
       + '<label class="lbl">成長段階のプレビュー（1〜5）</label><div class="btnRow" style="margin-top:0">' + stageBtns + '</div>'
       + '<div class="btnRow"><button type="button" class="sub2" id="trialLiveBtn">' + (trialState.live ? '💤 配信外（眠っています）表示に切り替え' : '▶ 配信中の表示に切り替え') + '</button>'
       + '<button type="button" class="sub2" id="trialCryBtn">🔔 お知らせデモを再生</button></div>'
+      + '<label class="lbl">行動パターンのプレビュー（game155）</label>'
+      + '<div class="btnRow" style="margin-top:0">'
+      + '<button type="button" class="sub2" data-tpat="idle"' + (trialState.category ? '' : ' disabled') + '>待機</button>'
+      + '<button type="button" class="sub2" data-tpat="joy"' + (trialState.category ? '' : ' disabled') + '>喜び</button>'
+      + '<button type="button" class="sub2" data-tpat="call"' + (trialState.category ? '' : ' disabled') + '>呼んでいる</button>'
+      + '<button type="button" class="sub2" data-tpat="sleep"' + (trialState.category ? '' : ' disabled') + '>眠い</button>'
+      + '<button type="button" class="sub2" data-tpat="cele"' + (trialState.category ? '' : ' disabled') + '>成長演出</button></div>'
       + '<p class="msg" id="trialMsg"></p></div>';
     var btns = trialBar.querySelectorAll('[data-tstage]');
     for (var j = 0; j < btns.length; j++) {
@@ -373,6 +487,32 @@
       if (msg) msg.textContent = 'お知らせデモを再生しました（本番では、最初のハートから10分ごとに自動で鳴ります）';
       presentCry(trialMe());
     });
+    // 行動パターンのプレビュー（game155）: その場で動画を切り替えて確認する
+    var patBtns = trialBar.querySelectorAll('[data-tpat]');
+    for (var k = 0; k < patBtns.length; k++) {
+      patBtns[k].addEventListener('click', function () {
+        var pat = this.getAttribute('data-tpat');
+        var msg = document.getElementById('trialMsg');
+        if (!trialState.category) { if (msg) msg.textContent = '先にペットの種類を選んでください'; return; }
+        var me = trialMe();
+        if (pat === 'sleep') {
+          trialState.live = false;
+          renderTrial();
+          var m2 = document.getElementById('trialMsg');
+          if (m2) m2.textContent = '「眠い」パターンです（配信外の表示。本番では配信が終わるとこの表示になります）';
+          return;
+        }
+        if (!trialState.live) { trialState.live = true; renderTrial(); me = trialMe(); msg = document.getElementById('trialMsg'); }
+        if (pat === 'idle') { setPattern(me, 'idle'); if (msg) msg.textContent = '「待機」パターンです'; }
+        if (pat === 'joy') { playJoy(me); var c2 = catOf(me); if (c2) playSe('pet/se/' + c2.key + '-react.mp3'); if (msg) msg.textContent = '「喜び」パターンです（本番ではタップや自分のハートで再生されます）'; }
+        if (pat === 'call') { presentCry(me); if (msg) msg.textContent = '「呼んでいる」パターンです（ハートタイマーのお知らせ）'; }
+        if (pat === 'cele') {
+          if (trialState.stage < 2) { if (msg) msg.textContent = '成長演出は段階2以上で試せます（上の段階ボタンで切り替えてください）'; return; }
+          celebrate(me, trialState.stage - 1);
+          if (msg) msg.textContent = '成長演出です（本番では、段階が上がったあと本人が開いたとき1回だけ再生されます）';
+        }
+      });
+    }
   }
   function renderTrial() {
     renderTrialBar();
@@ -415,6 +555,8 @@
       window.firebase.database().ref('rooms/' + ROOM_ID + '/petState').on('value', function (snap) {
         fbState = snap.val();
         if (data) render();
+        // ハート累計の増加は再描画を待たず、その場で喜びモーションへ（game155）
+        if (data && myHash && data.people && data.people[myHash] && data.people[myHash].hasPet) checkHeartJoy(data.people[myHash]);
       });
     } catch (e) {}
   }
