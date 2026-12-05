@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T17:34:31.753Z",
+  "updatedAt": "2026-12-05T17:58:27.161Z",
   "live": true,
   "people": {
     "a4a3d479ae7142a3a2bc8f18389ec12e05bcb0235a5a9ec37f4306c5e352352c": {
@@ -117,16 +117,16 @@
     },
     "3b0e540c4acf7723d624964762335cb585731ea7773eb8c84f70887610cd73d0": {
       "nickname": "月野 弥太郎⑅︎◡̈︎*𓈒𓂂𖧷 ",
-      "hasPet": false,
-      "category": null,
-      "speciesId": null,
-      "speciesName": null,
+      "hasPet": true,
+      "category": "dog",
+      "speciesId": "shiba",
+      "speciesName": "柴犬",
       "name": null,
       "stage": 1,
       "stageName": "たまご",
       "earnedStage": 1,
       "evolutionReady": false,
-      "points": 7,
+      "points": 0,
       "nextStagePoints": 1,
       "heartStartAt": null,
       "nextRenameAt": null
