@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T17:38:11.649Z",
+  "updatedAt": "2026-12-05T17:39:14.485Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -65,7 +65,7 @@
         "draw": 0
       },
       "honors": {
-        "rank": 7,
+        "rank": 8,
         "titleId": "top10",
         "titleText": "FMスプニ レギュラーDJ",
         "frame": null,
@@ -752,7 +752,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0
       },
-      "exp": 4,
+      "exp": 5,
       "expNext": 10,
       "params": {
         "atk": 10,
@@ -775,7 +775,7 @@
         "draw": 0
       },
       "honors": {
-        "rank": 8,
+        "rank": 7,
         "titleId": "top10",
         "titleText": "FMスプニ レギュラーDJ",
         "frame": null,
@@ -821,14 +821,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 12,
         "visitsLeft": 2,
-        "stayLeftSec": 1592
+        "stayLeftSec": 1292
       },
       "signalsTotal": {
         "hearts": 7,
         "spoons": 0,
         "comments": 28,
         "visits": 6,
-        "stayMin": 123
+        "stayMin": 128
       },
       "img": null,
       "pair": {
@@ -1526,8 +1526,8 @@
     },
     {
       "rank": 7,
-      "nickname": "あかちゃん。𝒮⁶ 🌙🌞ꕥ",
-      "radioName": "夢追う番人卿",
+      "nickname": "月野 弥太郎⑅︎◡̈︎*𓈒𓂂𖧷 ",
+      "radioName": "黄昏の流れ星の星",
       "level": 1,
       "attr": null,
       "titleId": "top10",
@@ -1535,12 +1535,12 @@
       "frame": null,
       "crown": false,
       "pvpWin": 0,
-      "exp": 4
+      "exp": 5
     },
     {
       "rank": 8,
-      "nickname": "月野 弥太郎⑅︎◡̈︎*𓈒𓂂𖧷 ",
-      "radioName": "黄昏の流れ星の星",
+      "nickname": "あかちゃん。𝒮⁶ 🌙🌞ꕥ",
+      "radioName": "夢追う番人卿",
       "level": 1,
       "attr": null,
       "titleId": "top10",
