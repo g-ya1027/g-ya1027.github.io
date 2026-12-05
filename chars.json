@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T15:02:37.980Z",
+  "updatedAt": "2026-12-05T17:40:36.727Z",
   "people": [
     {
       "token": "5ba6ffcd77bfe2f6",
@@ -18,7 +18,7 @@
       "battle": {
         "level": 1,
         "rankName": "見習いDJ",
-        "rank": 7,
+        "rank": 8,
         "wins": 0,
         "losses": 0,
         "draws": 0,
@@ -229,7 +229,7 @@
       "battle": {
         "level": 1,
         "rankName": "見習いDJ",
-        "rank": 8,
+        "rank": 9,
         "wins": 0,
         "losses": 0,
         "draws": 0,
@@ -255,13 +255,13 @@
         "b": "chars/dOKX_qA4YFBFYT1wVyAPLQ-b.png",
         "kind": "gender"
       },
-      "chosen": null,
+      "chosen": "a",
       "reroll": "ok",
       "rerollNextAt": null,
       "battle": {
         "level": 1,
         "rankName": "見習いDJ",
-        "rank": 10,
+        "rank": 7,
         "wins": 0,
         "losses": 0,
         "draws": 0,
@@ -270,9 +270,14 @@
       },
       "history": {
         "firstSeen": "2026-11-01T09:52:10.732Z",
-        "lastSeen": "2026-11-23T08:13:09.476Z",
-        "totalVisits": 5,
-        "days": [],
+        "lastSeen": "2026-12-05T17:29:22.599Z",
+        "totalVisits": 6,
+        "days": [
+          {
+            "date": "2026-12-06",
+            "count": 1
+          }
+        ],
         "since": "2026-11-24"
       },
       "listenStamps": null
@@ -357,7 +362,7 @@
       "battle": {
         "level": 1,
         "rankName": "見習いDJ",
-        "rank": 9,
+        "rank": 10,
         "wins": 0,
         "losses": 0,
         "draws": 0,
