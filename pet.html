@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-pet-page v3 -->
+<!-- spoon-pet-page v6 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -87,7 +87,7 @@
   // 書き込み）・pet.json の取得・Firebase 購読は一切行わない（バトルの ?trial=1 と同方式）。
   var TRIAL = params.get('trial') === '1';
   var STAGE_NAMES = ["たまご","あかちゃん","こども","わかもの","せいちょう"];
-  var THRESHOLDS = [0, 10, 30, 70, 150];
+  var THRESHOLDS = [0, 1, 30, 70, 150];
   var trialState = { category: null, name: null, stage: 1, live: true };
   var main = document.getElementById('main');
   var banner = document.getElementById('cryBanner');
@@ -108,17 +108,23 @@
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
   }
+  function formN(speciesId, stage) {
+    // サーバ側 petFormN と同じ解決（段階4も全種が固有アート。game157 で固有化が完了）
+    if (stage === 2) return 2;
+    if (stage === 5) return 5;
+    if (stage === 4 && speciesId) return 4;
+    return 3;
+  }
   function stillFile(speciesId, stage) {
     if (!speciesId || stage <= 1) return 'pet/egg.webp';
-    var n = stage === 2 ? 2 : (stage === 5 ? 5 : 3);
-    return 'pet/' + speciesId + '-' + n + '.webp';
+    return 'pet/' + speciesId + '-' + formN(speciesId, stage) + '.webp';
   }
   function videoFile(speciesId, stage, pat) {
-    // サーバ側 petVideoFile と同じ解決（段階4は段階3の動画を共用。卵は2種のみ）
+    // サーバ側 petVideoFile と同じ解決（卵は2種のみ）
     if (!speciesId || stage <= 1) {
       return (pat === 'call' || pat === 'joy' || pat === 'act') ? 'pet/egg-call.mp4' : 'pet/egg-idle.mp4';
     }
-    var n = stage === 2 ? 2 : (stage === 5 ? 5 : 3);
+    var n = formN(speciesId, stage);
     var p = (pat === 'joy' || pat === 'call' || pat === 'sleep' || pat === 'act') ? pat : 'idle';
     return 'pet/' + speciesId + '-' + n + '-' + p + '.mp4';
   }
@@ -202,9 +208,9 @@
     for (var i = 1; i <= 5; i++) dots += i <= stage ? '●' : '<span class="off">●</span>';
     var progress = '';
     if (me.nextStagePoints != null) {
-      var prev = [0, 10, 30, 70, 150][stage - 1] || 0;
+      var prev = [0, 1, 30, 70, 150][stage - 1] || 0;
       var pct = Math.max(0, Math.min(100, Math.round(((me.points - prev) / (me.nextStagePoints - prev)) * 100)));
-      progress = '<div class="bar"><div style="width:' + pct + '%"></div></div><p class="petMeta">あと ' + (me.nextStagePoints - me.points) + ' ポイントで次の段階（現在 ' + me.points + ' ポイント）</p>';
+      progress = '<div class="bar"><div style="width:' + pct + '%"></div></div><p class="petMeta">あと ' + Math.max(0, me.nextStagePoints - me.points) + ' ポイントで次の段階（現在 ' + me.points + ' ポイント）</p>'; // game158: 到達済み・未視認の間は負数にしない
     } else {
       progress = '<p class="petMeta">いちばん大きく育ちました（' + me.points + ' ポイント）</p>';
     }
@@ -214,12 +220,12 @@
         + '<div class="zzz"><span>Z</span><span>Z</span><span>Z</span></div>'
         + '<div class="sleepBadge">💤 眠っています</div>';
     var html = '<div class="card">'
-      + '<div class="stageBox' + (stage === 4 ? ' grown4' : '') + '" id="stageBox">' + mediaHtml + '<div class="hearts" id="hearts"></div></div>'
+      + '<div class="stageBox" id="stageBox">' + mediaHtml + '<div class="hearts" id="hearts"></div></div>'
       + '<div class="petName">' + esc(dispName) + '</div>'
       + '<p class="petMeta">' + esc(cat ? cat.speciesName : '') + ' ／ 段階: ' + esc(me.stageName || '') + '</p>'
       + '<div class="dots">' + dots + '</div>'
       + progress
-      + (live ? '<div class="timerBox" id="timerBox"><div class="cap">読み込み中…</div></div>' : '<p class="petMeta" style="margin-top:10px">配信が始まると、ここで会えます。次の配信で待ってるね。</p>')
+      + (live ? '<div class="timerBox" id="timerBox"><div class="cap">読み込み中…</div></div>' : '<p class="petMeta" style="margin-top:10px">配信が始まると、ここで会えます。次の配信で待ってるね。</p>' + (me.evolutionReady ? '<p class="petMeta">🎉 次の段階に育っています！ 配信中にこのページを開くと、進化するところを見られます。</p>' : ''))
       + (live ? '<div class="btnRow"><button type="button" class="act" id="petBtn">なでる</button><button type="button" class="act" id="playBtn">あそぶ</button><button type="button" class="sub2" id="pipBtn">小さな窓で浮かせる</button></div>' : '')
       + '<p class="msg" id="petMsg"></p>'
       + '<label class="lbl">ペットの名前（付け直しは週に1回まで）</label>'
@@ -293,7 +299,7 @@
       }
     });
     tickTimer(me);
-    checkCelebration(me);
+    maybeEvolve(me);
   }
 
   // ===== 行動パターンの切り替え（game155） =====
@@ -377,19 +383,38 @@
       banner.textContent = '🔔 ハートの時間だよ！';
     }, 6000);
   }
-  function checkCelebration(me) {
-    if (TRIAL || !myHash || !me) return;
-    var key = 'petSeenStage:' + myHash;
-    var seen = null;
-    try { seen = Number(localStorage.getItem(key)); } catch (e) {}
-    if (!seen || !isFinite(seen) || seen < 1) {
-      try { localStorage.setItem(key, String(me.stage || 1)); } catch (e) {}
-      return;
-    }
-    if ((me.stage || 1) > seen) {
-      try { localStorage.setItem(key, String(me.stage)); } catch (e) {}
-      celebrate(me, seen);
-    }
+  // 進化は本人がページを見ている時だけ（game158）: pet.json の stage は bot 側の
+  // 「表示段階」で、到達段階（earnedStage）が上回ると evolutionReady が立つ。
+  // 開いている間に1段階ずつ演出（celebrate）を再生し、見終わるごとに petOps へ
+  // 'evolve' の合図を送る（bot が表示段階を1つ進める）。複数段階ぶん溜まって
+  // いても、合図→再読み込み→次の演出、と1つずつ進む。ページを閉じたら残りは
+  // 次回に持ち越し。合図が届かない環境（Firebase ルールの 'evolve' 未追加など）
+  // では表示段階が進まず、進化は確定しない（安全側に倒れる）。
+  var evolving = false;
+  function maybeEvolve(me) {
+    if (TRIAL || evolving || !me || !me.evolutionReady) return;
+    if (!isLive()) return; // 配信外は眠っているので、進化は配信中に開いたとき
+    evolving = true;
+    setTimeout(function () { evolveStep(me); }, 1600);
+  }
+  function evolveStep(me) {
+    var from = me.stage || 1;
+    var target = Math.min(from + 1, me.earnedStage || from);
+    if (target <= from) { evolving = false; return; }
+    var next = {};
+    for (var k in me) next[k] = me[k];
+    next.stage = target;
+    next.stageName = STAGE_NAMES[target - 1];
+    next.nextStagePoints = target < 5 ? THRESHOLDS[target] : null;
+    next.evolutionReady = (me.earnedStage || target) > target;
+    renderPet(next);
+    celebrate(next, from);
+    setTimeout(function () {
+      sendOp({ kind: 'evolve', token: token, t: Date.now() }).then(function () {
+        evolving = false;
+        setTimeout(loadData, 2500);
+      });
+    }, 3200);
   }
 
   function tickTimer(me) {
@@ -534,7 +559,7 @@
       return;
     }
     // 表示に影響する値が変わったときだけ描き直す（動画や名前入力を守るため）
-    var sig = ['pet', me.category, me.stage, me.points, me.name || '', isLive() ? '1' : '0', heartStartAt(me) || '', me.nextRenameAt || ''].join('|');
+    var sig = ['pet', me.category, me.stage, me.points, me.name || '', isLive() ? '1' : '0', heartStartAt(me) || '', me.nextRenameAt || '', me.evolutionReady ? 'E' + (me.earnedStage || '') : ''].join('|');
     if (sig === renderSig) { tickTimer(me); return; }
     renderSig = sig;
     renderPet(me);
