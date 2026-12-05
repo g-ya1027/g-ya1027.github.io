@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T17:54:03.956Z",
+  "updatedAt": "2026-12-05T18:04:26.409Z",
   "metric": "exp",
   "entries": [
     {
@@ -57,6 +57,19 @@
     },
     {
       "rank": 5,
+      "nickname": "月野 弥太郎⑅︎◡̈︎*𓈒𓂂𖧷 ",
+      "radioName": "黄昏の流れ星の星",
+      "level": 1,
+      "attr": null,
+      "titleId": "top10",
+      "titleText": "FMスプニ レギュラーDJ",
+      "frame": null,
+      "crown": false,
+      "pvpWin": 0,
+      "exp": 8
+    },
+    {
+      "rank": 6,
       "nickname": "しょこ",
       "radioName": "黄昏の番人総長",
       "level": 1,
@@ -67,19 +80,6 @@
       "crown": false,
       "pvpWin": 0,
       "exp": 7
-    },
-    {
-      "rank": 6,
-      "nickname": "月野 弥太郎⑅︎◡̈︎*𓈒𓂂𖧷 ",
-      "radioName": "黄昏の流れ星の星",
-      "level": 1,
-      "attr": null,
-      "titleId": "top10",
-      "titleText": "FMスプニ レギュラーDJ",
-      "frame": null,
-      "crown": false,
-      "pvpWin": 0,
-      "exp": 6
     },
     {
       "rank": 7,
