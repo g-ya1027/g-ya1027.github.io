@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T18:13:45.942Z",
+  "updatedAt": "2026-12-05T18:18:38.134Z",
   "metric": "exp",
   "entries": [
     {
@@ -59,14 +59,14 @@
       "rank": 5,
       "nickname": "月野 弥太郎⑅︎◡̈︎*𓈒𓂂𖧷 ",
       "radioName": "黄昏の流れ星の星",
-      "level": 1,
+      "level": 2,
       "attr": null,
       "titleId": "top10",
       "titleText": "FMスプニ レギュラーDJ",
       "frame": null,
       "crown": false,
       "pvpWin": 0,
-      "exp": 9
+      "exp": 10
     },
     {
       "rank": 6,
