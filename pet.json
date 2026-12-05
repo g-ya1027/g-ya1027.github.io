@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T17:58:27.161Z",
+  "updatedAt": "2026-12-05T18:06:38.120Z",
   "live": true,
   "people": {
     "a4a3d479ae7142a3a2bc8f18389ec12e05bcb0235a5a9ec37f4306c5e352352c": {
@@ -124,9 +124,9 @@
       "name": null,
       "stage": 1,
       "stageName": "たまご",
-      "earnedStage": 1,
-      "evolutionReady": false,
-      "points": 0,
+      "earnedStage": 2,
+      "evolutionReady": true,
+      "points": 1,
       "nextStagePoints": 1,
       "heartStartAt": null,
       "nextRenameAt": null
