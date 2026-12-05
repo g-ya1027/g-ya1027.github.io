@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T18:10:25.066Z",
+  "updatedAt": "2026-12-05T18:11:54.049Z",
   "live": true,
   "people": {
     "a4a3d479ae7142a3a2bc8f18389ec12e05bcb0235a5a9ec37f4306c5e352352c": {
@@ -122,12 +122,12 @@
       "speciesId": "shiba",
       "speciesName": "柴犬",
       "name": null,
-      "stage": 1,
-      "stageName": "たまご",
+      "stage": 2,
+      "stageName": "あかちゃん",
       "earnedStage": 2,
-      "evolutionReady": true,
+      "evolutionReady": false,
       "points": 1,
-      "nextStagePoints": 1,
+      "nextStagePoints": 30,
       "heartStartAt": 1796494222562,
       "nextRenameAt": null
     },
