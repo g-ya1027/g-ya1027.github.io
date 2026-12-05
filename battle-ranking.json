@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T17:34:01.287Z",
+  "updatedAt": "2026-12-05T17:39:14.487Z",
   "metric": "exp",
   "entries": [
     {
@@ -83,8 +83,8 @@
     },
     {
       "rank": 7,
-      "nickname": "あかちゃん。𝒮⁶ 🌙🌞ꕥ",
-      "radioName": "夢追う番人卿",
+      "nickname": "月野 弥太郎⑅︎◡̈︎*𓈒𓂂𖧷 ",
+      "radioName": "黄昏の流れ星の星",
       "level": 1,
       "attr": null,
       "titleId": "top10",
@@ -92,12 +92,12 @@
       "frame": null,
       "crown": false,
       "pvpWin": 0,
-      "exp": 4
+      "exp": 5
     },
     {
       "rank": 8,
-      "nickname": "月野 弥太郎⑅︎◡̈︎*𓈒𓂂𖧷 ",
-      "radioName": "黄昏の流れ星の星",
+      "nickname": "あかちゃん。𝒮⁶ 🌙🌞ꕥ",
+      "radioName": "夢追う番人卿",
       "level": 1,
       "attr": null,
       "titleId": "top10",
