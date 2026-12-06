@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:30:16.859Z",
+  "updatedAt": "2026-12-06T11:31:55.213Z",
   "people": [
     {
       "token": "5ba6ffcd77bfe2f6",
@@ -15,19 +15,19 @@
       "chosen": "b",
       "reroll": "ok",
       "rerollNextAt": null,
-      "registered": false,
+      "registered": true,
       "attrInitial": "土",
-      "attrDecided": null,
+      "attrDecided": "光",
       "battle": {
         "level": 1,
         "rankName": "見習いDJ",
-        "rank": 8,
+        "rank": 7,
         "wins": 0,
         "losses": 0,
         "draws": 0,
-        "attr": null,
+        "attr": "光",
         "attrInitial": "土",
-        "awaiting": true,
+        "awaiting": false,
         "stage": 0
       },
       "history": {
@@ -233,7 +233,7 @@
       "battle": {
         "level": 1,
         "rankName": "見習いDJ",
-        "rank": 7,
+        "rank": 8,
         "wins": 0,
         "losses": 0,
         "draws": 0,
