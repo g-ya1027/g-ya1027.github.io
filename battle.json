@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:50:32.868Z",
+  "updatedAt": "2026-12-06T11:51:37.130Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -114,16 +114,16 @@
       "signals": {
         "heartsLeft": 8,
         "spoonsLeft": 0,
-        "commentsLeft": 13,
+        "commentsLeft": 12,
         "visitsLeft": 5,
-        "stayLeftSec": 1029
+        "stayLeftSec": 997
       },
       "signalsTotal": {
         "hearts": 12,
         "spoons": 0,
-        "comments": 47,
+        "comments": 48,
         "visits": 12,
-        "stayMin": 132
+        "stayMin": 133
       },
       "img": "chars/IX2hcFW5vZmQzOFHy1THKQ-b.png",
       "pair": {
@@ -216,14 +216,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 5,
         "visitsLeft": 4,
-        "stayLeftSec": 1147
+        "stayLeftSec": 1115
       },
       "signalsTotal": {
         "hearts": 16,
         "spoons": 0,
         "comments": 95,
         "visits": 12,
-        "stayMin": 232
+        "stayMin": 233
       },
       "img": "chars/Lnrdo_b3TeGyRY8fNTyEhA-a.png",
       "pair": {
@@ -456,7 +456,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-06T11:50:30.755Z"
+        "updatedAt": "2026-12-06T11:50:45.867Z"
       },
       "bp": 2,
       "unspentAlloc": 0,
@@ -527,16 +527,16 @@
         ]
       },
       "signals": {
-        "heartsLeft": 3,
+        "heartsLeft": 2,
         "spoonsLeft": 0,
-        "commentsLeft": 1,
+        "commentsLeft": 0,
         "visitsLeft": 2,
         "stayLeftSec": 1310
       },
       "signalsTotal": {
-        "hearts": 37,
+        "hearts": 38,
         "spoons": 7,
-        "comments": 139,
+        "comments": 140,
         "visits": 6,
         "stayMin": 218
       },
@@ -548,13 +548,13 @@
       },
       "chosen": "a",
       "lastAction": {
-        "requestId": "rmxbs4ve1id8j",
+        "requestId": "rmxbs5ks94cc3",
         "ok": true,
         "reason": null,
-        "battleId": "bt_6da7d212e4db5fc4",
+        "battleId": "bt_c365a857ce08c723",
         "state": null,
         "kind": "battle_start_npc",
-        "at": "2026-12-06T11:50:13.562Z"
+        "at": "2026-12-06T11:50:45.869Z"
       }
     },
     {
