@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:31:55.213Z",
+  "updatedAt": "2026-12-06T11:33:13.328Z",
   "people": [
     {
       "token": "5ba6ffcd77bfe2f6",
@@ -99,7 +99,7 @@
         "b": "chars/Lnrdo_b3TeGyRY8fNTyEhA-b.png",
         "kind": "gender"
       },
-      "chosen": "a",
+      "chosen": "b",
       "reroll": "ok",
       "rerollNextAt": null,
       "registered": false,
@@ -133,7 +133,17 @@
         ],
         "since": "2026-11-24"
       },
-      "listenStamps": null
+      "listenStamps": {
+        "totalDays": 1,
+        "firstDay": "2026-12-06",
+        "lastDay": "2026-12-06",
+        "days": [
+          "2026-12-06"
+        ],
+        "milestone": null,
+        "nextMilestone": 10,
+        "since": "2026-12-06"
+      }
     },
     {
       "token": "9c9a8171a3df9a8a",
