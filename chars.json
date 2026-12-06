@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:24:19.933Z",
+  "updatedAt": "2026-12-06T11:30:16.859Z",
   "people": [
     {
       "token": "5ba6ffcd77bfe2f6",
@@ -12,7 +12,7 @@
         "b": "chars/IX2hcFW5vZmQzOFHy1THKQ-b.png",
         "kind": "gender"
       },
-      "chosen": null,
+      "chosen": "b",
       "reroll": "ok",
       "rerollNextAt": null,
       "registered": false,
@@ -32,8 +32,8 @@
       },
       "history": {
         "firstSeen": "2026-11-01T09:23:14.826Z",
-        "lastSeen": "2026-11-26T14:02:40.650Z",
-        "totalVisits": 11,
+        "lastSeen": "2026-12-06T11:27:02.129Z",
+        "totalVisits": 12,
         "days": [
           {
             "date": "2026-11-24",
@@ -41,6 +41,10 @@
           },
           {
             "date": "2026-11-26",
+            "count": 1
+          },
+          {
+            "date": "2026-12-06",
             "count": 1
           }
         ],
