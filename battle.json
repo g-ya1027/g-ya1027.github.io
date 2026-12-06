@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:46:58.423Z",
+  "updatedAt": "2026-12-06T11:48:00.535Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -116,7 +116,7 @@
         "spoonsLeft": 0,
         "commentsLeft": 13,
         "visitsLeft": 5,
-        "stayLeftSec": 1234
+        "stayLeftSec": 1206
       },
       "signalsTotal": {
         "hearts": 11,
@@ -216,7 +216,7 @@
         "spoonsLeft": 0,
         "commentsLeft": 5,
         "visitsLeft": 4,
-        "stayLeftSec": 1352
+        "stayLeftSec": 1325
       },
       "signalsTotal": {
         "hearts": 16,
@@ -455,14 +455,14 @@
         "attrValue": 10
       },
       "hp": {
-        "stored": 100,
-        "updatedAt": "2026-12-06T11:45:49.733Z"
+        "stored": 84,
+        "updatedAt": "2026-12-06T11:47:53.081Z"
       },
-      "bp": 0,
+      "bp": 2,
       "unspentAlloc": 0,
       "record": {
         "npcWin": 0,
-        "npcLose": 0,
+        "npcLose": 1,
         "pvpWin": 0,
         "pvpLose": 0,
         "gkWin": 0,
@@ -529,14 +529,14 @@
       "signals": {
         "heartsLeft": 3,
         "spoonsLeft": 0,
-        "commentsLeft": 6,
+        "commentsLeft": 5,
         "visitsLeft": 2,
         "stayLeftSec": 1310
       },
       "signalsTotal": {
         "hearts": 37,
         "spoons": 7,
-        "comments": 134,
+        "comments": 135,
         "visits": 6,
         "stayMin": 218
       },
@@ -548,13 +548,13 @@
       },
       "chosen": "a",
       "lastAction": {
-        "requestId": "rmxbrzxt0g1u6",
+        "requestId": "rmxbs12mh6e7g",
         "ok": false,
         "reason": "すでに対戦中です",
         "battleId": null,
         "state": null,
-        "kind": "gk_start",
-        "at": "2026-12-06T11:46:23.050Z"
+        "kind": "battle_start_npc",
+        "at": "2026-12-06T11:47:16.184Z"
       }
     },
     {
