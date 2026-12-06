@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:43:52.164Z",
+  "updatedAt": "2026-12-06T11:44:54.293Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -212,16 +212,16 @@
         "results": []
       },
       "signals": {
-        "heartsLeft": 5,
+        "heartsLeft": 4,
         "spoonsLeft": 0,
-        "commentsLeft": 7,
+        "commentsLeft": 6,
         "visitsLeft": 4,
         "stayLeftSec": 1652
       },
       "signalsTotal": {
-        "hearts": 15,
+        "hearts": 16,
         "spoons": 0,
-        "comments": 93,
+        "comments": 94,
         "visits": 12,
         "stayMin": 224
       },
@@ -450,7 +450,7 @@
       "exp": 23,
       "expNext": 30,
       "params": {
-        "atk": 10,
+        "atk": 11,
         "def": 5,
         "attrValue": 10
       },
@@ -459,7 +459,7 @@
         "updatedAt": "2026-12-06T11:11:48.667Z"
       },
       "bp": 0,
-      "unspentAlloc": 1,
+      "unspentAlloc": 0,
       "record": {
         "npcWin": 0,
         "npcLose": 0,
@@ -538,13 +538,10 @@
       },
       "chosen": "a",
       "lastAction": {
-        "requestId": "rmxbrw2xfjhyj",
+        "requestId": "rmxbrx5kpafpx",
         "ok": false,
-        "reason": "進行中の対戦がありません",
-        "battleId": null,
-        "state": null,
-        "kind": "resume",
-        "at": "2026-12-06T11:43:22.946Z"
+        "reason": "ステータスポイントがありません",
+        "at": "2026-12-06T11:44:12.493Z"
       }
     },
     {
