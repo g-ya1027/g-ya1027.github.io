@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:46:45.550Z",
+  "updatedAt": "2026-12-06T11:50:42.080Z",
   "people": [
     {
       "token": "5ba6ffcd77bfe2f6",
@@ -213,7 +213,7 @@
         "rankName": "見習いDJ",
         "rank": 1,
         "wins": 0,
-        "losses": 0,
+        "losses": 1,
         "draws": 0,
         "attr": "氷",
         "attrInitial": "氷",
