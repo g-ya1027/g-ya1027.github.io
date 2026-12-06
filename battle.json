@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T12:05:10.785Z",
-  "live": true,
+  "updatedAt": "2026-12-06T15:11:13.242Z",
+  "live": false,
   "gkEnabled": true,
   "gkTiers": [
     {
@@ -116,14 +116,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 4,
         "visitsLeft": 5,
-        "stayLeftSec": 412
+        "stayLeftSec": 124
       },
       "signalsTotal": {
         "hearts": 13,
         "spoons": 0,
         "comments": 56,
         "visits": 12,
-        "stayMin": 143
+        "stayMin": 147
       },
       "img": "chars/IX2hcFW5vZmQzOFHy1THKQ-b.png",
       "pair": {
@@ -216,14 +216,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 4,
         "visitsLeft": 4,
-        "stayLeftSec": 530
+        "stayLeftSec": 242
       },
       "signalsTotal": {
         "hearts": 17,
         "spoons": 0,
         "comments": 96,
         "visits": 12,
-        "stayMin": 243
+        "stayMin": 247
       },
       "img": "chars/Lnrdo_b3TeGyRY8fNTyEhA-a.png",
       "pair": {
@@ -447,7 +447,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0.1111111111111111
       },
-      "exp": 24,
+      "exp": 25,
       "expNext": 30,
       "params": {
         "atk": 11,
@@ -513,7 +513,7 @@
         "week": 3
       },
       "training": {
-        "usedToday": 2,
+        "usedToday": 0,
         "results": [
           {
             "requestId": "tr_1796558139327_337117",
@@ -1468,6 +1468,106 @@
       },
       "chosen": null,
       "lastAction": null
+    },
+    {
+      "tokenHash": "ff1d97f3c684b41dc487d14be680ee1f4d7442ced265d9efe8de74b87b43a420",
+      "nickname": "チョムスキー˘˘",
+      "radioName": "伝説のカラス将軍",
+      "status": "awaiting",
+      "attr": null,
+      "attrInitial": "闇",
+      "level": 1,
+      "rank": {
+        "name": "見習いDJ",
+        "nextName": "レギュラーDJ",
+        "progress": 0
+      },
+      "exp": 0,
+      "expNext": 10,
+      "params": {
+        "atk": 10,
+        "def": 5,
+        "attrValue": 10
+      },
+      "hp": {
+        "stored": 100,
+        "updatedAt": "2026-12-06T15:11:10.737Z"
+      },
+      "bp": 0,
+      "unspentAlloc": 0,
+      "record": {
+        "npcWin": 0,
+        "npcLose": 0,
+        "pvpWin": 0,
+        "pvpLose": 0,
+        "gkWin": 0,
+        "gkLose": 0,
+        "draw": 0
+      },
+      "honors": {
+        "rank": 15,
+        "titleId": null,
+        "titleText": null,
+        "frame": null,
+        "crown": false
+      },
+      "evolutionStage": 0,
+      "evolution": {
+        "stage": 0,
+        "nextKind": "evo1",
+        "eligible": false,
+        "queued": false,
+        "winsKind": "total",
+        "levelNow": 1,
+        "levelNeed": 50,
+        "winsNow": 0,
+        "winsNeed": 50
+      },
+      "illust": {
+        "evo1": null,
+        "evo2": null,
+        "gold": null,
+        "win": null,
+        "lose": null
+      },
+      "illustRequests": [],
+      "illustWeekDone": 0,
+      "skill": {
+        "learned": false,
+        "name": null,
+        "desc": null,
+        "price": 30
+      },
+      "gkLeft": {
+        "day": 1,
+        "week": 3
+      },
+      "training": {
+        "usedToday": 0,
+        "results": []
+      },
+      "signals": {
+        "heartsLeft": 9,
+        "spoonsLeft": 0,
+        "commentsLeft": 7,
+        "visitsLeft": 5,
+        "stayLeftSec": 1243
+      },
+      "signalsTotal": {
+        "hearts": 1,
+        "spoons": 0,
+        "comments": 13,
+        "visits": 0,
+        "stayMin": 9
+      },
+      "img": null,
+      "pair": {
+        "a": "chars/9bAQ65YcHtJ7qypih0WOPw-a.png",
+        "b": "chars/9bAQ65YcHtJ7qypih0WOPw-b.png",
+        "kind": "gender"
+      },
+      "chosen": null,
+      "lastAction": null
     }
   ],
   "ranking": [
@@ -1482,7 +1582,7 @@
       "frame": "gold",
       "crown": true,
       "pvpWin": 0,
-      "exp": 24
+      "exp": 25
     },
     {
       "rank": 2,
@@ -1644,6 +1744,19 @@
       "rank": 14,
       "nickname": "𖥨⋆͛いなもっち",
       "radioName": "暁の流れ星隊長",
+      "level": 1,
+      "attr": null,
+      "titleId": null,
+      "titleText": null,
+      "frame": null,
+      "crown": false,
+      "pvpWin": 0,
+      "exp": 0
+    },
+    {
+      "rank": 15,
+      "nickname": "チョムスキー˘˘",
+      "radioName": "伝説のカラス将軍",
       "level": 1,
       "attr": null,
       "titleId": null,
