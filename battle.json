@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:42:48.202Z",
+  "updatedAt": "2026-12-06T11:43:52.164Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -537,7 +537,15 @@
         "kind": "gender"
       },
       "chosen": "a",
-      "lastAction": null
+      "lastAction": {
+        "requestId": "rmxbrw2xfjhyj",
+        "ok": false,
+        "reason": "進行中の対戦がありません",
+        "battleId": null,
+        "state": null,
+        "kind": "resume",
+        "at": "2026-12-06T11:43:22.946Z"
+      }
     },
     {
       "tokenHash": "0e32e8bb1099246e61be72e701825de6ca64447a7f8e7f90c1db333c33ecaeaa",
