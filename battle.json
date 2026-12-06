@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:32:24.670Z",
+  "updatedAt": "2026-12-06T11:33:27.915Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -225,13 +225,13 @@
         "visits": 12,
         "stayMin": 214
       },
-      "img": "chars/Lnrdo_b3TeGyRY8fNTyEhA-a.png",
+      "img": "chars/Lnrdo_b3TeGyRY8fNTyEhA-b.png",
       "pair": {
         "a": "chars/Lnrdo_b3TeGyRY8fNTyEhA-a.png",
         "b": "chars/Lnrdo_b3TeGyRY8fNTyEhA-b.png",
         "kind": "gender"
       },
-      "chosen": "a",
+      "chosen": "b",
       "lastAction": null
     },
     {
