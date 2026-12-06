@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T06:57:11.393Z",
+  "updatedAt": "2026-12-06T11:24:39.603Z",
   "metric": "exp",
   "entries": [
     {
@@ -8,7 +8,7 @@
       "nickname": "kinou",
       "radioName": "永遠の貴公子の星",
       "level": 2,
-      "attr": null,
+      "attr": "氷",
       "titleId": "champion",
       "titleText": "キング・オブ・レゾナンス",
       "frame": "gold",
