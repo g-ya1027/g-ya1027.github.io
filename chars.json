@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T06:57:24.253Z",
+  "updatedAt": "2026-12-06T11:24:19.933Z",
   "people": [
     {
       "token": "5ba6ffcd77bfe2f6",
@@ -115,11 +115,15 @@
       },
       "history": {
         "firstSeen": "2026-11-02T13:43:56.515Z",
-        "lastSeen": "2026-11-24T13:39:45.969Z",
-        "totalVisits": 11,
+        "lastSeen": "2026-12-06T11:22:20.653Z",
+        "totalVisits": 12,
         "days": [
           {
             "date": "2026-11-24",
+            "count": 1
+          },
+          {
+            "date": "2026-12-06",
             "count": 1
           }
         ],
@@ -177,9 +181,9 @@
       "chosen": "a",
       "reroll": "ok",
       "rerollNextAt": null,
-      "registered": false,
+      "registered": true,
       "attrInitial": "氷",
-      "attrDecided": null,
+      "attrDecided": "氷",
       "battle": {
         "level": 2,
         "rankName": "見習いDJ",
@@ -187,9 +191,9 @@
         "wins": 0,
         "losses": 0,
         "draws": 0,
-        "attr": null,
+        "attr": "氷",
         "attrInitial": "氷",
-        "awaiting": true,
+        "awaiting": false,
         "stage": 0
       },
       "history": {
