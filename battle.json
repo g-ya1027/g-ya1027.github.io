@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:59:58.879Z",
+  "updatedAt": "2026-12-06T12:01:01.014Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -116,14 +116,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 7,
         "visitsLeft": 5,
-        "stayLeftSec": 712
+        "stayLeftSec": 412
       },
       "signalsTotal": {
         "hearts": 13,
         "spoons": 0,
         "comments": 53,
         "visits": 12,
-        "stayMin": 138
+        "stayMin": 143
       },
       "img": "chars/IX2hcFW5vZmQzOFHy1THKQ-b.png",
       "pair": {
@@ -216,14 +216,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 5,
         "visitsLeft": 4,
-        "stayLeftSec": 830
+        "stayLeftSec": 530
       },
       "signalsTotal": {
         "hearts": 17,
         "spoons": 0,
         "comments": 95,
         "visits": 12,
-        "stayMin": 238
+        "stayMin": 243
       },
       "img": "chars/Lnrdo_b3TeGyRY8fNTyEhA-a.png",
       "pair": {
@@ -538,14 +538,14 @@
       "signals": {
         "heartsLeft": 2,
         "spoonsLeft": 0,
-        "commentsLeft": 13,
+        "commentsLeft": 12,
         "visitsLeft": 2,
         "stayLeftSec": 1310
       },
       "signalsTotal": {
         "hearts": 38,
         "spoons": 7,
-        "comments": 147,
+        "comments": 148,
         "visits": 6,
         "stayMin": 218
       },
