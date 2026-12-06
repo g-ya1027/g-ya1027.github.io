@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:41:46.074Z",
+  "updatedAt": "2026-12-06T11:42:48.202Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -42,7 +42,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0
       },
-      "exp": 7,
+      "exp": 8,
       "expNext": 10,
       "params": {
         "atk": 10,
@@ -65,7 +65,7 @@
         "draw": 0
       },
       "honors": {
-        "rank": 7,
+        "rank": 6,
         "titleId": "top10",
         "titleText": "FMスプニ レギュラーDJ",
         "frame": null,
@@ -116,14 +116,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 16,
         "visitsLeft": 5,
-        "stayLeftSec": 34
+        "stayLeftSec": 1534
       },
       "signalsTotal": {
         "hearts": 11,
         "spoons": 0,
         "comments": 44,
         "visits": 12,
-        "stayMin": 119
+        "stayMin": 124
       },
       "img": "chars/IX2hcFW5vZmQzOFHy1THKQ-b.png",
       "pair": {
@@ -147,7 +147,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0.1111111111111111
       },
-      "exp": 12,
+      "exp": 13,
       "expNext": 30,
       "params": {
         "atk": 10,
@@ -216,14 +216,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 7,
         "visitsLeft": 4,
-        "stayLeftSec": 152
+        "stayLeftSec": 1652
       },
       "signalsTotal": {
         "hearts": 15,
         "spoons": 0,
         "comments": 93,
         "visits": 12,
-        "stayMin": 219
+        "stayMin": 224
       },
       "img": "chars/Lnrdo_b3TeGyRY8fNTyEhA-b.png",
       "pair": {
@@ -270,7 +270,7 @@
         "draw": 0
       },
       "honors": {
-        "rank": 6,
+        "rank": 7,
         "titleId": "top10",
         "titleText": "FMスプニ レギュラーDJ",
         "frame": null,
@@ -1483,7 +1483,7 @@
       "frame": "bronze",
       "crown": false,
       "pvpWin": 0,
-      "exp": 12
+      "exp": 13
     },
     {
       "rank": 4,
@@ -1513,23 +1513,23 @@
     },
     {
       "rank": 6,
-      "nickname": "しょこ",
-      "radioName": "黄昏の番人総長",
+      "nickname": "あかちゃん。𝒮⁶ 🌙🌞ꕥ",
+      "radioName": "夢追う番人卿",
       "level": 1,
-      "attr": null,
+      "attr": "光",
       "titleId": "top10",
       "titleText": "FMスプニ レギュラーDJ",
       "frame": null,
       "crown": false,
       "pvpWin": 0,
-      "exp": 7
+      "exp": 8
     },
     {
       "rank": 7,
-      "nickname": "あかちゃん。𝒮⁶ 🌙🌞ꕥ",
-      "radioName": "夢追う番人卿",
+      "nickname": "しょこ",
+      "radioName": "黄昏の番人総長",
       "level": 1,
-      "attr": "光",
+      "attr": null,
       "titleId": "top10",
       "titleText": "FMスプニ レギュラーDJ",
       "frame": null,
