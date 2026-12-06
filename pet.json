@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:11:51.169Z",
+  "updatedAt": "2026-12-06T11:30:31.047Z",
   "live": true,
   "people": {
     "a4a3d479ae7142a3a2bc8f18389ec12e05bcb0235a5a9ec37f4306c5e352352c": {
@@ -14,7 +14,7 @@
       "stageName": "たまご",
       "earnedStage": 1,
       "evolutionReady": false,
-      "points": 14,
+      "points": 15,
       "nextStagePoints": 1,
       "heartStartAt": null,
       "nextRenameAt": null
@@ -46,7 +46,7 @@
       "stageName": "たまご",
       "earnedStage": 1,
       "evolutionReady": false,
-      "points": 14,
+      "points": 15,
       "nextStagePoints": 1,
       "heartStartAt": null,
       "nextRenameAt": null
@@ -69,16 +69,16 @@
     },
     "4852c0ca50451d63714045d8fafb76b112007ac98b45d745f262f7f52a530ade": {
       "nickname": "kinou",
-      "hasPet": false,
-      "category": null,
-      "speciesId": null,
-      "speciesName": null,
+      "hasPet": true,
+      "category": "dragon",
+      "speciesId": "kodragon",
+      "speciesName": "子ドラゴン",
       "name": null,
       "stage": 1,
       "stageName": "たまご",
       "earnedStage": 1,
       "evolutionReady": false,
-      "points": 22,
+      "points": 0,
       "nextStagePoints": 1,
       "heartStartAt": null,
       "nextRenameAt": null
