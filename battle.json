@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:26:10.649Z",
+  "updatedAt": "2026-12-06T11:27:12.540Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -114,14 +114,14 @@
       "signals": {
         "heartsLeft": 1,
         "spoonsLeft": 0,
-        "commentsLeft": 3,
+        "commentsLeft": 2,
         "visitsLeft": 1,
         "stayLeftSec": 620
       },
       "signalsTotal": {
         "hearts": 9,
         "spoons": 0,
-        "comments": 37,
+        "comments": 38,
         "visits": 11,
         "stayMin": 109
       },
@@ -215,15 +215,15 @@
         "heartsLeft": 6,
         "spoonsLeft": 0,
         "commentsLeft": 15,
-        "visitsLeft": 5,
-        "stayLeftSec": 1020
+        "visitsLeft": 4,
+        "stayLeftSec": 752
       },
       "signalsTotal": {
         "hearts": 14,
         "spoons": 0,
         "comments": 85,
-        "visits": 11,
-        "stayMin": 204
+        "visits": 12,
+        "stayMin": 209
       },
       "img": "chars/Lnrdo_b3TeGyRY8fNTyEhA-a.png",
       "pair": {
@@ -447,7 +447,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0.1111111111111111
       },
-      "exp": 20,
+      "exp": 23,
       "expNext": 30,
       "params": {
         "atk": 10,
@@ -517,16 +517,16 @@
         "results": []
       },
       "signals": {
-        "heartsLeft": 5,
+        "heartsLeft": 4,
         "spoonsLeft": 0,
-        "commentsLeft": 19,
+        "commentsLeft": 18,
         "visitsLeft": 2,
         "stayLeftSec": 1310
       },
       "signalsTotal": {
-        "hearts": 25,
-        "spoons": 6,
-        "comments": 121,
+        "hearts": 36,
+        "spoons": 7,
+        "comments": 122,
         "visits": 6,
         "stayMin": 218
       },
@@ -1457,7 +1457,7 @@
       "frame": "gold",
       "crown": true,
       "pvpWin": 0,
-      "exp": 20
+      "exp": 23
     },
     {
       "rank": 2,
