@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:32:24.674Z",
+  "updatedAt": "2026-12-06T11:36:33.948Z",
   "metric": "exp",
   "entries": [
     {
@@ -34,7 +34,7 @@
       "nickname": "しゅーくりーむ  ",
       "radioName": "深夜の貴公子名人",
       "level": 2,
-      "attr": null,
+      "attr": "火",
       "titleId": "medalist",
       "titleText": "レゾナンス・メダリスト",
       "frame": "bronze",
