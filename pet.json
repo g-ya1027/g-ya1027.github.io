@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T18:14:09.979Z",
-  "live": true,
+  "updatedAt": "2026-12-06T06:58:14.587Z",
+  "live": false,
   "people": {
     "a4a3d479ae7142a3a2bc8f18389ec12e05bcb0235a5a9ec37f4306c5e352352c": {
       "nickname": "あかちゃん。𝒮⁶ 🌙🌞ꕥ",
@@ -126,9 +126,9 @@
       "stageName": "あかちゃん",
       "earnedStage": 2,
       "evolutionReady": false,
-      "points": 1,
+      "points": 6,
       "nextStagePoints": 30,
-      "heartStartAt": 1796494222562,
+      "heartStartAt": null,
       "nextRenameAt": "2026-12-12T18:14:07.478Z"
     },
     "71f45c52207d1eb2cc2f1a41df4f5198decac84822548e7263ed80b7695e4e0b": {
