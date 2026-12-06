@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T18:18:38.134Z",
+  "updatedAt": "2026-12-06T06:57:11.393Z",
   "metric": "exp",
   "entries": [
     {
@@ -44,8 +44,8 @@
     },
     {
       "rank": 4,
-      "nickname": "月野詩織.",
-      "radioName": "深夜の流れ星番長",
+      "nickname": "月野 弥太郎⑅︎◡̈︎*𓈒𓂂𖧷 ",
+      "radioName": "黄昏の流れ星の星",
       "level": 2,
       "attr": null,
       "titleId": "top10",
@@ -53,12 +53,12 @@
       "frame": null,
       "crown": false,
       "pvpWin": 0,
-      "exp": 10
+      "exp": 12
     },
     {
       "rank": 5,
-      "nickname": "月野 弥太郎⑅︎◡̈︎*𓈒𓂂𖧷 ",
-      "radioName": "黄昏の流れ星の星",
+      "nickname": "月野詩織.",
+      "radioName": "深夜の流れ星番長",
       "level": 2,
       "attr": null,
       "titleId": "top10",
