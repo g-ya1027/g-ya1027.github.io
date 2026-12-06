@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:31:22.555Z",
+  "updatedAt": "2026-12-06T11:32:24.670Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -33,8 +33,8 @@
       "tokenHash": "a4a3d479ae7142a3a2bc8f18389ec12e05bcb0235a5a9ec37f4306c5e352352c",
       "nickname": "あかちゃん。𝒮⁶ 🌙🌞ꕥ",
       "radioName": "夢追う番人卿",
-      "status": "awaiting",
-      "attr": null,
+      "status": "active",
+      "attr": "光",
       "attrInitial": "土",
       "level": 1,
       "rank": {
@@ -42,7 +42,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0
       },
-      "exp": 4,
+      "exp": 7,
       "expNext": 10,
       "params": {
         "atk": 10,
@@ -65,7 +65,7 @@
         "draw": 0
       },
       "honors": {
-        "rank": 8,
+        "rank": 7,
         "titleId": "top10",
         "titleText": "FMスプニ レギュラーDJ",
         "frame": null,
@@ -99,8 +99,8 @@
       "illustWeekDone": 0,
       "skill": {
         "learned": false,
-        "name": null,
-        "desc": null,
+        "name": "導き",
+        "desc": "20ターン判定のとき、自分の残HP割合に +5% のボーナス（比べる専用）",
         "price": 30
       },
       "gkLeft": {
@@ -112,18 +112,18 @@
         "results": []
       },
       "signals": {
-        "heartsLeft": 0,
+        "heartsLeft": 10,
         "spoonsLeft": 0,
-        "commentsLeft": 0,
-        "visitsLeft": 1,
-        "stayLeftSec": 620
+        "commentsLeft": 20,
+        "visitsLeft": 5,
+        "stayLeftSec": 334
       },
       "signalsTotal": {
         "hearts": 10,
         "spoons": 0,
         "comments": 40,
-        "visits": 11,
-        "stayMin": 109
+        "visits": 12,
+        "stayMin": 114
       },
       "img": "chars/IX2hcFW5vZmQzOFHy1THKQ-b.png",
       "pair": {
@@ -214,16 +214,16 @@
       "signals": {
         "heartsLeft": 6,
         "spoonsLeft": 0,
-        "commentsLeft": 13,
+        "commentsLeft": 12,
         "visitsLeft": 4,
-        "stayLeftSec": 752
+        "stayLeftSec": 452
       },
       "signalsTotal": {
         "hearts": 14,
         "spoons": 0,
-        "comments": 87,
+        "comments": 88,
         "visits": 12,
-        "stayMin": 209
+        "stayMin": 214
       },
       "img": "chars/Lnrdo_b3TeGyRY8fNTyEhA-a.png",
       "pair": {
@@ -519,14 +519,14 @@
       "signals": {
         "heartsLeft": 4,
         "spoonsLeft": 0,
-        "commentsLeft": 14,
+        "commentsLeft": 13,
         "visitsLeft": 2,
         "stayLeftSec": 1310
       },
       "signalsTotal": {
         "hearts": 36,
         "spoons": 7,
-        "comments": 126,
+        "comments": 127,
         "visits": 6,
         "stayMin": 218
       },
@@ -575,7 +575,7 @@
         "draw": 0
       },
       "honors": {
-        "rank": 7,
+        "rank": 8,
         "titleId": "top10",
         "titleText": "FMスプニ レギュラーDJ",
         "frame": null,
@@ -1526,6 +1526,19 @@
     },
     {
       "rank": 7,
+      "nickname": "あかちゃん。𝒮⁶ 🌙🌞ꕥ",
+      "radioName": "夢追う番人卿",
+      "level": 1,
+      "attr": "光",
+      "titleId": "top10",
+      "titleText": "FMスプニ レギュラーDJ",
+      "frame": null,
+      "crown": false,
+      "pvpWin": 0,
+      "exp": 7
+    },
+    {
+      "rank": 8,
       "nickname": "ぁゎゎ",
       "radioName": "疾風の船長将軍",
       "level": 1,
@@ -1536,19 +1549,6 @@
       "crown": false,
       "pvpWin": 0,
       "exp": 5
-    },
-    {
-      "rank": 8,
-      "nickname": "あかちゃん。𝒮⁶ 🌙🌞ꕥ",
-      "radioName": "夢追う番人卿",
-      "level": 1,
-      "attr": null,
-      "titleId": "top10",
-      "titleText": "FMスプニ レギュラーDJ",
-      "frame": null,
-      "crown": false,
-      "pvpWin": 0,
-      "exp": 4
     },
     {
       "rank": 9,
