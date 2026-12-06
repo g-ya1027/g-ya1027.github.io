@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:35:32.000Z",
+  "updatedAt": "2026-12-06T11:36:33.944Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -114,14 +114,14 @@
       "signals": {
         "heartsLeft": 10,
         "spoonsLeft": 0,
-        "commentsLeft": 19,
+        "commentsLeft": 18,
         "visitsLeft": 5,
         "stayLeftSec": 334
       },
       "signalsTotal": {
         "hearts": 10,
         "spoons": 0,
-        "comments": 41,
+        "comments": 42,
         "visits": 12,
         "stayMin": 114
       },
@@ -138,8 +138,8 @@
       "tokenHash": "52803c87ccb66769346dba64b847e0915275b404cb4aed6b7617088be23a972d",
       "nickname": "しゅーくりーむ  ",
       "radioName": "深夜の貴公子名人",
-      "status": "awaiting",
-      "attr": null,
+      "status": "active",
+      "attr": "火",
       "attrInitial": "氷",
       "level": 2,
       "rank": {
@@ -199,8 +199,8 @@
       "illustWeekDone": 0,
       "skill": {
         "learned": false,
-        "name": null,
-        "desc": null,
+        "name": "燃え上がり",
+        "desc": "属性攻撃の与ダメージ +20%",
         "price": 30
       },
       "gkLeft": {
@@ -519,14 +519,14 @@
       "signals": {
         "heartsLeft": 4,
         "spoonsLeft": 0,
-        "commentsLeft": 13,
+        "commentsLeft": 12,
         "visitsLeft": 2,
         "stayLeftSec": 1310
       },
       "signalsTotal": {
         "hearts": 36,
         "spoons": 7,
-        "comments": 127,
+        "comments": 128,
         "visits": 6,
         "stayMin": 218
       },
@@ -1477,7 +1477,7 @@
       "nickname": "しゅーくりーむ  ",
       "radioName": "深夜の貴公子名人",
       "level": 2,
-      "attr": null,
+      "attr": "火",
       "titleId": "medalist",
       "titleText": "レゾナンス・メダリスト",
       "frame": "bronze",
