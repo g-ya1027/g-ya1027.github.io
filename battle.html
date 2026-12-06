@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-battle-page v34 -->
+<!-- spoon-battle-page v35 -->
 <!-- ultvideos:31c39a7f6458cd76|ultvoices:e0f34c75d8593d9a|ultbgms:4afd10ad6352a04f|ultvoicevols:8e0d8dc809c4dc15|ultbgmvols:51e009e9b5df9d47|trialroster:c691ee9f9670a045 -->
 <html lang="ja">
 <head>
@@ -69,6 +69,12 @@
     background-image: radial-gradient(680px 340px at 50% -6%, rgba(0,209,178,.24), rgba(0,209,178,0) 62%), radial-gradient(760px 420px at 96% 0%, rgba(88,80,236,.36), rgba(88,80,236,0) 60%), radial-gradient(620px 560px at 50% 112%, rgba(24,32,86,.95), rgba(24,32,86,0) 62%), radial-gradient(circle, rgba(255,255,255,.55) 1px, rgba(255,255,255,0) 1.7px);
     background-size: auto, auto, auto, 110px 110px; }
   #startOverlay .box { max-width: 560px; margin: 0 auto; padding: 18px 16px 30px; text-align: center; }
+  /* ===== game177: リスナー登録ログイン（G-71 フェーズ2）のバー ===== */
+  .regBar177 { margin: 0 0 14px; }
+  .regBar177 .panel { padding: 14px 16px; }
+  .regIn177 { width: 100%; box-sizing: border-box; margin-top: 8px; padding: 11px 12px; font-size: 15px; font-family: inherit; color: #eef2ff; background: rgba(8,11,38,.8); border: 1.5px solid rgba(141,172,255,.45); border-radius: 12px; }
+  .regIn177::placeholder { color: #8f97d8; }
+  .regMsg177 { font-size: 13px; color: #ffd9d0; min-height: 18px; margin-top: 8px; line-height: 1.6; }
   .hidden { display: none !important; }
   .testBadge { position: sticky; top: 0; z-index: 60; text-align: center; background: rgba(217,164,65,.94); color: #231a00; font-weight: 800; font-size: 13px; padding: 7px 10px; }
   /* ===== game82: 3画面のデザイン再現（深夜放送局・濃紺×ミント×ON AIRレッド） ===== */
@@ -269,6 +275,7 @@
     <span class="sbVolVal" id="volVal">90%</span>
   </div>
   <p class="sub">深夜放送局FMスプニの競演バトル。<br>配信でためた力で、キミのキャラが育っていくよ。</p>
+  <div id="regBar177" class="regBar177"></div>
   <div class="tabs">
     <div class="tab sel" id="tabRoster">🎨 名鑑</div>
     <div class="tab hidden" id="tabMine">⚔️ 自キャラ</div>
@@ -1142,6 +1149,7 @@
     renderTitleSlot();
     renderRoster(); renderMine(); renderRanking(); renderLobby(); renderGk(); renderQueue(); renderTraining(); renderTrial93();
     if (data && data.updatedAt) el('footNote').textContent = '最終更新: ' + new Date(data.updatedAt).toLocaleString('ja-JP') + (data.live ? '' : '（bot停止中は情報が止まっています）');
+    renderRegBar177(); // game177: ログインバーの状態（ログイン中表示など）を最新に保つ
   }
   function loadData(cb) {
     fetch('battle.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
@@ -1289,14 +1297,120 @@
     }
   });
 
-  if (token && window.crypto && crypto.subtle) {
-    crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)).then(function (buf) {
-      var arr = Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); });
-      myHash = arr.join('');
+  // ===== G-71 フェーズ2（game177）: リスナー登録ログインをバトルにも展開 =====
+  // 名鑑（game175）で登録した名前＋4桁 PIN でログインでき、同一端末では共通
+  // セッション（localStorage の spoonListener.session＝ログインハッシュ）を引き
+  // 継いで自動で自分のキャラになる。照合は名鑑と同じ regByHash の単一読みで、
+  // 得た token は従来の個人リンク（?t=）とまったく同じ経路に流す（myHash の解決・
+  // 対戦操作・presence は無変更）。URL トークンがあればそちらが優先（従来どおり）。
+  // テスト（?test=1）・お試し（?trial=1）ではログイン UI を出さない。
+  var sessionHash177 = '';
+  try { sessionHash177 = localStorage.getItem('spoonListener.session') || ''; } catch (e) {}
+  var loginVia177 = false; // セッション／ログインフォーム経由で token を得たか
+  var regBarSig177 = null;
+  function sha256Text177(text) {
+    if (!window.crypto || !crypto.subtle || !crypto.subtle.digest) return Promise.resolve('');
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    }).catch(function () { return ''; });
+  }
+  function normRegName177(s) {
+    var v = String(s == null ? '' : s);
+    try { v = v.normalize('NFKC'); } catch (e) {}
+    return v.replace(/^\s+|\s+$/g, '');
+  }
+  function fetchRegByHash177(hash) {
+    if (!DB_URL || !ROOM_ID || !hash) return Promise.resolve(null);
+    return fetch(DB_URL + '/rooms/' + encodeURIComponent(ROOM_ID) + '/regByHash/' + encodeURIComponent(hash) + '.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+  function saveSession177(hash) {
+    sessionHash177 = hash || '';
+    try {
+      if (hash) localStorage.setItem('spoonListener.session', hash);
+      else localStorage.removeItem('spoonListener.session');
+    } catch (e) {}
+  }
+  function applyToken177(tok) {
+    token = tok || '';
+    if (!token) return;
+    sha256Text177(token).then(function (h) {
+      if (!h) return;
+      myHash = h;
       renderAll();
       checkResume();
-    }).catch(function () {});
+    });
   }
+  function renderRegBar177() {
+    var bar = el('regBar177');
+    if (!bar) return;
+    if (TEST_MODE || TRIAL_MODE) { if (bar.innerHTML) bar.innerHTML = ''; regBarSig177 = 'off'; return; }
+    var me = myEntry();
+    var mode = loginVia177 ? 'session' : (token ? 'url' : 'login');
+    var sig = mode + '|' + (me ? me.nickname : '');
+    if (sig === regBarSig177) return;
+    regBarSig177 = sig;
+    if (mode === 'url') { bar.innerHTML = ''; return; }
+    if (mode === 'session') {
+      bar.innerHTML = '<div class="panel"><div style="font-weight:900">🔑 ログイン中</div>'
+        + '<div class="note" style="margin-top:4px">' + (me ? esc(me.nickname) + ' さんとしてログインしています。' : 'ログインしています。') + '</div>'
+        + '<button type="button" class="btn sub2 small" id="logoutBtn177" style="margin-top:8px">ログアウト</button></div>';
+      var lo = el('logoutBtn177');
+      if (lo) lo.addEventListener('click', doLogout177);
+      return;
+    }
+    bar.innerHTML = '<div class="panel"><div style="font-weight:900">🔑 登録済みの方はログイン</div>'
+      + '<div class="note" style="margin-top:4px">名鑑でリスナー登録をした人は、名前と暗証番号（4桁）で自分のキャラを開けます。</div>'
+      + '<input type="text" class="regIn177" id="loginName177" placeholder="名前（Spoonのニックネーム）" autocomplete="username">'
+      + '<input type="password" class="regIn177" id="loginPin177" placeholder="暗証番号（4桁の数字）" inputmode="numeric" maxlength="4" autocomplete="current-password">'
+      + '<button type="button" class="btn" id="loginBtn177" style="margin-top:10px">ログイン</button>'
+      + '<div class="regMsg177" id="loginMsg177"></div></div>';
+    var btn = el('loginBtn177');
+    if (btn) btn.addEventListener('click', doLogin177);
+  }
+  function doLogin177() {
+    var name = (el('loginName177') || {}).value || '';
+    var pin = (el('loginPin177') || {}).value || '';
+    var msg = el('loginMsg177');
+    if (!normRegName177(name)) { if (msg) msg.textContent = '名前を入れてね'; return; }
+    if (!/^\d{4}$/.test(pin)) { if (msg) msg.textContent = '暗証番号は4桁の数字で入れてね'; return; }
+    if (!DB_URL || !ROOM_ID) { if (msg) msg.textContent = '接続先が未設定です（DJ側の設定待ち）'; return; }
+    if (msg) msg.textContent = '確認中…';
+    sha256Text177('spoon-reg-v1:' + normRegName177(name) + ':' + pin).then(function (hash) {
+      if (!hash) { var m0 = el('loginMsg177'); if (m0) m0.textContent = 'この端末ではログイン機能が使えませんでした'; return; }
+      fetchRegByHash177(hash).then(function (d) {
+        if (d && d.token) {
+          saveSession177(hash);
+          loginVia177 = true;
+          applyToken177(d.token);
+          renderRegBar177();
+        } else {
+          var m2 = el('loginMsg177');
+          if (m2) m2.textContent = '名前か暗証番号が違うか、まだ登録されていません';
+        }
+      });
+    });
+  }
+  function doLogout177() {
+    saveSession177('');
+    loginVia177 = false;
+    token = '';
+    myHash = null;
+    view = 'roster';
+    renderAll();
+    renderRegBar177();
+  }
+
+  if (token) {
+    applyToken177(token);
+  } else if (!TEST_MODE && !TRIAL_MODE && sessionHash177) {
+    fetchRegByHash177(sessionHash177).then(function (d) {
+      if (d && d.token) { loginVia177 = true; applyToken177(d.token); }
+      renderRegBar177();
+    });
+  }
+  renderRegBar177();
   // テストプレイ（game81）: トークンなしで入れる。バッジを出してサンプルキャラで描く
   if (TEST_MODE) {
     myHash = TEST_HASH;
