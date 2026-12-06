@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-pet-page v7 -->
+<!-- spoon-pet-page v8 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -45,7 +45,7 @@
   .banner { display: none; text-align: center; background: #ffefc2; border: 2px solid #e8c87a; color: #8a5d10; font-weight: 900; font-size: 15px; border-radius: 12px; padding: 10px; margin: 0 0 12px; }
   .banner.show { display: block; }
   label.lbl { display: block; font-size: 13px; font-weight: 700; color: #8a6a34; margin: 10px 0 6px; }
-  input[type="text"] { width: 100%; border: 2px solid #e3d0a0; border-radius: 10px; padding: 10px; font-size: 15px; font-family: inherit; background: #fffdf6; color: #4a3b2c; }
+  input[type="text"], input[type="password"] { width: 100%; border: 2px solid #e3d0a0; border-radius: 10px; padding: 10px; font-size: 15px; font-family: inherit; background: #fffdf6; color: #4a3b2c; }
   .hearts { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
   .hearts span { position: absolute; bottom: 8px; font-size: 22px; animation: floatUp 1.6s ease-out forwards; }
   .hearts span.spark { animation: floatUp 2.2s ease-out forwards; }
@@ -70,6 +70,7 @@
   <p class="sub">配信中だけ会える、あなた専用のペットです。<br>ハートやコメントの積み重ねで、少しずつ育ちます。</p>
   <div class="banner" id="cryBanner">🔔 ハートの時間だよ！</div>
   <div id="trialBar"></div>
+  <div id="regBar"></div>
   <div id="main"><p class="sub">読み込み中…</p></div>
   <p class="note">※ペットに会えるのは配信中だけです。配信が終わると眠ってしまいます。<br>※音が出るのは、このページが画面に出ているときだけです。PiP（小さな窓）で浮かせているときは、ペットの動きでお知らせします。</p>
 </div>
@@ -587,6 +588,7 @@
 
   var renderSig = '';
   function render() {
+    renderRegBar177(); // game177: ログインバーの状態を最新に保つ（内部で変化時のみ描き直す）
     if (!data) { main.innerHTML = '<p class="sub">読み込み中…</p>'; return; }
     if (!myHash || !data.people || !data.people[myHash]) {
       if (renderSig !== 'intro') { renderSig = 'intro'; renderIntro(Boolean(token)); }
@@ -632,19 +634,125 @@
     }).catch(function () { return null; });
   }
 
+  // ===== G-71 フェーズ2（game177）: リスナー登録ログインをペットにも展開 =====
+  // 名鑑（game175）で登録した名前＋4桁 PIN でログインでき、同一端末では共通
+  // セッション（localStorage の spoonListener.session＝ログインハッシュ）を引き
+  // 継いで自動で自分のペットになる。照合は名鑑と同じ regByHash の単一読みで、
+  // 得た token は従来の個人リンク（?t=）とまったく同じ経路に流す（ペットの内部
+  // キー＝トークンのハッシュ、petOps の token 指定は無変更）。URL トークンが
+  // あればそちらが優先（従来どおり）。トライアル（?trial=1）では一切出さない。
+  var sessionHash177 = '';
+  try { sessionHash177 = localStorage.getItem('spoonListener.session') || ''; } catch (e) {}
+  var loginVia177 = false; // セッション／ログインフォーム経由で token を得たか
+  var regBarSig177 = null;
+  var petBooted177 = false; // Firebase 購読と定期更新を二重に張らないための印
+  function normRegName177(s) {
+    var v = String(s == null ? '' : s);
+    try { v = v.normalize('NFKC'); } catch (e) {}
+    return v.replace(/^\s+|\s+$/g, '');
+  }
+  function fetchRegByHash177(hash) {
+    if (!DB_URL || !ROOM_ID || !hash) return Promise.resolve(null);
+    return fetch(DB_URL + '/rooms/' + encodeURIComponent(ROOM_ID) + '/regByHash/' + encodeURIComponent(hash) + '.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+  function saveSession177(hash) {
+    sessionHash177 = hash || '';
+    try {
+      if (hash) localStorage.setItem('spoonListener.session', hash);
+      else localStorage.removeItem('spoonListener.session');
+    } catch (e) {}
+  }
+  function bootPet177() {
+    hashToken(token).then(function (h) {
+      myHash = h;
+      loadData();
+      if (!petBooted177) {
+        petBooted177 = true;
+        startFirebase();
+        setInterval(loadData, 30000);
+        setInterval(function () {
+          if (data && myHash && data.people && data.people[myHash] && data.people[myHash].hasPet) tickTimer(data.people[myHash]);
+        }, 1000);
+      }
+    });
+  }
+  function renderRegBar177() {
+    var bar = document.getElementById('regBar');
+    if (!bar || TRIAL) return;
+    var me = (data && myHash && data.people) ? data.people[myHash] : null;
+    var mode = loginVia177 ? 'session' : (token ? 'url' : 'login');
+    var sig = mode + '|' + (me ? me.nickname || '' : '');
+    if (sig === regBarSig177) return;
+    regBarSig177 = sig;
+    if (mode === 'url') { bar.innerHTML = ''; return; }
+    if (mode === 'session') {
+      bar.innerHTML = '<div class="card"><label class="lbl" style="margin-top:0">🔑 ログイン中</label>'
+        + '<p class="msg" style="text-align:left">' + (me ? esc(me.nickname) + ' さんとしてログインしています。' : 'ログインしています。') + '</p>'
+        + '<div class="btnRow"><button type="button" class="sub2" id="logoutBtn177">ログアウト</button></div></div>';
+      var lo = document.getElementById('logoutBtn177');
+      if (lo) lo.addEventListener('click', doLogout177);
+      return;
+    }
+    bar.innerHTML = '<div class="card"><label class="lbl" style="margin-top:0">🔑 登録済みの方はログイン</label>'
+      + '<p class="msg" style="text-align:left">名鑑でリスナー登録をした人は、名前と暗証番号（4桁）で自分のペットに会えます。</p>'
+      + '<label class="lbl">名前（Spoonのニックネーム）</label>'
+      + '<input type="text" id="loginName177" autocomplete="username">'
+      + '<label class="lbl">暗証番号（4桁の数字）</label>'
+      + '<input type="password" id="loginPin177" inputmode="numeric" maxlength="4" autocomplete="current-password">'
+      + '<div class="btnRow"><button type="button" class="act" id="loginBtn177">ログイン</button></div>'
+      + '<p class="msg" id="loginMsg177"></p></div>';
+    var btn = document.getElementById('loginBtn177');
+    if (btn) btn.addEventListener('click', doLogin177);
+  }
+  function doLogin177() {
+    var name = (document.getElementById('loginName177') || {}).value || '';
+    var pin = (document.getElementById('loginPin177') || {}).value || '';
+    var msg = document.getElementById('loginMsg177');
+    if (!normRegName177(name)) { if (msg) msg.textContent = '名前を入れてね'; return; }
+    if (!/^\d{4}$/.test(pin)) { if (msg) msg.textContent = '暗証番号は4桁の数字で入れてね'; return; }
+    if (!DB_URL || !ROOM_ID) { if (msg) msg.textContent = '接続先が未設定です（DJ側の設定待ち）'; return; }
+    if (msg) msg.textContent = '確認中…';
+    hashToken('spoon-reg-v1:' + normRegName177(name) + ':' + pin).then(function (hash) {
+      if (!hash) { var m0 = document.getElementById('loginMsg177'); if (m0) m0.textContent = 'この端末ではログイン機能が使えませんでした'; return; }
+      fetchRegByHash177(hash).then(function (d) {
+        if (d && d.token) {
+          saveSession177(hash);
+          loginVia177 = true;
+          token = d.token;
+          bootPet177();
+          renderRegBar177();
+        } else {
+          var m2 = document.getElementById('loginMsg177');
+          if (m2) m2.textContent = '名前か暗証番号が違うか、まだ登録されていません';
+        }
+      });
+    });
+  }
+  function doLogout177() {
+    saveSession177('');
+    loginVia177 = false;
+    token = '';
+    myHash = null;
+    renderSig = '';
+    loadData();
+    renderRegBar177();
+  }
+
   if (TRIAL) {
     // トライアルは pet.json の取得も Firebase 購読も行わず、その場で完結させる
     renderTrial();
   } else {
-    hashToken(token).then(function (h) {
-      myHash = h;
-      loadData();
-      startFirebase();
-      setInterval(loadData, 30000);
-      setInterval(function () {
-        if (data && myHash && data.people && data.people[myHash] && data.people[myHash].hasPet) tickTimer(data.people[myHash]);
-      }, 1000);
-    });
+    bootPet177();
+    // セッション引き継ぎ: URL トークンが無いときだけ、保存済みセッションで自分のペットへ
+    if (!token && sessionHash177) {
+      fetchRegByHash177(sessionHash177).then(function (d) {
+        if (d && d.token) { loginVia177 = true; token = d.token; bootPet177(); }
+        renderRegBar177();
+      });
+    }
+    renderRegBar177();
   }
 })();
 </script>
