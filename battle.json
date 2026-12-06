@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:23:37.411Z",
+  "updatedAt": "2026-12-06T11:24:39.600Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -214,14 +214,14 @@
       "signals": {
         "heartsLeft": 6,
         "spoonsLeft": 0,
-        "commentsLeft": 17,
+        "commentsLeft": 16,
         "visitsLeft": 5,
         "stayLeftSec": 1020
       },
       "signalsTotal": {
         "hearts": 14,
         "spoons": 0,
-        "comments": 83,
+        "comments": 84,
         "visits": 11,
         "stayMin": 204
       },
@@ -438,8 +438,8 @@
       "tokenHash": "4852c0ca50451d63714045d8fafb76b112007ac98b45d745f262f7f52a530ade",
       "nickname": "kinou",
       "radioName": "永遠の貴公子の星",
-      "status": "awaiting",
-      "attr": null,
+      "status": "active",
+      "attr": "氷",
       "attrInitial": "氷",
       "level": 2,
       "rank": {
@@ -504,8 +504,8 @@
       "illustWeekDone": 0,
       "skill": {
         "learned": false,
-        "name": null,
-        "desc": null,
+        "name": "凍結",
+        "desc": "属性攻撃が命中したら、相手の次の攻撃を20%軽減",
         "price": 30
       },
       "gkLeft": {
@@ -519,14 +519,14 @@
       "signals": {
         "heartsLeft": 5,
         "spoonsLeft": 0,
-        "commentsLeft": 1,
+        "commentsLeft": 19,
         "visitsLeft": 2,
         "stayLeftSec": 1310
       },
       "signalsTotal": {
         "hearts": 25,
         "spoons": 6,
-        "comments": 119,
+        "comments": 121,
         "visits": 6,
         "stayMin": 218
       },
@@ -1451,7 +1451,7 @@
       "nickname": "kinou",
       "radioName": "永遠の貴公子の星",
       "level": 2,
-      "attr": null,
+      "attr": "氷",
       "titleId": "champion",
       "titleText": "キング・オブ・レゾナンス",
       "frame": "gold",
