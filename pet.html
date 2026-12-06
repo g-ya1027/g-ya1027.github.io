@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-pet-page v6 -->
+<!-- spoon-pet-page v7 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -17,6 +17,7 @@
   .sub { text-align: center; font-size: 13.5px; color: #8a7355; line-height: 1.7; margin: 8px 0 16px; }
   .card { background: rgba(255,255,255,.88); border: 2px solid #ecd9ae; border-radius: 18px; padding: 16px; margin: 0 0 14px; box-shadow: 0 8px 18px rgba(150,110,40,.14); }
   .stageBox { position: relative; border-radius: 14px; overflow: hidden; background: #f7ecd2; }
+  .walkBox video { width: 100%; display: block; border-radius: 12px; background: #201408; }
   .stageBox video, .stageBox img.pet { width: 100%; display: block; aspect-ratio: 1 / 1; object-fit: cover; }
   .stageBox.grown4 video, .stageBox.grown4 img.pet { transform: scale(1.07); }
   .sleepBadge { position: absolute; top: 10px; right: 10px; background: rgba(70,54,110,.82); color: #fff; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 5px 12px; }
@@ -79,6 +80,7 @@
   var DB_URL = "https://podcastse-default-rtdb.firebaseio.com";
   var ROOM_ID = "78f48ea742f74d19a3";
   var CATS = [{"key":"dog","label":"犬","speciesId":"shiba","speciesName":"柴犬"},{"key":"cat","label":"猫","speciesId":"mike","speciesName":"三毛猫"},{"key":"bird","label":"鳥","speciesId":"buncho","speciesName":"文鳥"},{"key":"sea","label":"海の生物","speciesId":"jellyfish","speciesName":"クラゲ"},{"key":"dragon","label":"ドラゴン","speciesId":"kodragon","speciesName":"子ドラゴン"},{"key":"spirit","label":"精霊","speciesId":"spirit","speciesName":"光の精霊"}];
+  var WALK = [{"id":"kiyomizu","label":"清水坂コース（京都）","files":{"shiba":"pet/walk/kiyomizu-shiba.mp4","mike":"pet/walk/kiyomizu-mike.mp4"}}];
   var INTERVAL = 10 * 60 * 1000;
   var params = new URLSearchParams(location.search);
   var token = params.get('t') || '';
@@ -227,6 +229,7 @@
       + progress
       + (live ? '<div class="timerBox" id="timerBox"><div class="cap">読み込み中…</div></div>' : '<p class="petMeta" style="margin-top:10px">配信が始まると、ここで会えます。次の配信で待ってるね。</p>' + (me.evolutionReady ? '<p class="petMeta">🎉 次の段階に育っています！ 配信中にこのページを開くと、進化するところを見られます。</p>' : ''))
       + (live ? '<div class="btnRow"><button type="button" class="act" id="petBtn">なでる</button><button type="button" class="act" id="playBtn">あそぶ</button><button type="button" class="sub2" id="pipBtn">小さな窓で浮かせる</button></div>' : '')
+      + (live ? '<div class="btnRow"><button type="button" class="act" id="walkBtn">🐾 お散歩に行く</button></div><div id="walkBox"></div>' : '')
       + '<p class="msg" id="petMsg"></p>'
       + '<label class="lbl">ペットの名前（付け直しは週に1回まで）</label>'
       + '<div class="btnRow" style="margin-top:0"><input type="text" id="nameInput" maxlength="12" placeholder="名前を入力（12文字まで）" value="' + (me.name ? esc(me.name) : '') + '"><button type="button" class="sub2" id="nameBtn" style="flex:none;padding-left:18px;padding-right:18px">名前を付ける</button></div>'
@@ -288,6 +291,8 @@
     if (petBtn) petBtn.addEventListener('click', react);
     var playBtn = document.getElementById('playBtn');
     if (playBtn) playBtn.addEventListener('click', react);
+    var walkBtn = document.getElementById('walkBtn');
+    if (walkBtn) walkBtn.addEventListener('click', function () { renderWalk(me); });
     var pipBtn = document.getElementById('pipBtn');
     if (pipBtn) pipBtn.addEventListener('click', function () {
       var v = document.getElementById('petVideo');
@@ -300,6 +305,40 @@
     });
     tickTimer(me);
     maybeEvolve(me);
+  }
+
+  // ===== お散歩（game173）: コース動画の再生 =====
+  // お散歩に行けるのは配信中（ペットが起きている間）だけ。ボタン自体が
+  // renderPet の live 側にしか出ない。種類ごとに動画があるコースだけ再生でき、
+  // 動画の無い種類・取得できない環境（キット等）では「準備中」の穏当な表示に倒れる。
+  function renderWalk(me) {
+    var box = document.getElementById('walkBox');
+    if (!box) return;
+    var html = '<p class="petMeta" style="margin-top:12px">お散歩コースを選んでね</p>';
+    for (var i = 0; i < WALK.length; i++) {
+      html += '<div class="btnRow" style="margin-top:6px"><button type="button" class="sub2" data-course="' + esc(WALK[i].id) + '">' + esc(WALK[i].label) + '</button></div>';
+    }
+    box.innerHTML = html + '<div id="walkPlay"></div>';
+    var btns = box.querySelectorAll('[data-course]');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].addEventListener('click', function () { playWalk(me, this.getAttribute('data-course')); });
+    }
+  }
+  function playWalk(me, courseId) {
+    var play = document.getElementById('walkPlay');
+    if (!play) return;
+    var course = null;
+    for (var i = 0; i < WALK.length; i++) if (WALK[i].id === courseId) course = WALK[i];
+    var file = course && me.speciesId ? course.files[me.speciesId] : null;
+    var preparing = '<p class="petMeta" style="margin-top:10px">この子のお散歩は準備中です🐾<br>コースができたら、ここで見られるようになります。</p>';
+    if (!file) { play.innerHTML = preparing; return; }
+    play.innerHTML = '<div class="walkBox" style="margin-top:10px"><video id="walkVideo" src="' + esc(file) + '" controls playsinline preload="metadata"></video></div>'
+      + '<p class="petMeta" style="margin-top:6px">' + esc(course.label) + 'をお散歩中…</p>';
+    var v = document.getElementById('walkVideo');
+    if (v) v.addEventListener('error', function () {
+      // 動画ファイルが取得できない環境では「準備中」と同じ表示に倒れる
+      play.innerHTML = preparing;
+    }, true);
   }
 
   // ===== 行動パターンの切り替え（game155） =====
