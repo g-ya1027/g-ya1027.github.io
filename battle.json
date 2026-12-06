@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:56:52.874Z",
+  "updatedAt": "2026-12-06T11:57:54.701Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -455,14 +455,14 @@
         "attrValue": 10
       },
       "hp": {
-        "stored": 80,
-        "updatedAt": "2026-12-06T11:55:10.132Z"
+        "stored": 63,
+        "updatedAt": "2026-12-06T11:57:13.245Z"
       },
-      "bp": 6,
+      "bp": 8,
       "unspentAlloc": 0,
       "record": {
         "npcWin": 0,
-        "npcLose": 3,
+        "npcLose": 4,
         "pvpWin": 0,
         "pvpLose": 0,
         "gkWin": 0,
