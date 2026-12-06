@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:50:04.856Z",
+  "updatedAt": "2026-12-06T11:50:32.868Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -51,7 +51,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-06T11:11:48.667Z"
+        "updatedAt": "2026-12-06T11:50:30.755Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -116,14 +116,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 13,
         "visitsLeft": 5,
-        "stayLeftSec": 1206
+        "stayLeftSec": 1029
       },
       "signalsTotal": {
         "hearts": 12,
         "spoons": 0,
         "comments": 47,
         "visits": 12,
-        "stayMin": 129
+        "stayMin": 132
       },
       "img": "chars/IX2hcFW5vZmQzOFHy1THKQ-b.png",
       "pair": {
@@ -156,7 +156,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-06T11:11:48.667Z"
+        "updatedAt": "2026-12-06T11:50:30.755Z"
       },
       "bp": 0,
       "unspentAlloc": 1,
@@ -216,14 +216,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 5,
         "visitsLeft": 4,
-        "stayLeftSec": 1325
+        "stayLeftSec": 1147
       },
       "signalsTotal": {
         "hearts": 16,
         "spoons": 0,
         "comments": 95,
         "visits": 12,
-        "stayMin": 229
+        "stayMin": 232
       },
       "img": "chars/Lnrdo_b3TeGyRY8fNTyEhA-a.png",
       "pair": {
@@ -256,7 +256,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-06T11:11:48.667Z"
+        "updatedAt": "2026-12-06T11:50:30.755Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -356,7 +356,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-06T11:11:48.667Z"
+        "updatedAt": "2026-12-06T11:50:30.755Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -455,8 +455,8 @@
         "attrValue": 10
       },
       "hp": {
-        "stored": 84,
-        "updatedAt": "2026-12-06T11:47:53.081Z"
+        "stored": 100,
+        "updatedAt": "2026-12-06T11:50:30.755Z"
       },
       "bp": 2,
       "unspentAlloc": 0,
@@ -529,14 +529,14 @@
       "signals": {
         "heartsLeft": 3,
         "spoonsLeft": 0,
-        "commentsLeft": 2,
+        "commentsLeft": 1,
         "visitsLeft": 2,
         "stayLeftSec": 1310
       },
       "signalsTotal": {
         "hearts": 37,
         "spoons": 7,
-        "comments": 138,
+        "comments": 139,
         "visits": 6,
         "stayMin": 218
       },
@@ -548,13 +548,13 @@
       },
       "chosen": "a",
       "lastAction": {
-        "requestId": "rmxbs12mh6e7g",
-        "ok": false,
-        "reason": "すでに対戦中です",
-        "battleId": null,
+        "requestId": "rmxbs4ve1id8j",
+        "ok": true,
+        "reason": null,
+        "battleId": "bt_6da7d212e4db5fc4",
         "state": null,
         "kind": "battle_start_npc",
-        "at": "2026-12-06T11:47:16.184Z"
+        "at": "2026-12-06T11:50:13.562Z"
       }
     },
     {
@@ -579,7 +579,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-06T11:11:48.667Z"
+        "updatedAt": "2026-12-06T11:50:30.755Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -679,7 +679,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-06T11:11:48.667Z"
+        "updatedAt": "2026-12-06T11:50:30.755Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -779,7 +779,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-06T11:11:48.667Z"
+        "updatedAt": "2026-12-06T11:50:30.755Z"
       },
       "bp": 0,
       "unspentAlloc": 1,
@@ -879,7 +879,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-06T11:11:48.667Z"
+        "updatedAt": "2026-12-06T11:50:30.755Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -979,7 +979,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-06T11:11:48.667Z"
+        "updatedAt": "2026-12-06T11:50:30.755Z"
       },
       "bp": 0,
       "unspentAlloc": 1,
@@ -1079,7 +1079,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-06T11:11:48.667Z"
+        "updatedAt": "2026-12-06T11:50:30.755Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -1179,7 +1179,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-06T11:11:48.667Z"
+        "updatedAt": "2026-12-06T11:50:30.755Z"
       },
       "bp": 0,
       "unspentAlloc": 1,
@@ -1284,7 +1284,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-06T11:11:48.667Z"
+        "updatedAt": "2026-12-06T11:50:30.755Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -1384,7 +1384,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-06T11:11:48.667Z"
+        "updatedAt": "2026-12-06T11:50:30.755Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
