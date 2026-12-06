@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:56:01.125Z",
+  "updatedAt": "2026-12-06T15:11:09.122Z",
   "people": [
     {
       "token": "5ba6ffcd77bfe2f6",
@@ -213,7 +213,7 @@
         "rankName": "見習いDJ",
         "rank": 1,
         "wins": 0,
-        "losses": 3,
+        "losses": 4,
         "draws": 0,
         "attr": "氷",
         "attrInitial": "氷",
@@ -576,10 +576,14 @@
       "token": "c9024d2d259f0546",
       "nickname": "チョムスキー˘˘",
       "radioName": "伝説のカラス将軍",
-      "status": "pending",
-      "pair": null,
+      "status": "ready",
+      "pair": {
+        "a": "chars/9bAQ65YcHtJ7qypih0WOPw-a.png",
+        "b": "chars/9bAQ65YcHtJ7qypih0WOPw-b.png",
+        "kind": "gender"
+      },
       "chosen": null,
-      "reroll": "notready",
+      "reroll": "ok",
       "rerollNextAt": null,
       "registered": false,
       "attrInitial": "闇",
@@ -587,7 +591,7 @@
       "battle": null,
       "history": {
         "firstSeen": "2026-11-12T12:04:40.885Z",
-        "lastSeen": "2026-12-06T11:56:01.118Z",
+        "lastSeen": "2026-12-06T11:56:22.094Z",
         "totalVisits": 3,
         "days": [
           {
