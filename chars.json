@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T15:11:09.122Z",
+  "updatedAt": "2026-12-06T15:15:32.324Z",
   "people": [
     {
       "token": "5ba6ffcd77bfe2f6",
@@ -588,7 +588,18 @@
       "registered": false,
       "attrInitial": "闇",
       "attrDecided": null,
-      "battle": null,
+      "battle": {
+        "level": 1,
+        "rankName": "見習いDJ",
+        "rank": 15,
+        "wins": 0,
+        "losses": 0,
+        "draws": 0,
+        "attr": null,
+        "attrInitial": "闇",
+        "awaiting": true,
+        "stage": 0
+      },
       "history": {
         "firstSeen": "2026-11-12T12:04:40.885Z",
         "lastSeen": "2026-12-06T11:56:22.094Z",
