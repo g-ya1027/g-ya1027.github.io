@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:53:41.744Z",
+  "updatedAt": "2026-12-06T15:11:13.254Z",
   "metric": "exp",
   "entries": [
     {
@@ -14,7 +14,7 @@
       "frame": "gold",
       "crown": true,
       "pvpWin": 0,
-      "exp": 24
+      "exp": 25
     },
     {
       "rank": 2,
@@ -176,6 +176,19 @@
       "rank": 14,
       "nickname": "𖥨⋆͛いなもっち",
       "radioName": "暁の流れ星隊長",
+      "level": 1,
+      "attr": null,
+      "titleId": null,
+      "titleText": null,
+      "frame": null,
+      "crown": false,
+      "pvpWin": 0,
+      "exp": 0
+    },
+    {
+      "rank": 15,
+      "nickname": "チョムスキー˘˘",
+      "radioName": "伝説のカラス将軍",
       "level": 1,
       "attr": null,
       "titleId": null,
