@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T11:55:36.406Z",
+  "updatedAt": "2026-12-06T11:58:33.277Z",
   "live": true,
   "people": {
     "a4a3d479ae7142a3a2bc8f18389ec12e05bcb0235a5a9ec37f4306c5e352352c": {
@@ -76,9 +76,9 @@
       "name": "おそらく犬",
       "stage": 1,
       "stageName": "たまご",
-      "earnedStage": 1,
-      "evolutionReady": false,
-      "points": 0,
+      "earnedStage": 2,
+      "evolutionReady": true,
+      "points": 1,
       "nextStagePoints": 1,
       "heartStartAt": 1796557869699,
       "nextRenameAt": "2026-12-13T11:33:00.716Z"
@@ -223,6 +223,22 @@
       "earnedStage": 1,
       "evolutionReady": false,
       "points": 3,
+      "nextStagePoints": 1,
+      "heartStartAt": null,
+      "nextRenameAt": null
+    },
+    "ff1d97f3c684b41dc487d14be680ee1f4d7442ced265d9efe8de74b87b43a420": {
+      "nickname": "チョムスキー˘˘",
+      "hasPet": false,
+      "category": null,
+      "speciesId": null,
+      "speciesName": null,
+      "name": null,
+      "stage": 1,
+      "stageName": "たまご",
+      "earnedStage": 1,
+      "evolutionReady": false,
+      "points": 0,
       "nextStagePoints": 1,
       "heartStartAt": null,
       "nextRenameAt": null
