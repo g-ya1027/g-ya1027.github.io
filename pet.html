@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-pet-page v8 -->
+<!-- spoon-pet-page v9 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -81,7 +81,7 @@
   var DB_URL = "https://podcastse-default-rtdb.firebaseio.com";
   var ROOM_ID = "78f48ea742f74d19a3";
   var CATS = [{"key":"dog","label":"犬","speciesId":"shiba","speciesName":"柴犬"},{"key":"cat","label":"猫","speciesId":"mike","speciesName":"三毛猫"},{"key":"bird","label":"鳥","speciesId":"buncho","speciesName":"文鳥"},{"key":"sea","label":"海の生物","speciesId":"jellyfish","speciesName":"クラゲ"},{"key":"dragon","label":"ドラゴン","speciesId":"kodragon","speciesName":"子ドラゴン"},{"key":"spirit","label":"精霊","speciesId":"spirit","speciesName":"光の精霊"}];
-  var WALK = [{"id":"kiyomizu","label":"清水坂コース（京都）","files":{"shiba":"pet/walk/kiyomizu-shiba.mp4","mike":"pet/walk/kiyomizu-mike.mp4"}}];
+  var WALK = [{"id":"kiyomizu","label":"清水坂コース（京都）","files":{"shiba":"pet/walk/kiyomizu-shiba.mp4","mike":"pet/walk/kiyomizu-mike.mp4","buncho":"pet/walk/kiyomizu-buncho.mp4"}},{"id":"aonosoko","label":"あおのそこコース（深海）","files":{"jellyfish":"pet/walk/aonosoko-jellyfish.mp4"}},{"id":"soraumi","label":"そらうみ諸島コース（空）","files":{"spirit":"pet/walk/soraumi-spirit.mp4"}},{"id":"yumeria","label":"ユメリア大陸コース","files":{"kodragon":"pet/walk/yumeria-kodragon.mp4"}}];
   var INTERVAL = 10 * 60 * 1000;
   var params = new URLSearchParams(location.search);
   var token = params.get('t') || '';
