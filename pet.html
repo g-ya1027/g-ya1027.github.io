@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-pet-page v9 -->
+<!-- spoon-pet-page v10 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -76,6 +76,137 @@
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script data-spoon-debug-panel="1">
+(function () {
+var qs = '';
+try { qs = String(location.search || '');} catch (e) {}
+if (!/[?&]debug=1(&|$)/.test(qs)) return;
+var PAGE_MARKER = "spoon-pet-page v10";
+var state = { login: '未実施', lastNode: '', lastOk: null, lastTime: ''};
+function pad2(n) { return ('0' + n).slice(-2);}
+function nowText() { var d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());}
+function nodeOf(url) {
+var s = String(url || '');
+var i = s.indexOf('/rooms/');
+if (i < 0) return '';
+var parts = s.slice(i + 7).split('/');
+if (parts.length < 2) return '';
+return String(parts[1]).replace(/[.?#].*$/, '');
+}
+function note(node, ok) {
+state.lastNode = node;
+state.lastOk = ok;
+state.lastTime = nowText();
+render();
+}
+if (typeof window.fetch === 'function') {
+var origFetch = window.fetch;
+window.fetch = function (input) {
+var url = '';
+try { url = typeof input === 'string'? input: String((input && input.url) || '');} catch (e) {}
+var node = nodeOf(url);
+var p = origFetch.apply(this, arguments);
+if (node) {
+// 観測側の処理はページ本来の通信へ一切影響させないため、丸ごと握りつぶす
+p.then(function (res) {
+try {
+note(node,!!(res && res.ok));
+if (node === 'regByHash') {
+if (res && res.ok) {
+try {
+res.clone().json().then(function (d) {
+try {
+state.login = (d && d.token)? '成功（登録が見つかりました）': '失敗（登録が見つかりません）';
+render();
+} catch (e) {}
+}).catch(function () {});
+} catch (e) {}
+} else {
+state.login = '失敗（通信エラー）';
+render();
+}
+}
+} catch (e) {}
+}, function () {
+try {
+note(node, false);
+if (node === 'regByHash') { state.login = '失敗（通信エラー）'; render();}
+} catch (e) {}
+});
+}
+return p;
+};
+}
+var box = null;
+var bodyEl = null;
+function has(key) { try { return!!localStorage.getItem(key);} catch (e) { return false;}}
+function lines() {
+var t = 'なし';
+try { t = new URLSearchParams(qs).has('t')? 'あり': 'なし';} catch (e) {}
+var last = state.lastNode? (state.lastNode + '（' + (state.lastOk? '成功': '失敗') + '）' + state.lastTime): 'まだなし';
+return [
+'ページ: ' + PAGE_MARKER,
+'?t=: ' + t,
+'セッション: ' + (has('spoonListener.session')? 'あり': 'なし'),
+'端末登録キー: ' + (has('spoonChars.deviceKey')? 'あり': 'なし'),
+'ログイン照合: ' + state.login,
+'最終通信: ' + last,
+'ブラウザ: ' + String(navigator.userAgent || ''),
+'時刻: ' + nowText()
+];
+}
+function render() {
+try {
+if (!bodyEl) return;
+bodyEl.textContent = lines().join('\n');
+} catch (e) {}
+}
+function init() {
+if (!document.body) { setTimeout(init, 50); return;}
+box = document.createElement('div');
+box.id = 'spoonDebugPanel';
+box.setAttribute('style', 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:rgba(10,10,24,.94);color:#e8e6ff;border:1px solid #ffd34d;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.5)');
+var title = document.createElement('div');
+title.textContent = '🛠 診断パネル';
+title.setAttribute('style', 'font-weight:900;color:#ffd34d;margin-bottom:4px');
+bodyEl = document.createElement('pre');
+bodyEl.className = 'spoonDebugBody';
+bodyEl.setAttribute('style', 'margin:0;white-space:pre-wrap;word-break:break-all;font-family:inherit');
+var btn = document.createElement('button');
+btn.type = 'button';
+btn.textContent = '状態をコピー';
+btn.setAttribute('style', 'margin-top:8px;background:#ffd34d;color:#231a00;border:0;border-radius:8px;padding:8px 14px;font-weight:900;font-size:13px');
+btn.addEventListener('click', function () {
+var text = '\n' + lines().join('\n');
+function done() {
+btn.textContent = 'コピーしました ✓';
+setTimeout(function () { btn.textContent = '状態をコピー';}, 2000);
+}
+function fallback() {
+var ta = document.createElement('textarea');
+ta.value = text;
+ta.setAttribute('style', 'position:fixed;opacity:0');
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand('copy'); done();} catch (e) {}
+document.body.removeChild(ta);
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done, fallback);
+} else {
+fallback();
+}
+});
+box.appendChild(title);
+box.appendChild(bodyEl);
+box.appendChild(btn);
+document.body.appendChild(box);
+render();
+setInterval(render, 2000);
+}
+init();
+})();
+</script>
 <script>
 (function () {
   var DB_URL = "https://podcastse-default-rtdb.firebaseio.com";
