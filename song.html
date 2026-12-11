@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- spoon-song-request v2 -->
-<!-- song-request-state: closed -->
+<!-- song-request-state: open -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -14,20 +14,476 @@
     min-height: 100vh; }
   .wrap { max-width: 560px; margin: 0 auto; padding: 14px 12px 30px; }
   h1 { text-align: center; font-size: 21px; margin: 4px 0 2px; letter-spacing: .04em; white-space: nowrap; }
-  .card { background: rgba(24,16,58,.72); border: 2px solid rgba(160,120,255,.45); border-radius: 14px; padding: 18px 14px; margin-bottom: 12px; text-align: center; }
-  .big { font-size: 19px; font-weight: 900; margin: 0 0 8px; white-space: nowrap; }
-  .txt { font-size: 13.5px; color: #cfc6ff; line-height: 1.8; margin: 0; }
+  .sub { text-align: center; font-size: 12.5px; color: #cfc6ff; margin: 0 0 12px; line-height: 1.6; }
+  .card { background: rgba(24,16,58,.72); border: 2px solid rgba(160,120,255,.45); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+  .step { font-size: 13px; font-weight: 900; color: #ffd9a8; margin: 0 0 8px; }
+  .lbl { display: block; font-size: 13px; color: #cfc6ff; margin: 10px 0 6px; }
+  .lbl:first-child { margin-top: 0; }
+  input[type="text"], input[type="password"], textarea, select { width: 100%; border: 2px solid rgba(160,120,255,.55); border-radius: 10px; background: rgba(10,6,32,.8); color: #fff; font-size: 16px; padding: 10px; }
+  textarea { min-height: 76px; line-height: 1.6; resize: vertical; }
+  .note { font-size: 12.5px; color: #bdb4e8; line-height: 1.7; margin: 6px 0 0; }
+  .msg { font-size: 13px; color: #ffd9a8; min-height: 18px; line-height: 1.6; margin-top: 8px; }
+  .radioRow { display: flex; flex-direction: column; gap: 8px; }
+  .radioCard { display: block; border: 2px solid rgba(160,120,255,.4); border-radius: 12px; padding: 10px 12px; cursor: pointer; background: rgba(10,6,32,.5); }
+  .radioCard.sel { border-color: #ff5da2; background: rgba(80,20,60,.55); }
+  .radioCard b { font-size: 15px; }
+  .radioCard span { display: block; font-size: 12.5px; color: #cfc6ff; line-height: 1.6; margin-top: 2px; }
+  .radioCard input { margin-right: 6px; }
+  .sheet { border: 2px dashed rgba(160,120,255,.5); border-radius: 10px; background: rgba(10,6,32,.55); padding: 10px 12px; font-size: 13.5px; line-height: 1.8; white-space: pre-wrap; word-break: break-word; }
+  .qBlock { border-top: 1px solid rgba(160,120,255,.25); padding: 10px 0 4px; }
+  .qBlock:first-child { border-top: none; padding-top: 0; }
+  .qText { font-size: 14.5px; font-weight: 700; margin: 0 0 8px; line-height: 1.6; }
+  .choiceBtn { display: block; width: 100%; text-align: left; border: 2px solid rgba(160,120,255,.4); background: rgba(10,6,32,.5); color: #efeaff; border-radius: 10px; padding: 9px 12px; font-size: 14px; margin-bottom: 8px; cursor: pointer; }
+  .choiceBtn.sel { border-color: #ff5da2; background: rgba(80,20,60,.55); font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #sendBtn { width: 100%; border: none; background: linear-gradient(90deg, #e91e63, #7b2ff7); color: #fff; border-radius: 14px; padding: 16px 4px; font-size: 17px; font-weight: 900; cursor: pointer; white-space: nowrap; }
+  #sendBtn:disabled { opacity: .45; cursor: default; }
+  .actBtn { border: 2px solid rgba(160,120,255,.55); background: rgba(30,20,70,.8); color: #e8e2ff; border-radius: 12px; padding: 11px 4px; font-size: 15px; font-weight: 700; cursor: pointer; width: 100%; white-space: nowrap; }
+  #status { text-align: center; font-size: 13.5px; color: #ffd9a8; margin-top: 12px; min-height: 20px; line-height: 1.7; }
   .foot { text-align: center; color: #9d92d6; font-size: 11.5px; margin-top: 10px; line-height: 1.7; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>🎵 曲オーダー</h1>
-  <div class="card">
-    <p class="big">⏸ 今は受付を止めています</p>
-    <p class="txt">曲オーダーは、企画の案内があったときだけ受け付けています。<br>受付が始まったら、このページを開き直してね。</p>
+  <p class="sub">曲を作る権利を得た方の専用ページです。<br>作り方を選んで送ると、俺氏が曲作りを始めます。</p>
+
+  <div id="regBar"></div>
+
+  <div id="mainForm" style="display:none">
+    <div class="card">
+      <p class="step">STEP 1：作り方を選ぶ</p>
+      <div class="radioRow" id="typeRow">
+        <label class="radioCard"><input type="radio" name="srType" value="data" checked><b>① 蓄積データから作る</b><span>ラジオネーム・キャラ・ペット・通いの記録から、あなたらしい素材を自動で集めます。</span></label>
+        <label class="radioCard"><input type="radio" name="srType" value="psych"><b>② 心理テストから作る</b><span>12の質問に答えると、テーマや曲の雰囲気が決まります。</span></label>
+        <label class="radioCard"><input type="radio" name="srType" value="manual"><b>③ テーマ・歌詞を自分で書く</b><span>テーマだけでも、歌詞そのものでもOKです。</span></label>
+      </div>
+
+      <div id="typeData" style="margin-top:12px">
+        <span class="lbl">あなたの素材シート（自動で集めた内容）</span>
+        <div class="sheet" id="materialSheet">読み込み中…</div>
+        <span class="lbl">足したいこと（任意）</span>
+        <textarea id="freeNote" maxlength="1000" placeholder="例：飼い猫の名前を入れてほしい、など"></textarea>
+      </div>
+
+      <div id="typePsych" style="display:none;margin-top:12px">
+        <p class="note" id="psychProgress">全12問に答えてね（0 / 12）</p>
+        <div id="psychBox"></div>
+        <span class="lbl">診断結果（この内容が素材になります）</span>
+        <div class="sheet" id="psychResult">まだ結果が出ていません</div>
+      </div>
+
+      <div id="typeManual" style="display:none;margin-top:12px">
+        <span class="lbl">テーマ（どちらか一方でもOK）</span>
+        <input type="text" id="themeInput" maxlength="500" placeholder="例：雨上がりの駅で再会する二人の歌">
+        <span class="lbl">歌詞そのもの</span>
+        <textarea id="lyricsInput" maxlength="4000" placeholder="歌詞をそのまま貼ってもOKです"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="step">STEP 2：曲の対象</p>
+      <div class="radioRow" id="targetRow">
+        <label class="radioCard"><input type="radio" name="srTarget" value="self" checked><b>自分</b><span>あなた自身をモチーフにした曲にします。</span></label>
+        <label class="radioCard"><input type="radio" name="srTarget" value="oshi"><b>推し</b><span>あなたの推しをモチーフにした曲にします。特徴を教えてね。</span></label>
+      </div>
+      <div id="oshiBox" style="display:none">
+        <span class="lbl">推しの名前</span>
+        <input type="text" id="oshiName" maxlength="60" placeholder="推しの名前">
+        <span class="lbl">推しの特徴</span>
+        <textarea id="oshiNote" maxlength="1000" placeholder="例：いつも笑顔で、歌うと急にカッコよくなる、など"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="step">STEP 3：曲の希望</p>
+      <div class="grid2">
+        <div><span class="lbl">曲調</span>
+          <select id="optGenre"><option value="pop">ポップ</option><option value="ballad">バラード</option><option value="rock">ロック</option><option value="jazz">ジャズ</option><option value="citypop">シティポップ</option><option value="enka">演歌</option><option value="edm">EDM</option><option value="acoustic">アコースティック</option><option value="auto" selected>おまかせ</option></select></div>
+        <div><span class="lbl">長さ</span>
+          <select id="optLength"><option value="short">短め</option><option value="standard" selected>標準</option><option value="long">長め</option></select></div>
+        <div><span class="lbl">歌声</span>
+          <select id="optVoice"><option value="female">女性</option><option value="male">男性</option><option value="duet">デュエット</option><option value="auto" selected>おまかせ</option></select></div>
+        <div><span class="lbl">Cメロ</span>
+          <select id="optBridge"><option value="no" selected>なし</option><option value="yes">あり</option></select></div>
+        <div><span class="lbl">フィナーレ（締めの盛り上がり）</span>
+          <select id="optFinale"><option value="no" selected>なし</option><option value="yes">あり</option></select></div>
+        <div><span class="lbl">コーラス・ハモり</span>
+          <select id="optChorus"><option value="none" selected>なし</option><option value="light">控えめ</option><option value="full">しっかり</option></select></div>
+        <div><span class="lbl">メイン楽器</span>
+          <select id="optInstrument"><option value="piano">ピアノ</option><option value="guitar">ギター</option><option value="strings">ストリングス</option><option value="band">バンド</option><option value="electronic">電子系</option><option value="auto" selected>おまかせ</option></select></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="step">📄 商用利用について</p>
+      <p class="note">完成した曲には、対象の方（あなた、または推しの方）のお名前を明記した「商用利用を認める書面（PDF）」が付きます。書面の範囲で、曲を収益化のある使い方（動画・配信など）にも使えます。詳しい条件は書面に書かれている内容が正式なものになります。</p>
+      <p class="note">🎲 作り直し（ガチャ）について：生成した曲がイメージと違ったときの作り直しは、1件につき3回までです。曲が届いたら、配信やお知らせで作り直しの希望を伝えてね。</p>
+    </div>
+
+    <button type="button" id="sendBtn">この内容でリクエストする</button>
+    <div id="status"></div>
   </div>
-  <div class="foot">曲を作る権利を得たリスナーさんが、曲オーダーを出すためのページです。</div>
+
+  <div class="foot">ログインは名鑑で登録した名前＋暗証番号（4桁）を使います。<br>まだ登録していない方は、先に名鑑ページでリスナー登録をしてね。</div>
 </div>
+<script>
+  var DB_URL = 'https://podcastse-default-rtdb.firebaseio.com';
+  var ROOM_ID = '78f48ea742f74d19a3';
+  var QUESTIONS = [{"q":"休みの日の朝、最初にしたいことは？","choices":[{"text":"窓を開けて深呼吸する","mood":"さわやか","genre":"フォーク","tempo":"ゆったり","inst":"ギター","scene":"朝の光"},{"text":"好きな曲をかけて気分を上げる","mood":"明るい","genre":"ポップス","tempo":"ミディアム","inst":"バンド","scene":"朝の光"},{"text":"布団の中でぬくぬく二度寝","mood":"ほっこり","genre":"バラード","tempo":"ゆったり","inst":"ピアノ","scene":"雨上がり"},{"text":"すぐ支度して飛び出す","mood":"疾走感","genre":"ロック","tempo":"アップテンポ","inst":"バンド","scene":"朝の光"}]},{"q":"ドライブで流したい曲は？","choices":[{"text":"海沿いを走る爽快な曲","mood":"さわやか","genre":"シティポップ","tempo":"ミディアム","inst":"バンド","scene":"海辺"},{"text":"ノリノリで一緒に歌える曲","mood":"明るい","genre":"ポップス","tempo":"アップテンポ","inst":"バンド","scene":"祭りの夜"},{"text":"しっとり景色に浸れる曲","mood":"切ない","genre":"バラード","tempo":"ゆったり","inst":"ストリングス","scene":"海辺"},{"text":"懐かしいあの頃の曲","mood":"ほっこり","genre":"フォーク","tempo":"ミディアム","inst":"ギター","scene":"夕暮れ"}]},{"q":"雨の日の過ごし方は？","choices":[{"text":"家で映画や動画を三昧","mood":"ほっこり","genre":"シティポップ","tempo":"ミディアム","inst":"電子系","scene":"雨上がり"},{"text":"読書と温かい飲み物","mood":"切ない","genre":"バラード","tempo":"ゆったり","inst":"ピアノ","scene":"雨上がり"},{"text":"雨音を聞きながら昼寝","mood":"さわやか","genre":"フォーク","tempo":"ゆったり","inst":"ギター","scene":"雨上がり"},{"text":"関係ない。傘さして出かける","mood":"疾走感","genre":"ロック","tempo":"アップテンポ","inst":"バンド","scene":"夜の街"}]},{"q":"旅行に行くならどこへ？","choices":[{"text":"海の見える町","mood":"さわやか","genre":"シティポップ","tempo":"ミディアム","inst":"バンド","scene":"海辺"},{"text":"山と緑の田舎","mood":"ほっこり","genre":"フォーク","tempo":"ゆったり","inst":"ギター","scene":"朝の光"},{"text":"ネオンきらめく都会","mood":"明るい","genre":"エレクトロ","tempo":"アップテンポ","inst":"電子系","scene":"夜の街"},{"text":"星がきれいな高原","mood":"神秘的","genre":"バラード","tempo":"ゆったり","inst":"ストリングス","scene":"星空"}]},{"q":"夜、眠る前に聴きたいのは？","choices":[{"text":"静かなピアノの曲","mood":"切ない","genre":"バラード","tempo":"ゆったり","inst":"ピアノ","scene":"星空"},{"text":"ゆるい歌声の曲","mood":"ほっこり","genre":"フォーク","tempo":"ゆったり","inst":"ギター","scene":"星空"},{"text":"壮大なオーケストラ","mood":"神秘的","genre":"バラード","tempo":"ミディアム","inst":"ストリングス","scene":"星空"},{"text":"明日の活力になる曲","mood":"明るい","genre":"ポップス","tempo":"ミディアム","inst":"バンド","scene":"朝の光"}]},{"q":"カラオケの最後に歌いたいのは？","choices":[{"text":"みんなで盛り上がる定番曲","mood":"明るい","genre":"ポップス","tempo":"アップテンポ","inst":"バンド","scene":"祭りの夜"},{"text":"しっとり聞かせるバラード","mood":"切ない","genre":"バラード","tempo":"ゆったり","inst":"ピアノ","scene":"夜の街"},{"text":"魂を込めるロック","mood":"疾走感","genre":"ロック","tempo":"アップテンポ","inst":"バンド","scene":"祭りの夜"},{"text":"懐かしのアニソン・歌謡曲","mood":"ほっこり","genre":"シティポップ","tempo":"ミディアム","inst":"バンド","scene":"夕暮れ"}]},{"q":"夕方の帰り道、ふと思い出すのは？","choices":[{"text":"今日がんばった自分のこと","mood":"明るい","genre":"ポップス","tempo":"ミディアム","inst":"ピアノ","scene":"夕暮れ"},{"text":"遠くの大切な人","mood":"切ない","genre":"バラード","tempo":"ゆったり","inst":"ストリングス","scene":"夕暮れ"},{"text":"子どもの頃の景色","mood":"ほっこり","genre":"フォーク","tempo":"ゆったり","inst":"ギター","scene":"夕暮れ"},{"text":"明日への野望","mood":"疾走感","genre":"ロック","tempo":"ミディアム","inst":"バンド","scene":"夜の街"}]},{"q":"友達と集まる夜、どんな雰囲気がいい？","choices":[{"text":"ワイワイ鍋パーティ","mood":"明るい","genre":"ポップス","tempo":"アップテンポ","inst":"バンド","scene":"祭りの夜"},{"text":"静かに語り合うバー","mood":"神秘的","genre":"シティポップ","tempo":"ゆったり","inst":"ピアノ","scene":"夜の街"},{"text":"ゲームや配信で盛り上がる","mood":"疾走感","genre":"エレクトロ","tempo":"アップテンポ","inst":"電子系","scene":"夜の街"},{"text":"焚き火や星空の下","mood":"ほっこり","genre":"フォーク","tempo":"ゆったり","inst":"ギター","scene":"星空"}]},{"q":"デート（妄想でも可）で行きたいのは？","choices":[{"text":"水族館や海辺","mood":"さわやか","genre":"シティポップ","tempo":"ミディアム","inst":"ストリングス","scene":"海辺"},{"text":"夜景の見えるレストラン","mood":"神秘的","genre":"バラード","tempo":"ゆったり","inst":"ピアノ","scene":"夜の街"},{"text":"遊園地やフェス","mood":"明るい","genre":"ポップス","tempo":"アップテンポ","inst":"バンド","scene":"祭りの夜"},{"text":"のんびり公園を散歩","mood":"ほっこり","genre":"フォーク","tempo":"ゆったり","inst":"ギター","scene":"朝の光"}]},{"q":"がんばった日のごほうびは？","choices":[{"text":"おいしいものを食べる","mood":"ほっこり","genre":"ポップス","tempo":"ミディアム","inst":"バンド","scene":"夕暮れ"},{"text":"推しの配信や動画を見る","mood":"明るい","genre":"エレクトロ","tempo":"ミディアム","inst":"電子系","scene":"夜の街"},{"text":"湯船にゆっくり浸かる","mood":"さわやか","genre":"バラード","tempo":"ゆったり","inst":"ストリングス","scene":"星空"},{"text":"思いきり体を動かす","mood":"疾走感","genre":"ロック","tempo":"アップテンポ","inst":"バンド","scene":"朝の光"}]},{"q":"子どもの頃の夏の思い出といえば？","choices":[{"text":"海や川で遊んだこと","mood":"さわやか","genre":"ポップス","tempo":"ミディアム","inst":"バンド","scene":"海辺"},{"text":"祭りと花火","mood":"明るい","genre":"ポップス","tempo":"アップテンポ","inst":"バンド","scene":"祭りの夜"},{"text":"虫取りや秘密基地","mood":"疾走感","genre":"フォーク","tempo":"ミディアム","inst":"ギター","scene":"夕暮れ"},{"text":"祖父母の家の縁側","mood":"ほっこり","genre":"フォーク","tempo":"ゆったり","inst":"ギター","scene":"夕暮れ"}]},{"q":"明日の自分にエールを送るなら？","choices":[{"text":"「大丈夫、なんとかなる」","mood":"ほっこり","genre":"バラード","tempo":"ゆったり","inst":"ピアノ","scene":"朝の光"},{"text":"「行くぞ、全力で」","mood":"疾走感","genre":"ロック","tempo":"アップテンポ","inst":"バンド","scene":"朝の光"},{"text":"「あなたのペースでいい」","mood":"さわやか","genre":"フォーク","tempo":"ミディアム","inst":"ギター","scene":"朝の光"},{"text":"「夢はまだ途中だ」","mood":"神秘的","genre":"バラード","tempo":"ミディアム","inst":"ストリングス","scene":"星空"}]}];
+  function tallyPsychTags(questions, answers) {
+var dims = ['mood', 'genre', 'tempo', 'inst', 'scene'];
+var counts = {};
+var firstReach = {};
+dims.forEach(function (d) { counts[d] = {}; firstReach[d] = {};});
+var seq = 0;
+(answers || []).forEach(function (ai, qi) {
+var q = (questions || [])[qi];
+if (!q ||!q.choices) return;
+var ch = q.choices[ai];
+if (!ch) return;
+dims.forEach(function (d) {
+var v = ch[d];
+if (!v) return;
+counts[d][v] = (counts[d][v] || 0) + 1;
+seq += 1;
+if (firstReach[d][v] === undefined) firstReach[d][v] = seq;
+});
+});
+var tags = {};
+dims.forEach(function (d) {
+var best = null;
+Object.keys(counts[d]).forEach(function (v) {
+if (best === null || counts[d][v] > counts[d][best]
+|| (counts[d][v] === counts[d][best] && firstReach[d][v] < firstReach[d][best])) best = v;
+});
+tags[d] = best;
+});
+return { tags: tags, counts: counts};
+}
+  var sessionHash = '';
+  try { sessionHash = localStorage.getItem('spoonListener.session') || ''; } catch (e) {}
+  var myToken = '';
+  var myMaterial = null;
+  var psychAnswers = [];
+  for (var pi = 0; pi < QUESTIONS.length; pi++) psychAnswers.push(-1);
+  var psychGenreKey = null;
+  var GENRE_KEY_BY_TAG = { 'ポップス': 'pop', 'バラード': 'ballad', 'ロック': 'rock', 'シティポップ': 'citypop', 'フォーク': 'acoustic', 'エレクトロ': 'edm' };
+  var GENRE_LABEL_BY_TAG = { 'ポップス': 'ポップ', 'バラード': 'バラード', 'ロック': 'ロック', 'シティポップ': 'シティポップ', 'フォーク': 'アコースティック', 'エレクトロ': 'EDM' };
+
+  function esc(s) {
+    return String(s == null ? '' : s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;');
+  }
+  function normName(s) {
+    var v = String(s == null ? '' : s);
+    try { v = v.normalize('NFKC'); } catch (e) {}
+    return v.replace(/^\s+|\s+$/g, '');
+  }
+  function sha256Hex(text) {
+    if (!window.crypto || !crypto.subtle) return Promise.resolve(null);
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    }).catch(function () { return null; });
+  }
+  function fetchRegByHash(hash) {
+    if (!DB_URL || !ROOM_ID || !hash) return Promise.resolve(null);
+    return fetch(DB_URL + '/rooms/' + encodeURIComponent(ROOM_ID) + '/regByHash/' + encodeURIComponent(hash) + '.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+  function saveSession(hash) {
+    sessionHash = hash || '';
+    try {
+      if (hash) localStorage.setItem('spoonListener.session', hash);
+      else localStorage.removeItem('spoonListener.session');
+    } catch (e) {}
+  }
+
+  function renderRegBar() {
+    var bar = document.getElementById('regBar');
+    if (!bar) return;
+    if (myToken) {
+      var nick = myMaterial && myMaterial.nickname ? myMaterial.nickname : '';
+      bar.innerHTML = '<div class="card"><span class="lbl" style="margin-top:0">🔑 ログイン中</span>'
+        + '<p class="note" style="margin-top:0">' + (nick ? esc(nick) + ' さんとしてログインしています。' : 'ログインしています。') + '</p>'
+        + '<button type="button" class="actBtn" id="logoutBtn">ログアウト</button></div>';
+      var lo = document.getElementById('logoutBtn');
+      if (lo) lo.addEventListener('click', function () {
+        saveSession('');
+        myToken = '';
+        myMaterial = null;
+        document.getElementById('mainForm').style.display = 'none';
+        renderRegBar();
+      });
+      return;
+    }
+    bar.innerHTML = '<div class="card"><span class="lbl" style="margin-top:0">🔑 まずログインしてね</span>'
+      + '<p class="note" style="margin-top:0">名鑑でリスナー登録をした人は、名前と暗証番号（4桁）でログインできます。</p>'
+      + '<span class="lbl">名前（Spoonのニックネーム）</span>'
+      + '<input type="text" id="loginName" autocomplete="username">'
+      + '<span class="lbl">暗証番号（4桁の数字）</span>'
+      + '<input type="password" id="loginPin" inputmode="numeric" maxlength="4" autocomplete="current-password">'
+      + '<p class="msg" id="loginMsg"></p>'
+      + '<button type="button" class="actBtn" id="loginBtn">ログイン</button></div>';
+    var btn = document.getElementById('loginBtn');
+    if (btn) btn.addEventListener('click', doLogin);
+  }
+  function doLogin() {
+    var name = (document.getElementById('loginName') || {}).value || '';
+    var pin = (document.getElementById('loginPin') || {}).value || '';
+    var msg = document.getElementById('loginMsg');
+    if (!normName(name)) { if (msg) msg.textContent = '名前を入れてね'; return; }
+    if (!/^\d{4}$/.test(pin)) { if (msg) msg.textContent = '暗証番号は4桁の数字で入れてね'; return; }
+    if (!DB_URL || !ROOM_ID) { if (msg) msg.textContent = '接続先が未設定です（DJ側の設定待ち）'; return; }
+    if (msg) msg.textContent = '確認中…';
+    sha256Hex('spoon-reg-v1:' + normName(name) + ':' + pin).then(function (hash) {
+      if (!hash) { var m0 = document.getElementById('loginMsg'); if (m0) m0.textContent = 'この端末ではログイン機能が使えませんでした'; return; }
+      fetchRegByHash(hash).then(function (d) {
+        if (d && d.token) {
+          saveSession(hash);
+          myToken = d.token;
+          afterLogin();
+        } else {
+          var m2 = document.getElementById('loginMsg');
+          if (m2) m2.textContent = '名前か暗証番号が違うか、まだ登録されていません';
+        }
+      });
+    });
+  }
+  function afterLogin() {
+    renderRegBar();
+    document.getElementById('mainForm').style.display = 'block';
+    loadMaterial();
+  }
+
+  function materialLines(m) {
+    var lines = [];
+    if (!m) return lines;
+    if (m.nickname) lines.push('ニックネーム: ' + m.nickname);
+    if (m.radioName) lines.push('ラジオネーム: 『' + m.radioName + '』');
+    var b = [];
+    if (m.attr) b.push('属性 ' + m.attr);
+    if (m.battleLevel) b.push('レベル ' + m.battleLevel);
+    if (m.battleRank) b.push(m.battleRank);
+    if (m.battleWins) b.push(m.battleWins + ' 勝');
+    if (b.length) lines.push('バトル: ' + b.join(' ／ '));
+    if (m.stampDays) lines.push('聴いた日スタンプ: 累計 ' + m.stampDays + ' 日');
+    if (m.petSpeciesName) {
+      var p = ['種類 ' + m.petSpeciesName];
+      if (m.petName) p.push('名前 ' + m.petName);
+      if (m.petStageName) p.push('段階 ' + m.petStageName);
+      lines.push('ペット: ' + p.join(' ／ '));
+    }
+    return lines;
+  }
+  function renderMaterial() {
+    var box = document.getElementById('materialSheet');
+    if (!box) return;
+    var lines = materialLines(myMaterial);
+    box.textContent = lines.length ? lines.join(String.fromCharCode(10)) : '素材がまだ見つかりませんでした。下の「足したいこと」に、曲に入れたいことを書いて送ってね。';
+  }
+  function loadMaterial() {
+    myMaterial = null;
+    renderMaterial();
+    var found = { nickname: '', radioName: '', attr: '', battleLevel: 0, battleRank: '', battleWins: 0, stampDays: 0, petSpeciesName: '', petName: '', petStageName: '' };
+    var p1 = fetch('chars.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    var p2 = fetch('pet.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    Promise.all([p1, p2]).then(function (res) {
+      var chars = res[0];
+      var pets = res[1];
+      if (chars && chars.people) {
+        for (var i = 0; i < chars.people.length; i++) {
+          var person = chars.people[i];
+          if (person && person.token === myToken) {
+            found.nickname = person.nickname || '';
+            found.radioName = person.radioName || '';
+            if (person.battle) {
+              found.attr = person.battle.attr || person.attrDecided || '';
+              found.battleLevel = person.battle.level || 0;
+              found.battleRank = person.battle.rankName || '';
+              found.battleWins = person.battle.wins || 0;
+            }
+            if (person.listenStamps) found.stampDays = person.listenStamps.totalDays || 0;
+            break;
+          }
+        }
+      }
+      sha256Hex(myToken).then(function (hash) {
+        if (pets && pets.people && hash && pets.people[hash]) {
+          var pet = pets.people[hash];
+          if (pet.hasPet) {
+            found.petSpeciesName = pet.speciesName || '';
+            found.petName = pet.name || '';
+            found.petStageName = pet.stageName || '';
+          }
+        }
+        myMaterial = found;
+        renderMaterial();
+        renderRegBar();
+      });
+    });
+  }
+
+  function currentType() {
+    var sel = document.querySelector('input[name="srType"]:checked');
+    return sel ? sel.value : 'data';
+  }
+  function currentTarget() {
+    var sel = document.querySelector('input[name="srTarget"]:checked');
+    return sel ? sel.value : 'self';
+  }
+  function markRadioCards(rowId) {
+    var row = document.getElementById(rowId);
+    if (!row) return;
+    var cards = row.querySelectorAll('.radioCard');
+    for (var i = 0; i < cards.length; i++) {
+      var input = cards[i].querySelector('input');
+      cards[i].classList.toggle('sel', !!(input && input.checked));
+    }
+  }
+  function syncTypeSections() {
+    var t = currentType();
+    document.getElementById('typeData').style.display = t === 'data' ? 'block' : 'none';
+    document.getElementById('typePsych').style.display = t === 'psych' ? 'block' : 'none';
+    document.getElementById('typeManual').style.display = t === 'manual' ? 'block' : 'none';
+    markRadioCards('typeRow');
+  }
+  function syncTargetSections() {
+    document.getElementById('oshiBox').style.display = currentTarget() === 'oshi' ? 'block' : 'none';
+    markRadioCards('targetRow');
+  }
+
+  function renderPsych() {
+    var box = document.getElementById('psychBox');
+    if (!box) return;
+    var html = '';
+    for (var qi = 0; qi < QUESTIONS.length; qi++) {
+      html += '<div class="qBlock"><p class="qText">Q' + (qi + 1) + '. ' + esc(QUESTIONS[qi].q) + '</p>';
+      for (var ci = 0; ci < QUESTIONS[qi].choices.length; ci++) {
+        html += '<button type="button" class="choiceBtn' + (psychAnswers[qi] === ci ? ' sel' : '') + '" data-q="' + qi + '" data-c="' + ci + '">' + esc(QUESTIONS[qi].choices[ci].text) + '</button>';
+      }
+      html += '</div>';
+    }
+    box.innerHTML = html;
+    var btns = box.querySelectorAll('.choiceBtn');
+    for (var bi = 0; bi < btns.length; bi++) {
+      btns[bi].addEventListener('click', function () {
+        psychAnswers[Number(this.getAttribute('data-q'))] = Number(this.getAttribute('data-c'));
+        renderPsych();
+      });
+    }
+    var done = 0;
+    for (var di = 0; di < psychAnswers.length; di++) if (psychAnswers[di] >= 0) done++;
+    var prog = document.getElementById('psychProgress');
+    if (prog) prog.textContent = '全12問に答えてね（' + done + ' / 12）';
+    var result = document.getElementById('psychResult');
+    if (result) {
+      if (done === QUESTIONS.length) {
+        var tags = tallyPsychTags(QUESTIONS, psychAnswers).tags;
+        var lines = [];
+        if (tags.mood) lines.push('気分: ' + tags.mood);
+        if (tags.genre) lines.push('ジャンル傾向: ' + tags.genre);
+        if (tags.tempo) lines.push('テンポ: ' + tags.tempo);
+        if (tags.inst) lines.push('メイン楽器: ' + tags.inst);
+        if (tags.scene) lines.push('情景: ' + tags.scene);
+        var gkey = GENRE_KEY_BY_TAG[tags.genre];
+        if (gkey) {
+          var gsel = document.getElementById('optGenre');
+          if (gsel && gkey !== psychGenreKey) { psychGenreKey = gkey; gsel.value = gkey; }
+          lines.push('曲調のおすすめ: ' + GENRE_LABEL_BY_TAG[tags.genre] + '（STEP 3で変えられます）');
+        }
+        result.textContent = lines.join(String.fromCharCode(10));
+      } else {
+        result.textContent = 'まだ結果が出ていません';
+      }
+    }
+  }
+
+  function sendRequest() {
+    var statusEl = document.getElementById('status');
+    var sendBtn = document.getElementById('sendBtn');
+    if (!myToken || !sessionHash) { statusEl.textContent = '先にログインしてね'; return; }
+    if (!DB_URL || !ROOM_ID) { statusEl.textContent = '接続先が未設定です（DJ側の設定待ち）'; return; }
+    var type = currentType();
+    var target = currentTarget();
+    var payload = {
+      id: 'sr' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10),
+      loginHash: sessionHash,
+      name: myMaterial && myMaterial.nickname ? myMaterial.nickname : '',
+      type: type,
+      target: target,
+      targetName: '',
+      targetNote: '',
+      freeNote: '',
+      options: {
+        genre: document.getElementById('optGenre').value,
+        length: document.getElementById('optLength').value,
+        bridge: document.getElementById('optBridge').value === 'yes',
+        finale: document.getElementById('optFinale').value === 'yes',
+        chorus: document.getElementById('optChorus').value,
+        instrument: document.getElementById('optInstrument').value,
+        voice: document.getElementById('optVoice').value
+      },
+      t: Date.now()
+    };
+    if (target === 'oshi') {
+      payload.targetName = document.getElementById('oshiName').value.replace(/^\s+|\s+$/g, '');
+      payload.targetNote = document.getElementById('oshiNote').value.replace(/^\s+|\s+$/g, '');
+      if (!payload.targetName) { statusEl.textContent = '推しの名前を入れてね'; return; }
+    }
+    if (type === 'data') {
+      payload.material = myMaterial;
+      payload.freeNote = document.getElementById('freeNote').value.replace(/^\s+|\s+$/g, '');
+      if (!materialLines(myMaterial).length && !payload.freeNote) { statusEl.textContent = '素材が見つからず、「足したいこと」も空です。何か書いてから送ってね'; return; }
+    } else if (type === 'psych') {
+      for (var ai = 0; ai < psychAnswers.length; ai++) {
+        if (psychAnswers[ai] < 0) { statusEl.textContent = '心理テストは全12問に答えてから送ってね'; return; }
+      }
+      payload.answers = psychAnswers.slice();
+    } else {
+      payload.theme = document.getElementById('themeInput').value.replace(/^\s+|\s+$/g, '');
+      payload.lyrics = document.getElementById('lyricsInput').value.replace(/^\s+|\s+$/g, '');
+      if (!payload.theme && !payload.lyrics) { statusEl.textContent = 'テーマか歌詞のどちらかを書いてね'; return; }
+    }
+    sendBtn.disabled = true;
+    statusEl.textContent = '送信中…';
+    fetch(DB_URL + '/rooms/' + encodeURIComponent(ROOM_ID) + '/songRequests.json', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      if (r.ok) {
+        statusEl.textContent = '送れました♪ 曲ができたら配信でお知らせします。作り直し（ガチャ）は1件につき3回までです。';
+      } else {
+        statusEl.textContent = '送信できませんでした（時間をおいてもう一度）';
+        sendBtn.disabled = false;
+      }
+    }).catch(function () {
+      statusEl.textContent = '送信できませんでした（通信環境を確認してね）';
+      sendBtn.disabled = false;
+    });
+  }
+
+  var typeInputs = document.querySelectorAll('input[name="srType"]');
+  for (var ti = 0; ti < typeInputs.length; ti++) typeInputs[ti].addEventListener('change', syncTypeSections);
+  var targetInputs = document.querySelectorAll('input[name="srTarget"]');
+  for (var gi = 0; gi < targetInputs.length; gi++) targetInputs[gi].addEventListener('change', syncTargetSections);
+  document.getElementById('sendBtn').addEventListener('click', sendRequest);
+  syncTypeSections();
+  syncTargetSections();
+  renderPsych();
+  renderRegBar();
+  if (sessionHash) {
+    fetchRegByHash(sessionHash).then(function (d) {
+      if (d && d.token) {
+        myToken = d.token;
+        afterLogin();
+      } else {
+        saveSession('');
+        renderRegBar();
+      }
+    });
+  }
+</script>
 </body>
 </html>
