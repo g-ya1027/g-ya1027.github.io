@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-song-request v2 -->
+<!-- spoon-song-request v3 -->
 <!-- song-request-state: open -->
 <html lang="ja">
 <head>
@@ -50,7 +50,7 @@
 
   <div id="regBar"></div>
 
-  <div id="mainForm" style="display:none">
+  <div id="mainForm">
     <div class="card">
       <p class="step">STEP 1：作り方を選ぶ</p>
       <div class="radioRow" id="typeRow">
@@ -59,11 +59,29 @@
         <label class="radioCard"><input type="radio" name="srType" value="manual"><b>③ テーマ・歌詞を自分で書く</b><span>テーマだけでも、歌詞そのものでもOKです。</span></label>
       </div>
 
+      <div id="guestNameBox" style="display:none;margin-top:12px">
+        <span class="lbl">あなたの名前（Spoonのニックネーム）※必須</span>
+        <input type="text" id="guestName" maxlength="60" placeholder="Spoonで使っている名前を書いてね">
+        <p class="note">誰の曲か分かるように、名前だけ教えてね。暗証番号はいりません。</p>
+      </div>
+
       <div id="typeData" style="margin-top:12px">
-        <span class="lbl">あなたの素材シート（自動で集めた内容）</span>
-        <div class="sheet" id="materialSheet">読み込み中…</div>
-        <span class="lbl">足したいこと（任意）</span>
-        <textarea id="freeNote" maxlength="1000" placeholder="例：飼い猫の名前を入れてほしい、など"></textarea>
+        <div id="dataLoginBox">
+          <p class="note" style="margin-top:0">①蓄積データ型は、あなたの記録から素材を集めるためログインが必要です。名鑑でリスナー登録をした人は、名前と暗証番号（4桁）でログインできます。</p>
+          <span class="lbl">名前（Spoonのニックネーム）</span>
+          <input type="text" id="loginName" autocomplete="username">
+          <span class="lbl">暗証番号（4桁の数字）</span>
+          <input type="password" id="loginPin" inputmode="numeric" maxlength="4" autocomplete="current-password">
+          <p class="msg" id="loginMsg"></p>
+          <button type="button" class="actBtn" id="loginBtn">ログイン</button>
+          <p class="note">まだ登録していない方は、先に名鑑ページでリスナー登録をしてね。</p>
+        </div>
+        <div id="dataMainBox" style="display:none">
+          <span class="lbl">あなたの素材シート（自動で集めた内容）</span>
+          <div class="sheet" id="materialSheet">読み込み中…</div>
+          <span class="lbl">足したいこと（任意）</span>
+          <textarea id="freeNote" maxlength="1000" placeholder="例：飼い猫の名前を入れてほしい、など"></textarea>
+        </div>
       </div>
 
       <div id="typePsych" style="display:none;margin-top:12px">
@@ -125,7 +143,7 @@
     <div id="status"></div>
   </div>
 
-  <div class="foot">ログインは名鑑で登録した名前＋暗証番号（4桁）を使います。<br>まだ登録していない方は、先に名鑑ページでリスナー登録をしてね。</div>
+  <div class="foot">①蓄積データ型は、名鑑で登録した名前＋暗証番号（4桁）でログインすると使えます。<br>②心理テスト・③手入力は、名前を書くだけで送れます。</div>
 </div>
 <script>
   var DB_URL = 'https://podcastse-default-rtdb.firebaseio.com';
@@ -212,21 +230,29 @@ return { tags: tags, counts: counts};
         saveSession('');
         myToken = '';
         myMaterial = null;
-        document.getElementById('mainForm').style.display = 'none';
         renderRegBar();
+        renderDataSection();
+        syncGuestNameBox();
       });
       return;
     }
-    bar.innerHTML = '<div class="card"><span class="lbl" style="margin-top:0">🔑 まずログインしてね</span>'
-      + '<p class="note" style="margin-top:0">名鑑でリスナー登録をした人は、名前と暗証番号（4桁）でログインできます。</p>'
-      + '<span class="lbl">名前（Spoonのニックネーム）</span>'
-      + '<input type="text" id="loginName" autocomplete="username">'
-      + '<span class="lbl">暗証番号（4桁の数字）</span>'
-      + '<input type="password" id="loginPin" inputmode="numeric" maxlength="4" autocomplete="current-password">'
-      + '<p class="msg" id="loginMsg"></p>'
-      + '<button type="button" class="actBtn" id="loginBtn">ログイン</button></div>';
-    var btn = document.getElementById('loginBtn');
-    if (btn) btn.addEventListener('click', doLogin);
+    bar.innerHTML = '<div class="card"><span class="lbl" style="margin-top:0">🔑 ログインについて</span>'
+      + '<p class="note" style="margin-top:0">ログインが要るのは「① 蓄積データから作る」を選んだときだけです。② 心理テスト・③ 手入力は、名前を書くだけで送れます。</p></div>';
+  }
+  function renderDataSection() {
+    var loginBox = document.getElementById('dataLoginBox');
+    var mainBox = document.getElementById('dataMainBox');
+    if (loginBox) loginBox.style.display = myToken ? 'none' : 'block';
+    if (mainBox) mainBox.style.display = myToken ? 'block' : 'none';
+    if (!myToken) {
+      var btn = document.getElementById('loginBtn');
+      if (btn) btn.addEventListener('click', doLogin);
+    }
+  }
+  function syncGuestNameBox() {
+    var box = document.getElementById('guestNameBox');
+    if (!box) return;
+    box.style.display = (!myToken && currentType() !== 'data') ? 'block' : 'none';
   }
   function doLogin() {
     var name = (document.getElementById('loginName') || {}).value || '';
@@ -252,7 +278,8 @@ return { tags: tags, counts: counts};
   }
   function afterLogin() {
     renderRegBar();
-    document.getElementById('mainForm').style.display = 'block';
+    renderDataSection();
+    syncGuestNameBox();
     loadMaterial();
   }
 
@@ -347,6 +374,7 @@ return { tags: tags, counts: counts};
     document.getElementById('typePsych').style.display = t === 'psych' ? 'block' : 'none';
     document.getElementById('typeManual').style.display = t === 'manual' ? 'block' : 'none';
     markRadioCards('typeRow');
+    syncGuestNameBox();
   }
   function syncTargetSections() {
     document.getElementById('oshiBox').style.display = currentTarget() === 'oshi' ? 'block' : 'none';
@@ -402,14 +430,21 @@ return { tags: tags, counts: counts};
   function sendRequest() {
     var statusEl = document.getElementById('status');
     var sendBtn = document.getElementById('sendBtn');
-    if (!myToken || !sessionHash) { statusEl.textContent = '先にログインしてね'; return; }
-    if (!DB_URL || !ROOM_ID) { statusEl.textContent = '接続先が未設定です（DJ側の設定待ち）'; return; }
     var type = currentType();
     var target = currentTarget();
+    if (type === 'data' && (!myToken || !sessionHash)) { statusEl.textContent = '① 蓄積データから作るにはログインが必要です。「①」の欄からログインしてね'; return; }
+    if (!DB_URL || !ROOM_ID) { statusEl.textContent = '接続先が未設定です（DJ側の設定待ち）'; return; }
+    var senderName = '';
+    if (myToken) {
+      senderName = myMaterial && myMaterial.nickname ? myMaterial.nickname : '';
+    } else {
+      var gn = document.getElementById('guestName');
+      senderName = gn ? normName(gn.value).slice(0, 60) : '';
+      if (!senderName) { statusEl.textContent = '名前を書いてね（Spoonのニックネーム）'; return; }
+    }
     var payload = {
       id: 'sr' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10),
-      loginHash: sessionHash,
-      name: myMaterial && myMaterial.nickname ? myMaterial.nickname : '',
+      name: senderName,
       type: type,
       target: target,
       targetName: '',
@@ -426,6 +461,7 @@ return { tags: tags, counts: counts};
       },
       t: Date.now()
     };
+    if (myToken && sessionHash) payload.loginHash = sessionHash;
     if (target === 'oshi') {
       payload.targetName = document.getElementById('oshiName').value.replace(/^\s+|\s+$/g, '');
       payload.targetNote = document.getElementById('oshiNote').value.replace(/^\s+|\s+$/g, '');
@@ -473,6 +509,7 @@ return { tags: tags, counts: counts};
   syncTargetSections();
   renderPsych();
   renderRegBar();
+  renderDataSection();
   if (sessionHash) {
     fetchRegByHash(sessionHash).then(function (d) {
       if (d && d.token) {
