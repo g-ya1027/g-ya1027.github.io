@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T01:34:09.623Z",
+  "updatedAt": "2026-12-12T01:44:55.880Z",
   "metric": "exp",
   "entries": [
     {
@@ -21,13 +21,13 @@
       "nickname": "甘瞳ももか",
       "radioName": "黄金の流れ星卿",
       "level": 2,
-      "attr": null,
+      "attr": "光",
       "titleId": "medalist",
       "titleText": "レゾナンス・メダリスト",
       "frame": "silver",
       "crown": false,
       "pvpWin": 0,
-      "exp": 16
+      "exp": 17
     },
     {
       "rank": 3,
