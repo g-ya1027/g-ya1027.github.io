@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T01:43:53.836Z",
+  "updatedAt": "2026-12-12T01:44:55.877Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -216,14 +216,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 2,
         "visitsLeft": 3,
-        "stayLeftSec": 1431
+        "stayLeftSec": 1127
       },
       "signalsTotal": {
         "hearts": 18,
         "spoons": 0,
         "comments": 98,
         "visits": 13,
-        "stayMin": 258
+        "stayMin": 263
       },
       "img": null,
       "pair": {
@@ -540,14 +540,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 17,
         "visitsLeft": 1,
-        "stayLeftSec": 365
+        "stayLeftSec": 61
       },
       "signalsTotal": {
         "hearts": 51,
         "spoons": 10,
         "comments": 163,
         "visits": 7,
-        "stayMin": 233
+        "stayMin": 238
       },
       "img": "chars/-WeTXIQQZKnw7bOqcJfAhg-a.png",
       "pair": {
@@ -1168,8 +1168,8 @@
       "tokenHash": "153631356cb923b523650bce681752dbaaabacec11d4c730fef56b42402da967",
       "nickname": "甘瞳ももか",
       "radioName": "黄金の流れ星卿",
-      "status": "awaiting",
-      "attr": null,
+      "status": "active",
+      "attr": "光",
       "attrInitial": "光",
       "level": 2,
       "rank": {
@@ -1177,7 +1177,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0.1111111111111111
       },
-      "exp": 16,
+      "exp": 17,
       "expNext": 30,
       "params": {
         "atk": 10,
@@ -1234,8 +1234,8 @@
       "illustWeekDone": 0,
       "skill": {
         "learned": false,
-        "name": null,
-        "desc": null,
+        "name": "導き",
+        "desc": "20ターン判定のとき、自分の残HP割合に +5% のボーナス（比べる専用）",
         "price": 30
       },
       "gkLeft": {
@@ -1247,18 +1247,18 @@
         "results": []
       },
       "signals": {
-        "heartsLeft": 0,
+        "heartsLeft": 10,
         "spoonsLeft": 0,
-        "commentsLeft": 10,
+        "commentsLeft": 9,
         "visitsLeft": 3,
-        "stayLeftSec": 338
+        "stayLeftSec": 34
       },
       "signalsTotal": {
         "hearts": 60,
         "spoons": 0,
-        "comments": 150,
+        "comments": 151,
         "visits": 5,
-        "stayMin": 189
+        "stayMin": 195
       },
       "img": "chars/sBVUqfp0A17e3SwGNApjWQ-b.png",
       "pair": {
@@ -1589,13 +1589,13 @@
       "nickname": "甘瞳ももか",
       "radioName": "黄金の流れ星卿",
       "level": 2,
-      "attr": null,
+      "attr": "光",
       "titleId": "medalist",
       "titleText": "レゾナンス・メダリスト",
       "frame": "silver",
       "crown": false,
       "pvpWin": 0,
-      "exp": 16
+      "exp": 17
     },
     {
       "rank": 3,
