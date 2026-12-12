@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T01:44:17.227Z",
+  "updatedAt": "2026-12-12T14:25:14.572Z",
   "people": [
     {
       "token": "5ba6ffcd77bfe2f6",
@@ -389,12 +389,27 @@
       },
       "history": {
         "firstSeen": "2026-11-01T09:30:58.060Z",
-        "lastSeen": "2026-11-23T05:50:16.037Z",
-        "totalVisits": 4,
-        "days": [],
+        "lastSeen": "2026-12-12T01:46:19.305Z",
+        "totalVisits": 5,
+        "days": [
+          {
+            "date": "2026-12-12",
+            "count": 1
+          }
+        ],
         "since": "2026-11-24"
       },
-      "listenStamps": null
+      "listenStamps": {
+        "totalDays": 1,
+        "firstDay": "2026-12-12",
+        "lastDay": "2026-12-12",
+        "days": [
+          "2026-12-12"
+        ],
+        "milestone": null,
+        "nextMilestone": 10,
+        "since": "2026-12-06"
+      }
     },
     {
       "token": "cf225da5b96f2571",
