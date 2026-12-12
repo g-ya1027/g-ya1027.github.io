@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T02:02:44.866Z",
+  "updatedAt": "2026-12-12T02:04:02.211Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -147,7 +147,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0.1111111111111111
       },
-      "exp": 14,
+      "exp": 15,
       "expNext": 30,
       "params": {
         "atk": 10,
@@ -216,14 +216,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 2,
         "visitsLeft": 3,
-        "stayLeftSec": 227
+        "stayLeftSec": 1727
       },
       "signalsTotal": {
         "hearts": 18,
         "spoons": 0,
         "comments": 98,
         "visits": 13,
-        "stayMin": 278
+        "stayMin": 283
       },
       "img": null,
       "pair": {
@@ -540,14 +540,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 9,
         "visitsLeft": 1,
-        "stayLeftSec": 961
+        "stayLeftSec": 661
       },
       "signalsTotal": {
         "hearts": 53,
         "spoons": 10,
         "comments": 171,
         "visits": 7,
-        "stayMin": 253
+        "stayMin": 258
       },
       "img": "chars/-WeTXIQQZKnw7bOqcJfAhg-a.png",
       "pair": {
@@ -877,7 +877,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0
       },
-      "exp": 0,
+      "exp": 1,
       "expNext": 10,
       "params": {
         "atk": 10,
@@ -946,14 +946,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 11,
         "visitsLeft": 4,
-        "stayLeftSec": 295
+        "stayLeftSec": 1795
       },
       "signalsTotal": {
         "hearts": 4,
         "spoons": 0,
         "comments": 9,
         "visits": 5,
-        "stayMin": 25
+        "stayMin": 30
       },
       "img": null,
       "pair": {
@@ -1251,14 +1251,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 16,
         "visitsLeft": 3,
-        "stayLeftSec": 934
+        "stayLeftSec": 634
       },
       "signalsTotal": {
         "hearts": 62,
         "spoons": 0,
         "comments": 164,
         "visits": 5,
-        "stayMin": 210
+        "stayMin": 215
       },
       "img": "chars/sBVUqfp0A17e3SwGNApjWQ-b.png",
       "pair": {
@@ -1608,7 +1608,7 @@
       "frame": "bronze",
       "crown": false,
       "pvpWin": 0,
-      "exp": 14
+      "exp": 15
     },
     {
       "rank": 4,
@@ -1751,7 +1751,7 @@
       "frame": null,
       "crown": false,
       "pvpWin": 0,
-      "exp": 0
+      "exp": 1
     },
     {
       "rank": 15,
