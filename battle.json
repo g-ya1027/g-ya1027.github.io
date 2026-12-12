@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T01:58:33.889Z",
+  "updatedAt": "2026-12-12T01:59:36.112Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -216,14 +216,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 2,
         "visitsLeft": 3,
-        "stayLeftSec": 527
+        "stayLeftSec": 227
       },
       "signalsTotal": {
         "hearts": 18,
         "spoons": 0,
         "comments": 98,
         "visits": 13,
-        "stayMin": 273
+        "stayMin": 278
       },
       "img": null,
       "pair": {
@@ -540,14 +540,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 14,
         "visitsLeft": 1,
-        "stayLeftSec": 1261
+        "stayLeftSec": 961
       },
       "signalsTotal": {
         "hearts": 53,
         "spoons": 10,
         "comments": 166,
         "visits": 7,
-        "stayMin": 248
+        "stayMin": 253
       },
       "img": "chars/-WeTXIQQZKnw7bOqcJfAhg-a.png",
       "pair": {
@@ -946,14 +946,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 12,
         "visitsLeft": 4,
-        "stayLeftSec": 595
+        "stayLeftSec": 295
       },
       "signalsTotal": {
         "hearts": 3,
         "spoons": 0,
         "comments": 8,
         "visits": 5,
-        "stayMin": 20
+        "stayMin": 25
       },
       "img": null,
       "pair": {
@@ -1177,7 +1177,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0.1111111111111111
       },
-      "exp": 18,
+      "exp": 19,
       "expNext": 30,
       "params": {
         "atk": 10,
@@ -1249,16 +1249,16 @@
       "signals": {
         "heartsLeft": 9,
         "spoonsLeft": 0,
-        "commentsLeft": 0,
+        "commentsLeft": 17,
         "visitsLeft": 3,
-        "stayLeftSec": 1234
+        "stayLeftSec": 934
       },
       "signalsTotal": {
         "hearts": 61,
         "spoons": 0,
-        "comments": 160,
+        "comments": 163,
         "visits": 5,
-        "stayMin": 205
+        "stayMin": 210
       },
       "img": "chars/sBVUqfp0A17e3SwGNApjWQ-b.png",
       "pair": {
@@ -1595,7 +1595,7 @@
       "frame": "silver",
       "crown": false,
       "pvpWin": 0,
-      "exp": 18
+      "exp": 19
     },
     {
       "rank": 3,
