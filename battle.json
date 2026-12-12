@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T01:50:13.856Z",
+  "updatedAt": "2026-12-12T01:51:15.966Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -1249,14 +1249,14 @@
       "signals": {
         "heartsLeft": 9,
         "spoonsLeft": 0,
-        "commentsLeft": 4,
+        "commentsLeft": 3,
         "visitsLeft": 3,
         "stayLeftSec": 1534
       },
       "signalsTotal": {
         "hearts": 61,
         "spoons": 0,
-        "comments": 156,
+        "comments": 157,
         "visits": 5,
         "stayMin": 200
       },
