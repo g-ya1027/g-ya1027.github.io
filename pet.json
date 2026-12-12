@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T01:09:02.047Z",
+  "updatedAt": "2026-12-12T01:23:21.501Z",
   "live": true,
   "people": {
     "a4a3d479ae7142a3a2bc8f18389ec12e05bcb0235a5a9ec37f4306c5e352352c": {
@@ -78,9 +78,9 @@
       "stageName": "たまご",
       "earnedStage": 2,
       "evolutionReady": true,
-      "points": 2,
+      "points": 3,
       "nextStagePoints": 1,
-      "heartStartAt": null,
+      "heartStartAt": 1797038599000,
       "nextRenameAt": "2026-12-13T11:33:00.716Z"
     },
     "0e32e8bb1099246e61be72e701825de6ca64447a7f8e7f90c1db333c33ecaeaa": {
@@ -190,7 +190,7 @@
       "stageName": "たまご",
       "earnedStage": 1,
       "evolutionReady": false,
-      "points": 33,
+      "points": 35,
       "nextStagePoints": 1,
       "heartStartAt": null,
       "nextRenameAt": null
