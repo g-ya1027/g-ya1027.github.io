@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T01:28:57.937Z",
+  "updatedAt": "2026-12-12T01:34:09.623Z",
   "metric": "exp",
   "entries": [
     {
       "rank": 1,
       "nickname": "kinou",
       "radioName": "永遠の貴公子の星",
-      "level": 2,
+      "level": 3,
       "attr": "氷",
       "titleId": "champion",
       "titleText": "キング・オブ・レゾナンス",
       "frame": "gold",
       "crown": true,
       "pvpWin": 0,
-      "exp": 29
+      "exp": 30
     },
     {
       "rank": 2,
@@ -27,7 +27,7 @@
       "frame": "silver",
       "crown": false,
       "pvpWin": 0,
-      "exp": 15
+      "exp": 16
     },
     {
       "rank": 3,
@@ -40,7 +40,7 @@
       "frame": "bronze",
       "crown": false,
       "pvpWin": 0,
-      "exp": 13
+      "exp": 14
     },
     {
       "rank": 4,
