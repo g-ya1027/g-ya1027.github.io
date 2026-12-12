@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T01:30:00.437Z",
+  "updatedAt": "2026-12-12T01:33:49.335Z",
   "live": true,
   "people": {
     "a4a3d479ae7142a3a2bc8f18389ec12e05bcb0235a5a9ec37f4306c5e352352c": {
@@ -74,12 +74,12 @@
       "speciesId": "kodragon",
       "speciesName": "子ドラゴン",
       "name": "おそらく犬",
-      "stage": 1,
-      "stageName": "たまご",
+      "stage": 2,
+      "stageName": "あかちゃん",
       "earnedStage": 2,
-      "evolutionReady": true,
+      "evolutionReady": false,
       "points": 5,
-      "nextStagePoints": 1,
+      "nextStagePoints": 30,
       "heartStartAt": 1797038599000,
       "nextRenameAt": "2026-12-13T11:33:00.716Z"
     },
