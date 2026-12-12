@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T01:33:07.489Z",
+  "updatedAt": "2026-12-12T01:34:09.620Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -147,7 +147,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0.1111111111111111
       },
-      "exp": 13,
+      "exp": 14,
       "expNext": 30,
       "params": {
         "atk": 10,
@@ -216,14 +216,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 2,
         "visitsLeft": 3,
-        "stayLeftSec": 231
+        "stayLeftSec": 1731
       },
       "signalsTotal": {
         "hearts": 18,
         "spoons": 0,
         "comments": 98,
         "visits": 13,
-        "stayMin": 248
+        "stayMin": 253
       },
       "img": null,
       "pair": {
@@ -441,14 +441,14 @@
       "status": "active",
       "attr": "氷",
       "attrInitial": "氷",
-      "level": 2,
+      "level": 3,
       "rank": {
         "name": "見習いDJ",
         "nextName": "レギュラーDJ",
-        "progress": 0.1111111111111111
+        "progress": 0.2222222222222222
       },
-      "exp": 29,
-      "expNext": 30,
+      "exp": 30,
+      "expNext": 60,
       "params": {
         "atk": 11,
         "def": 5,
@@ -459,7 +459,7 @@
         "updatedAt": "2026-12-12T01:08:59.546Z"
       },
       "bp": 8,
-      "unspentAlloc": 0,
+      "unspentAlloc": 1,
       "record": {
         "npcWin": 0,
         "npcLose": 4,
@@ -483,7 +483,7 @@
         "eligible": false,
         "queued": false,
         "winsKind": "total",
-        "levelNow": 2,
+        "levelNow": 3,
         "levelNeed": 50,
         "winsNow": 0,
         "winsNeed": 50
@@ -540,14 +540,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 19,
         "visitsLeft": 1,
-        "stayLeftSec": 965
+        "stayLeftSec": 665
       },
       "signalsTotal": {
         "hearts": 50,
         "spoons": 10,
         "comments": 161,
         "visits": 7,
-        "stayMin": 223
+        "stayMin": 228
       },
       "img": "chars/-WeTXIQQZKnw7bOqcJfAhg-a.png",
       "pair": {
@@ -1177,7 +1177,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0.1111111111111111
       },
-      "exp": 15,
+      "exp": 16,
       "expNext": 30,
       "params": {
         "atk": 10,
@@ -1249,16 +1249,16 @@
       "signals": {
         "heartsLeft": 1,
         "spoonsLeft": 0,
-        "commentsLeft": 0,
+        "commentsLeft": 20,
         "visitsLeft": 3,
-        "stayLeftSec": 938
+        "stayLeftSec": 638
       },
       "signalsTotal": {
         "hearts": 59,
         "spoons": 0,
         "comments": 140,
         "visits": 5,
-        "stayMin": 179
+        "stayMin": 184
       },
       "img": "chars/sBVUqfp0A17e3SwGNApjWQ-b.png",
       "pair": {
@@ -1575,14 +1575,14 @@
       "rank": 1,
       "nickname": "kinou",
       "radioName": "永遠の貴公子の星",
-      "level": 2,
+      "level": 3,
       "attr": "氷",
       "titleId": "champion",
       "titleText": "キング・オブ・レゾナンス",
       "frame": "gold",
       "crown": true,
       "pvpWin": 0,
-      "exp": 29
+      "exp": 30
     },
     {
       "rank": 2,
@@ -1595,7 +1595,7 @@
       "frame": "silver",
       "crown": false,
       "pvpWin": 0,
-      "exp": 15
+      "exp": 16
     },
     {
       "rank": 3,
@@ -1608,7 +1608,7 @@
       "frame": "bronze",
       "crown": false,
       "pvpWin": 0,
-      "exp": 13
+      "exp": 14
     },
     {
       "rank": 4,
