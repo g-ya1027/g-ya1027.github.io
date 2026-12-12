@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T01:35:12.702Z",
+  "updatedAt": "2026-12-12T01:36:14.600Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -538,14 +538,14 @@
       "signals": {
         "heartsLeft": 9,
         "spoonsLeft": 0,
-        "commentsLeft": 19,
+        "commentsLeft": 18,
         "visitsLeft": 1,
         "stayLeftSec": 665
       },
       "signalsTotal": {
         "hearts": 51,
         "spoons": 10,
-        "comments": 161,
+        "comments": 162,
         "visits": 7,
         "stayMin": 228
       },
@@ -1249,14 +1249,14 @@
       "signals": {
         "heartsLeft": 1,
         "spoonsLeft": 0,
-        "commentsLeft": 20,
+        "commentsLeft": 17,
         "visitsLeft": 3,
         "stayLeftSec": 638
       },
       "signalsTotal": {
         "hearts": 59,
         "spoons": 0,
-        "comments": 140,
+        "comments": 143,
         "visits": 5,
         "stayMin": 184
       },
