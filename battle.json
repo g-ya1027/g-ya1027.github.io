@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T02:13:11.856Z",
+  "updatedAt": "2026-12-12T02:14:13.929Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -216,14 +216,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 2,
         "visitsLeft": 3,
-        "stayLeftSec": 1427
+        "stayLeftSec": 1129
       },
       "signalsTotal": {
         "hearts": 18,
         "spoons": 0,
         "comments": 98,
         "visits": 13,
-        "stayMin": 288
+        "stayMin": 293
       },
       "img": null,
       "pair": {
@@ -538,16 +538,16 @@
       "signals": {
         "heartsLeft": 6,
         "spoonsLeft": 0,
-        "commentsLeft": 9,
+        "commentsLeft": 8,
         "visitsLeft": 1,
-        "stayLeftSec": 361
+        "stayLeftSec": 63
       },
       "signalsTotal": {
         "hearts": 54,
         "spoons": 11,
-        "comments": 171,
+        "comments": 172,
         "visits": 7,
-        "stayMin": 263
+        "stayMin": 268
       },
       "img": "chars/-WeTXIQQZKnw7bOqcJfAhg-a.png",
       "pair": {
@@ -946,14 +946,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 11,
         "visitsLeft": 4,
-        "stayLeftSec": 1495
+        "stayLeftSec": 1197
       },
       "signalsTotal": {
         "hearts": 5,
         "spoons": 0,
         "comments": 9,
         "visits": 5,
-        "stayMin": 35
+        "stayMin": 40
       },
       "img": null,
       "pair": {
@@ -1251,14 +1251,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 16,
         "visitsLeft": 3,
-        "stayLeftSec": 334
+        "stayLeftSec": 36
       },
       "signalsTotal": {
         "hearts": 63,
         "spoons": 0,
         "comments": 164,
         "visits": 5,
-        "stayMin": 220
+        "stayMin": 224
       },
       "img": "chars/sBVUqfp0A17e3SwGNApjWQ-b.png",
       "pair": {
