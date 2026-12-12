@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T01:09:02.049Z",
+  "updatedAt": "2026-12-12T01:14:02.080Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -1557,7 +1557,7 @@
         "hearts": 1,
         "spoons": 0,
         "comments": 13,
-        "visits": 0,
+        "visits": 3,
         "stayMin": 9
       },
       "img": null,
