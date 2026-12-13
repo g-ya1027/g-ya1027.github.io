@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T06:00:35.732Z",
+  "updatedAt": "2026-12-13T06:01:51.937Z",
   "live": true,
   "people": {
     "a4a3d479ae7142a3a2bc8f18389ec12e05bcb0235a5a9ec37f4306c5e352352c": {
@@ -78,7 +78,7 @@
       "stageName": "あかちゃん",
       "earnedStage": 2,
       "evolutionReady": false,
-      "points": 8,
+      "points": 9,
       "nextStagePoints": 30,
       "heartStartAt": null,
       "nextRenameAt": "2026-12-13T11:33:00.716Z"
