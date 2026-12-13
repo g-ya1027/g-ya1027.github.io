@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T06:00:43.500Z",
+  "updatedAt": "2026-12-13T06:05:51.683Z",
   "people": [
     {
       "token": "5ba6ffcd77bfe2f6",
@@ -650,6 +650,37 @@
         "days": [
           {
             "date": "2026-12-06",
+            "count": 1
+          }
+        ],
+        "since": "2026-11-24"
+      },
+      "listenStamps": null
+    },
+    {
+      "token": "bf66ebdc2737941b",
+      "nickname": "みひの",
+      "radioName": "伝説の狼隊長",
+      "status": "pending",
+      "pair": null,
+      "chosen": null,
+      "reroll": "notready",
+      "rerollNextAt": null,
+      "registered": false,
+      "attrInitial": "風",
+      "attrDecided": null,
+      "battle": null,
+      "history": {
+        "firstSeen": "2026-11-12T12:15:34.108Z",
+        "lastSeen": "2026-12-13T06:05:51.678Z",
+        "totalVisits": 3,
+        "days": [
+          {
+            "date": "2026-12-12",
+            "count": 1
+          },
+          {
+            "date": "2026-12-13",
             "count": 1
           }
         ],
