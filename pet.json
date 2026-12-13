@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T05:58:33.511Z",
+  "updatedAt": "2026-12-13T06:00:35.732Z",
   "live": true,
   "people": {
     "a4a3d479ae7142a3a2bc8f18389ec12e05bcb0235a5a9ec37f4306c5e352352c": {
@@ -80,7 +80,7 @@
       "evolutionReady": false,
       "points": 8,
       "nextStagePoints": 30,
-      "heartStartAt": 1797141511009,
+      "heartStartAt": null,
       "nextRenameAt": "2026-12-13T11:33:00.716Z"
     },
     "0e32e8bb1099246e61be72e701825de6ca64447a7f8e7f90c1db333c33ecaeaa": {
