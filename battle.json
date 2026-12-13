@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T05:59:14.876Z",
+  "updatedAt": "2026-12-13T06:00:16.998Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -538,14 +538,14 @@
       "signals": {
         "heartsLeft": 5,
         "spoonsLeft": 0,
-        "commentsLeft": 4,
+        "commentsLeft": 3,
         "visitsLeft": 1,
         "stayLeftSec": 1532
       },
       "signalsTotal": {
         "hearts": 55,
         "spoons": 11,
-        "comments": 176,
+        "comments": 177,
         "visits": 7,
         "stayMin": 274
       },
@@ -557,11 +557,13 @@
       },
       "chosen": "a",
       "lastAction": {
-        "requestId": "tr_1796558139327_337117",
-        "kind": "training_log",
-        "ok": true,
-        "exp": 0,
-        "at": "2026-12-06T11:55:41.216Z"
+        "requestId": "rmxlfor56fit5",
+        "ok": false,
+        "reason": "進行中の対戦がありません",
+        "battleId": null,
+        "state": null,
+        "kind": "resume",
+        "at": "2026-12-13T05:59:28.380Z"
       }
     },
     {
