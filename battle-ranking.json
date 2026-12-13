@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T06:15:35.422Z",
+  "updatedAt": "2026-12-13T06:26:22.164Z",
   "metric": "exp",
   "entries": [
     {
@@ -14,7 +14,7 @@
       "frame": "gold",
       "crown": true,
       "pvpWin": 0,
-      "exp": 36
+      "exp": 38
     },
     {
       "rank": 2,
