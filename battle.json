@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T06:13:02.885Z",
+  "updatedAt": "2026-12-13T06:15:35.418Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -447,7 +447,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0.2222222222222222
       },
-      "exp": 35,
+      "exp": 36,
       "expNext": 60,
       "params": {
         "atk": 11,
@@ -540,14 +540,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 5,
         "visitsLeft": 5,
-        "stayLeftSec": 749
+        "stayLeftSec": 449
       },
       "signalsTotal": {
         "hearts": 57,
         "spoons": 12,
         "comments": 195,
         "visits": 8,
-        "stayMin": 287
+        "stayMin": 292
       },
       "img": "chars/-WeTXIQQZKnw7bOqcJfAhg-a.png",
       "pair": {
@@ -1584,7 +1584,7 @@
       "frame": "gold",
       "crown": true,
       "pvpWin": 0,
-      "exp": 35
+      "exp": 36
     },
     {
       "rank": 2,
