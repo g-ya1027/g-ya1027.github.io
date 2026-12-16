@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T06:05:51.683Z",
+  "updatedAt": "2026-12-16T13:45:32.098Z",
   "people": [
     {
       "token": "5ba6ffcd77bfe2f6",
@@ -110,8 +110,8 @@
         "kind": "gender"
       },
       "chosen": null,
-      "reroll": "cooldown",
-      "rerollNextAt": "2026-12-13T11:46:45.543Z",
+      "reroll": "ok",
+      "rerollNextAt": null,
       "registered": true,
       "attrInitial": "氷",
       "attrDecided": "火",
