@@ -66,18 +66,26 @@
   <p>アイコンを左右にスライドして、真ん中に来た機能が下に表示されます</p>
 </header>
 
-<div class="carousel" id="carousel">
-  <div class="card" data-key="pet"><div class="icon">🐾</div><div class="name">ペット</div></div>
-  <div class="card" data-key="battle"><div class="icon">⚔️</div><div class="name">バトル</div></div>
-  <div class="card" data-key="chars"><div class="icon">📖</div><div class="name">名鑑</div></div>
-  <div class="card" data-key="ehon"><div class="icon">📚</div><div class="name">絵本</div></div>
-  <div class="card" data-key="song"><div class="icon">🎵</div><div class="name">曲オーダー</div></div>
-</div>
+<div class="carousel" id="carousel"></div>
 <div class="dots" id="dots"></div>
 
 <section class="detail" id="detail"></section>
 
 <script>
+const ORDER = [
+  { key:"songs",  icon:"🎤", name:"曲リスト" },
+  { key:"clap",   icon:"👏", name:"拍手" },
+  { key:"battle", icon:"⚔️", name:"バトル" },
+  { key:"aa",     icon:"🎨", name:"AAメーカー" },
+  { key:"pet",    icon:"🐾", name:"ペット" },
+  { key:"chars",  icon:"🎙️", name:"名鑑" },
+  { key:"song",   icon:"🎵", name:"曲オーダー" },
+  { key:"ehon",   icon:"📚", name:"絵本" },
+  { key:"mission",icon:"🌱", name:"ミッション" },
+  { key:"bingo",  icon:"🎉", name:"ビンゴ" },
+  { key:"ring",   icon:"⚙️", name:"アイコンリング" },
+  { key:"manual", icon:"📖", name:"作り方マニュアル" }
+];
 const DATA = {
   battle: {
     title: "⚔️ バトルゲーム",
@@ -96,23 +104,34 @@ const DATA = {
       </div>`,
     start: { label: "ゲーム開始", url: "https://g-ya1027.github.io/battle.html" },
     trial: { label: "トライアル", url: "https://g-ya1027.github.io/battle.html?trial=1" }
-  },
-  pet:   { title: "🐾 ペット", proto: true },
-  chars: { title: "📖 名鑑", proto: true },
-  ehon:  { title: "📚 絵本", proto: true },
-  song:  { title: "🎵 曲オーダー", proto: true }
+  }
 };
+const carousel = document.getElementById('carousel');
 const detail = document.getElementById('detail');
-const cards = [...document.querySelectorAll('.card')];
 const dots = document.getElementById('dots');
+const SETS = 3;
+// 3セット分カードを並べる（無限ループ用）
+for (let s = 0; s < SETS; s++) {
+  ORDER.forEach(it => {
+    const d = document.createElement('div');
+    d.className = 'card'; d.dataset.key = it.key;
+    d.innerHTML = `<div class="icon">${it.icon}</div><div class="name">${it.name}</div>`;
+    carousel.appendChild(d);
+  });
+}
+const cards = [...carousel.querySelectorAll('.card')];
+let currentKey = null;
 function render(key){
+  if (key === currentKey) return;
+  currentKey = key;
+  const idx = ORDER.findIndex(o => o.key === key);
+  dots.textContent = ORDER.map((o, i) => i === idx ? '●' : '○').join('');
+  const item = ORDER[idx];
   const d = DATA[key];
-  cards.forEach(c => c.classList.toggle('active', c.dataset.key === key));
-  dots.textContent = cards.map(c => c.dataset.key === key ? '●' : '○').join('');
-  if (d.proto) {
-    detail.innerHTML = `<h2>${d.title}</h2>
-      <p class="desc">試作版では「バトル」だけ中身が入っています。この試作で見てほしいのは、スライドの動きと、真ん中に来た機能に合わせて下の説明が切り替わる感触です。</p>
-      <div class="btns"><a class="btn start disabled">ゲーム開始</a><a class="btn trial disabled">トライアル</a></div>
+  if (!d) {
+    detail.innerHTML = `<h2>${item.icon} ${item.name}</h2>
+      <p class="desc">試作版では「バトル」だけ中身が入っています。並び順と無限ループの感触を確認してください。</p>
+      <div class="btns"><a class="btn start disabled">開始</a><a class="btn trial disabled">トライアル</a></div>
       <p class="note">※ 本番ではこの機能の説明・スクショ・ボタンが入ります</p>`;
     return;
   }
@@ -123,8 +142,7 @@ function render(key){
       <a class="btn trial" href="${d.trial.url}">${d.trial.label}</a>
     </div>`;
 }
-const carousel = document.getElementById('carousel');
-let ticking = false;
+function setWidth(){ return carousel.scrollWidth / SETS; }
 function updateCenter(){
   const mid = carousel.scrollLeft + carousel.clientWidth / 2;
   let best = null, bestDist = 1e9;
@@ -133,17 +151,31 @@ function updateCenter(){
     const dist = Math.abs(center - mid);
     if (dist < bestDist) { bestDist = dist; best = c; }
   });
-  if (best && !best.classList.contains('active')) render(best.dataset.key);
+  if (best) {
+    cards.forEach(c => c.classList.toggle('active', c === best));
+    render(best.dataset.key);
+  }
 }
+let adjusting = false;
 carousel.addEventListener('scroll', () => {
-  if (!ticking) { ticking = true; requestAnimationFrame(() => { updateCenter(); ticking = false; }); }
+  if (adjusting) return;
+  const w = setWidth();
+  if (carousel.scrollLeft < w * 0.5) {
+    adjusting = true; carousel.scrollLeft += w;
+    requestAnimationFrame(() => { adjusting = false; });
+  } else if (carousel.scrollLeft > w * 1.5) {
+    adjusting = true; carousel.scrollLeft -= w;
+    requestAnimationFrame(() => { adjusting = false; });
+  }
+  updateCenter();
 });
 cards.forEach(c => c.addEventListener('click', () => {
   c.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
 }));
 window.addEventListener('load', () => {
-  document.querySelector('[data-key="battle"]').scrollIntoView({ inline: 'center', block: 'nearest' });
-  render('battle');
+  const battle = cards[ORDER.length + 2]; // 中央セットのバトル
+  battle.scrollIntoView({ inline: 'center', block: 'nearest' });
+  updateCenter();
 });
 </script>
 </body>
