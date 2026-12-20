@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ポータル試作（カルーセル版）</title>
+<style>
+  :root{ --bg:#171a26; --panel:#22263a; --panel2:#2b3050; --text:#f2f3fa; --sub:#aab; --accent:#ffb340; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif; }
+  header{ padding:14px 16px 4px; text-align:center; }
+  header h1{ font-size:17px; margin:0; letter-spacing:.05em; }
+  header p{ margin:4px 0 0; font-size:11px; color:var(--sub); }
+  /* ===== カルーセル ===== */
+  .carousel{ display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory;
+    padding:26px calc(50vw - 52px) 20px; scrollbar-width:none; }
+  .carousel::-webkit-scrollbar{ display:none; }
+  .card{ flex:0 0 auto; width:104px; height:118px; scroll-snap-align:center;
+    background:var(--panel); border:2px solid transparent; border-radius:18px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    opacity:.45; transform:scale(.88); transition:opacity .25s, transform .25s, border-color .25s; cursor:pointer; }
+  .card .icon{ font-size:44px; line-height:1; }
+  .card .name{ font-size:12px; font-weight:700; white-space:nowrap; }
+  .card.active{ opacity:1; transform:scale(1.08); border-color:var(--accent); background:var(--panel2); }
+  .dots{ text-align:center; font-size:10px; color:var(--sub); letter-spacing:.4em; padding-bottom:2px; }
+  /* ===== 詳細エリア ===== */
+  .detail{ margin:10px 14px 26px; background:var(--panel); border-radius:20px; padding:18px 16px 20px; }
+  .detail h2{ margin:0 0 8px; font-size:19px; text-align:center; }
+  .detail .desc{ font-size:13.5px; line-height:1.75; color:#dde; margin:0 0 14px; }
+  /* スクショ風モック */
+  .shots{ display:flex; gap:10px; margin-bottom:18px; }
+  .shot{ flex:1; background:#10121e; border:1px solid #3a4066; border-radius:12px; padding:10px; min-height:118px; }
+  .shot .cap{ font-size:10px; color:var(--sub); text-align:center; margin-top:8px; }
+  .shot .row{ display:flex; align-items:center; gap:6px; margin-bottom:7px; }
+  .avatar{ width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px; flex:0 0 auto; }
+  .bar{ height:7px; border-radius:4px; background:#39406b; overflow:hidden; flex:1; }
+  .bar i{ display:block; height:100%; }
+  .mini{ font-size:10.5px; color:#cdd; line-height:1.5; }
+  .vs{ text-align:center; font-size:12px; font-weight:700; color:var(--accent); margin:2px 0 6px; }
+  .btns{ display:flex; gap:10px; }
+  .btn{ flex:1; text-align:center; padding:13px 0; border-radius:12px; font-size:15px; font-weight:700; text-decoration:none; }
+  .btn.start{ background:var(--accent); color:#241a00; }
+  .btn.trial{ background:#3a4066; color:var(--text); }
+  .btn.disabled{ background:#2c3049; color:#778; pointer-events:none; }
+  .note{ font-size:11px; color:var(--sub); text-align:center; margin-top:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎧 俺氏のポータル（試作）</h1>
+  <p>アイコンを左右にスライドして、真ん中に来た機能が下に表示されます</p>
+</header>
+
+<div class="carousel" id="carousel">
+  <div class="card" data-key="pet"><div class="icon">🐾</div><div class="name">ペット</div></div>
+  <div class="card" data-key="battle"><div class="icon">⚔️</div><div class="name">バトル</div></div>
+  <div class="card" data-key="chars"><div class="icon">📖</div><div class="name">名鑑</div></div>
+  <div class="card" data-key="ehon"><div class="icon">📚</div><div class="name">絵本</div></div>
+  <div class="card" data-key="song"><div class="icon">🎵</div><div class="name">曲オーダー</div></div>
+</div>
+<div class="dots" id="dots"></div>
+
+<section class="detail" id="detail"></section>
+
+<script>
+const DATA = {
+  battle: {
+    title: "⚔️ バトルゲーム",
+    desc: "配信で育てた自分のキャラクター同士で対戦するゲーム。ハートやコメントで経験値がたまってレベルアップ。属性の相性とスキルで逆転もあるよ。まずはトライアルで、登録なしで遊び方を試せます。",
+    shots: `
+      <div class="shot">
+        <div class="row"><div class="avatar" style="background:#4a5aa8">🦊</div><div class="bar"><i style="width:72%;background:#6fdc73"></i></div></div>
+        <div class="vs">VS</div>
+        <div class="row"><div class="avatar" style="background:#a84a5a">🐺</div><div class="bar"><i style="width:45%;background:#6fdc73"></i></div></div>
+        <div class="mini">HPの減り具合を見ながら、ためる／スキル／回復を選ぶ3すくみ。</div>
+        <div class="cap">対戦画面のイメージ</div>
+      </div>
+      <div class="shot">
+        <div class="mini">🏆 ランキング<br>Lvと総経験値で順位が決まるよ<br><br>🔥 下剋上バトル<br>格上に勝つと大きなごほうび</div>
+        <div class="cap">ランキングのイメージ</div>
+      </div>`,
+    start: { label: "ゲーム開始", url: "https://g-ya1027.github.io/battle.html" },
+    trial: { label: "トライアル", url: "https://g-ya1027.github.io/battle.html?trial=1" }
+  },
+  pet:   { title: "🐾 ペット", proto: true },
+  chars: { title: "📖 名鑑", proto: true },
+  ehon:  { title: "📚 絵本", proto: true },
+  song:  { title: "🎵 曲オーダー", proto: true }
+};
+const detail = document.getElementById('detail');
+const cards = [...document.querySelectorAll('.card')];
+const dots = document.getElementById('dots');
+function render(key){
+  const d = DATA[key];
+  cards.forEach(c => c.classList.toggle('active', c.dataset.key === key));
+  dots.textContent = cards.map(c => c.dataset.key === key ? '●' : '○').join('');
+  if (d.proto) {
+    detail.innerHTML = `<h2>${d.title}</h2>
+      <p class="desc">試作版では「バトル」だけ中身が入っています。この試作で見てほしいのは、スライドの動きと、真ん中に来た機能に合わせて下の説明が切り替わる感触です。</p>
+      <div class="btns"><a class="btn start disabled">ゲーム開始</a><a class="btn trial disabled">トライアル</a></div>
+      <p class="note">※ 本番ではこの機能の説明・スクショ・ボタンが入ります</p>`;
+    return;
+  }
+  detail.innerHTML = `<h2>${d.title}</h2><p class="desc">${d.desc}</p>
+    <div class="shots">${d.shots}</div>
+    <div class="btns">
+      <a class="btn start" href="${d.start.url}">${d.start.label}</a>
+      <a class="btn trial" href="${d.trial.url}">${d.trial.label}</a>
+    </div>`;
+}
+const carousel = document.getElementById('carousel');
+let ticking = false;
+function updateCenter(){
+  const mid = carousel.scrollLeft + carousel.clientWidth / 2;
+  let best = null, bestDist = 1e9;
+  cards.forEach(c => {
+    const center = c.offsetLeft + c.offsetWidth / 2;
+    const dist = Math.abs(center - mid);
+    if (dist < bestDist) { bestDist = dist; best = c; }
+  });
+  if (best && !best.classList.contains('active')) render(best.dataset.key);
+}
+carousel.addEventListener('scroll', () => {
+  if (!ticking) { ticking = true; requestAnimationFrame(() => { updateCenter(); ticking = false; }); }
+});
+cards.forEach(c => c.addEventListener('click', () => {
+  c.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}));
+// 初期表示はバトルを真ん中に
+window.addEventListener('load', () => {
+  document.querySelector('[data-key="battle"]').scrollIntoView({ inline: 'center', block: 'nearest' });
+  render('battle');
+});
+</script>
+</body>
+</html>
