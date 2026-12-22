@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T13:45:21.927Z",
+  "updatedAt": "2026-12-22T16:12:32.398Z",
   "live": false,
   "gkEnabled": true,
   "gkTiers": [
@@ -1570,6 +1570,106 @@
       },
       "chosen": null,
       "lastAction": null
+    },
+    {
+      "tokenHash": "77dbd32a7ed5025ef6ba613fbde37cd99e7c088876f627d858d0c917685b6742",
+      "nickname": "みひの",
+      "radioName": "伝説の狼隊長",
+      "status": "awaiting",
+      "attr": null,
+      "attrInitial": "風",
+      "level": 1,
+      "rank": {
+        "name": "見習いDJ",
+        "nextName": "レギュラーDJ",
+        "progress": 0
+      },
+      "exp": 0,
+      "expNext": 10,
+      "params": {
+        "atk": 10,
+        "def": 5,
+        "attrValue": 10
+      },
+      "hp": {
+        "stored": 100,
+        "updatedAt": "2026-12-22T16:12:29.879Z"
+      },
+      "bp": 0,
+      "unspentAlloc": 0,
+      "record": {
+        "npcWin": 0,
+        "npcLose": 0,
+        "pvpWin": 0,
+        "pvpLose": 0,
+        "gkWin": 0,
+        "gkLose": 0,
+        "draw": 0
+      },
+      "honors": {
+        "rank": 16,
+        "titleId": null,
+        "titleText": null,
+        "frame": null,
+        "crown": false
+      },
+      "evolutionStage": 0,
+      "evolution": {
+        "stage": 0,
+        "nextKind": "evo1",
+        "eligible": false,
+        "queued": false,
+        "winsKind": "total",
+        "levelNow": 1,
+        "levelNeed": 50,
+        "winsNow": 0,
+        "winsNeed": 50
+      },
+      "illust": {
+        "evo1": null,
+        "evo2": null,
+        "gold": null,
+        "win": null,
+        "lose": null
+      },
+      "illustRequests": [],
+      "illustWeekDone": 0,
+      "skill": {
+        "learned": false,
+        "name": null,
+        "desc": null,
+        "price": 30
+      },
+      "gkLeft": {
+        "day": 1,
+        "week": 3
+      },
+      "training": {
+        "usedToday": 0,
+        "results": []
+      },
+      "signals": {
+        "heartsLeft": 7,
+        "spoonsLeft": 0,
+        "commentsLeft": 10,
+        "visitsLeft": 5,
+        "stayLeftSec": 1411
+      },
+      "signalsTotal": {
+        "hearts": 3,
+        "spoons": 0,
+        "comments": 10,
+        "visits": 0,
+        "stayMin": 96
+      },
+      "img": null,
+      "pair": {
+        "a": "chars/43Dw0VXiZoagsXZxOUA8qg-a.png",
+        "b": "chars/43Dw0VXiZoagsXZxOUA8qg-b.png",
+        "kind": "gender"
+      },
+      "chosen": null,
+      "lastAction": null
     }
   ],
   "ranking": [
@@ -1759,6 +1859,19 @@
       "rank": 15,
       "nickname": "チョムスキー˘˘",
       "radioName": "伝説のカラス将軍",
+      "level": 1,
+      "attr": null,
+      "titleId": null,
+      "titleText": null,
+      "frame": null,
+      "crown": false,
+      "pvpWin": 0,
+      "exp": 0
+    },
+    {
+      "rank": 16,
+      "nickname": "みひの",
+      "radioName": "伝説の狼隊長",
       "level": 1,
       "attr": null,
       "titleId": null,
