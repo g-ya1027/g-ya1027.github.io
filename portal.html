@@ -1,106 +1,168 @@
 <!DOCTYPE html>
-<!-- spoon-portal-page v12 -->
+<!-- spoon-portal-page v15 -->
 <!-- voice-letter-state: closed -->
 <!-- song-request-state: open -->
+<!-- kakuzuke-state: open -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>🗿 リスナーページ | Spoon</title>
 <style>
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; color: #fff; background-color: #0b0821;
-    background-image: radial-gradient(620px 320px at 12% -5%, rgba(255,46,136,.38), rgba(255,46,136,0) 60%), radial-gradient(720px 360px at 92% -10%, rgba(25,191,255,.32), rgba(25,191,255,0) 60%), radial-gradient(560px 520px at 50% 112%, rgba(123,47,247,.38), rgba(123,47,247,0) 62%), radial-gradient(circle, rgba(255,255,255,.5) 1px, rgba(255,255,255,0) 1.7px);
-    background-size: auto, auto, auto, 110px 110px; background-attachment: fixed; min-height: 100vh; }
-  .wrap { max-width: 560px; margin: 0 auto; padding: 20px 14px 40px; }
-  .mascot { text-align: center; font-size: 15px; letter-spacing: .25em; color: #ffd9ec; text-shadow: 0 0 10px rgba(255,79,163,.8); }
-  h1.title { text-align: center; margin: 4px 0 0; font-size: 40px; font-weight: 900; letter-spacing: .03em; line-height: 1.2;
-    background: linear-gradient(180deg, #fff6c9 5%, #ffd34d 35%, #ff9d2e 62%, #ffe98a 96%); -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 3px 0 #7a2c00) drop-shadow(0 8px 16px rgba(0,0,0,.55)); }
-  .sub { text-align: center; font-size: 14px; color: #cfc6ff; line-height: 1.7; margin: 10px 0 18px; }
-  a.card, div.card { display: flex; align-items: center; gap: 14px; text-decoration: none; color: #fff; margin: 0 0 14px;
-    background: linear-gradient(180deg, rgba(43,30,96,.92), rgba(20,14,54,.95)); border: 2px solid #d9a441; border-radius: 16px; padding: 16px;
-    box-shadow: 0 8px 18px rgba(0,0,0,.45); }
-  a.card:active { transform: translateY(2px); }
-  .card.closed { opacity: .55; filter: grayscale(.85); }
-  .emo { font-size: 38px; line-height: 1; flex: none; }
-  .txt { flex: 1; min-width: 0; }
-  .name { font-size: 19px; font-weight: 900; letter-spacing: .02em; }
-  .desc { font-size: 13px; color: #cfc6ff; margin-top: 3px; line-height: 1.5; }
-  .arrow { font-size: 22px; color: #ffd34d; flex: none; font-weight: 900; }
-  .foot { text-align: center; color: #9d92d6; font-size: 12px; margin-top: 8px; line-height: 1.7; }
+  :root{
+    --bg:#e7ebf4; --card:#edf0f7; --ink:#3c4260; --sub:#8b91a9;
+    --sh-d:#c3cadc; --sh-l:#ffffff;
+    --accent1:#6d7cff; --accent2:#9a6bff;
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{ margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; }
+  header{ padding:18px 16px 2px; text-align:center; }
+  .mascot{ font-size:12px; letter-spacing:.3em; color:var(--sub); font-weight:700; }
+  header h1{ font-size:25px; margin:5px 0 0; letter-spacing:.06em; color:var(--ink); }
+  header p{ margin:6px 0 0; font-size:11.5px; color:var(--sub); line-height:1.7; }
+  .carousel{ display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory;
+    padding:30px calc(50vw - 54px) 26px; scrollbar-width:none; }
+  .carousel::-webkit-scrollbar{ display:none; }
+  .card{ flex:0 0 auto; width:108px; height:122px; scroll-snap-align:center;
+    background:var(--card); border-radius:24px;
+    box-shadow:7px 7px 14px var(--sh-d), -7px -7px 14px var(--sh-l);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px;
+    opacity:.5; transform:scale(.9); transition:opacity .25s, transform .25s, box-shadow .25s; cursor:pointer; }
+  .card .icon{ font-size:44px; line-height:1; }
+  .card .name{ font-size:12px; font-weight:700; white-space:nowrap; color:var(--ink); }
+  .card.active{ opacity:1; transform:scale(1.07);
+    box-shadow:9px 9px 18px var(--sh-d), -9px -9px 18px var(--sh-l), inset 0 0 0 2px var(--accent1); }
+  .card.closed{ filter:grayscale(.8); }
+  .dots{ text-align:center; font-size:10px; color:var(--sub); letter-spacing:.4em; padding-bottom:2px; }
+  .detail{ margin:12px 16px 18px; background:var(--card); border-radius:28px;
+    box-shadow:10px 10px 22px var(--sh-d), -10px -10px 22px var(--sh-l);
+    padding:22px 18px 22px; }
+  .detail h2{ margin:0 0 9px; font-size:19px; text-align:center; color:var(--ink); }
+  .detail .desc{ font-size:13.5px; line-height:1.8; color:#565d7d; margin:0 0 16px; }
+  .shot-img{ width:100%; display:block; border-radius:18px; margin-bottom:18px;
+    box-shadow:6px 6px 14px var(--sh-d), -6px -6px 14px var(--sh-l); }
+  .btns{ display:flex; gap:12px; }
+  .btn{ flex:1; text-align:center; padding:14px 0; border-radius:999px; font-size:15px; font-weight:700; text-decoration:none; }
+  .btn.start{ background:linear-gradient(135deg, var(--accent1), var(--accent2)); color:#fff;
+    box-shadow:6px 6px 14px rgba(109,124,255,.45), -4px -4px 10px var(--sh-l); }
+  .btn.trial{ background:var(--card); color:var(--ink);
+    box-shadow:6px 6px 12px var(--sh-d), -6px -6px 12px var(--sh-l); }
+  .btn.disabled{ background:var(--card); color:#b6bbcf;
+    box-shadow:inset 4px 4px 8px var(--sh-d), inset -4px -4px 8px var(--sh-l); }
+  .foot{ text-align:center; font-size:11px; color:var(--sub); margin:0 16px 30px; line-height:1.7; }
 </style>
 </head>
 <body>
-<div class="wrap">
+<header>
   <div class="mascot">🗿 SPOON 🗿</div>
-  <h1 class="title">リスナーページ</h1>
-  <p class="sub">遊びに来てくれてありがとう！<br>行きたいページを選んでね。</p>
-  <a class="card" href="./">
-    <span class="emo">🎤</span>
-    <span class="txt"><span class="name">歌える曲リスト</span><div class="desc">リクエストしたい曲を探せます</div></span>
-    <span class="arrow">›</span>
-  </a>
-  <a class="card" href="ring.html">
-    <span class="emo">⭕</span>
-    <span class="txt"><span class="name">アイコンリング付けツール</span><div class="desc">アイコンにカラーのリングを付けられます</div></span>
-    <span class="arrow">›</span>
-  </a>
-  <a class="card" href="bingo.html">
-    <span class="emo">🎉</span>
-    <span class="txt"><span class="name">ビンゴ大会</span><div class="desc">大会中はみんなのカードが見られます</div></span>
-    <span class="arrow">›</span>
-  </a>
-  <a class="card" href="clap.html">
-    <span class="emo">👏</span>
-    <span class="txt"><span class="name">ドンドンパン！</span><div class="desc">配信中にタイミングを合わせてボタンを押してね</div></span>
-    <span class="arrow">›</span>
-  </a>
-  <div class="card closed">
-    <span class="emo">🎙</span>
-    <span class="txt"><span class="name">ボイスおたより</span><div class="desc">今は受付を止めています</div></span>
-  </div>
-  <a class="card" href="song.html">
-    <span class="emo">🎵</span>
-    <span class="txt"><span class="name">🎵 曲オーダー</span><div class="desc">あなただけの曲を作る企画の窓口です（受付中）</div></span>
-    <span class="arrow">›</span>
-  </a>
-  <a class="card" href="mission.html">
-    <span class="emo">🌱</span>
-    <span class="txt"><span class="name">🌱育成ミッション</span><div class="desc">みんなの参加で育つ木の様子と、貢献ランキングが見られます</div></span>
-    <span class="arrow">›</span>
-  </a>
-  <a class="card" href="ehon.html">
-    <span class="emo">📖</span>
-    <span class="txt"><span class="name">📖絵本の本棚</span><div class="desc">朗読枠のとき、DJと同じページの絵本が見られます</div></span>
-    <span class="arrow">›</span>
-  </a>
-  <a class="card" href="pet.html">
-    <span class="emo">🐾</span>
-    <span class="txt"><span class="name">🐾リスナーペット</span><div class="desc">配信中だけ会える、あなた専用のペットです（個人リンクから開いてね）</div></span>
-    <span class="arrow">›</span>
-  </a>
-  <a class="card" href="battle.html?trial=1">
-    <span class="emo">⚔️</span>
-    <span class="txt"><span class="name">⚔️バトルゲーム（トライアル）</span><div class="desc">みんなのキャラとMOBで、記録の残らない模擬戦が試せます</div></span>
-    <span class="arrow">›</span>
-  </a>
-  <a class="card" href="chars.html">
-    <span class="emo">🎨</span>
-    <span class="txt"><span class="name">🎨バトルゲーム・ラジオネーム名鑑</span><div class="desc">みんなのイメージキャラが見られます</div></span>
-    <span class="arrow">›</span>
-  </a>
-  <a class="card" href="battle-settings.html">
-    <span class="emo">⚙️</span>
-    <span class="txt"><span class="name">ゲーム設定</span><div class="desc">DJ用の設定ページです。合言葉が必要です</div></span>
-    <span class="arrow">›</span>
-  </a>
-  <a class="card" href="manual.html">
-    <span class="emo">📖</span>
-    <span class="txt"><span class="name">作り方マニュアル</span><div class="desc">このbotの作り方・導入手順をまとめたマニュアルです</div></span>
-    <span class="arrow">›</span>
-  </a>
-  <div class="foot">ページが開かないときは、少し待ってから開き直してね</div>
-</div>
+  <h1>🗿 リスナーページ</h1>
+  <p>遊びに来てくれてありがとう！<br>アイコンを左右にスライドして、行きたいページを選んでね。</p>
+</header>
+<div class="carousel" id="carousel"></div>
+<div class="dots" id="dots"></div>
+<section class="detail" id="detail"></section>
+<div class="foot">ページが開かないときは、少し待ってから開き直してね</div>
+<script>
+var PORTAL_FEATURES = [{"key":"songs","icon":"🎤","name":"曲リスト","title":"🎤 歌える曲リスト","desc":"リクエストしたい曲を探せます。曲名や歌手名で検索もできます。","href":"./","startLabel":"開く"},{"key":"clap","icon":"👏","name":"ドンドンパン！","title":"👏 ドンドンパン！","desc":"配信中にタイミングを合わせてボタンを押す、みんなで参加するゲームです。","href":"clap.html","startLabel":"開く"},{"key":"battle","icon":"⚔️","name":"バトル","title":"⚔️ バトルゲーム","desc":"配信で育てた自分のキャラクター同士で対戦するゲーム。ハートやコメントで経験値がたまってレベルアップ。属性の相性とスキルで逆転もあるよ。まずはトライアルで、登録なしで遊び方を試せます。","href":"battle.html","startLabel":"ゲーム開始","trial":"battle.html?trial=1"},{"key":"chars","icon":"🪪","name":"名鑑","title":"🪪 バトルゲーム・ラジオネーム名鑑","desc":"みんなのイメージキャラが見られます。","href":"chars.html","startLabel":"開く"},{"key":"pet","icon":"🐾","name":"ペット","title":"🐾 リスナーペット","desc":"配信中だけ会える、あなた専用のペットです（個人リンクから開いてね）。トライアルでは登録なしで様子を試せます。","href":"pet.html","startLabel":"開く","trial":"pet.html?trial=1"},{"key":"voice","icon":"🎙️","name":"ボイスレター","title":"🎙️ ボイスおたより","desc":"今は受付を止めています。","closed":true},{"key":"song","icon":"🎵","name":"曲オーダー","title":"🎵 曲オーダー","desc":"あなただけの曲を作る企画の窓口です（受付中）。","href":"song.html","startLabel":"開く"},{"key":"ehon","icon":"📚","name":"絵本","title":"📚 絵本の本棚","desc":"朗読枠のとき、DJと同じページの絵本が見られます。","href":"ehon.html","startLabel":"開く"},{"key":"mission","icon":"🌱","name":"ミッション","title":"🌱 育成ミッション","desc":"みんなの参加で育つ木の様子と、貢献ランキングが見られます。","href":"mission.html","startLabel":"開く"},{"key":"bingo","icon":"🎉","name":"ビンゴ","title":"🎉 ビンゴ大会","desc":"大会中はみんなのカードが見られます。","href":"bingo.html","startLabel":"開く"},{"key":"aa","icon":"🎨","name":"AAメーカー","title":"🎨 AAメーカー","desc":"画像を点字のアスキーアートに変換できます。コメント欄に1行ずつ貼って遊んでね。","href":"aa.html","startLabel":"開く"},{"key":"kakuzuke","icon":"🏆","name":"格付けチェック","title":"🏆 格付けチェック","desc":"みんなで答える格付けゲーム。一流スプナーから始まって、間違えるか答えないと1段ずつ格下げ。最後まで一流で残れるかな？","href":"kakuzuke.html","startLabel":"開く"},{"key":"ring","icon":"⭕️","name":"アイコンリング","title":"⭕️ アイコンリング付けツール","desc":"アイコンにカラーのリングを付けられます。","href":"ring.html","startLabel":"開く"},{"key":"manual","icon":"📖","name":"作り方マニュアル","title":"📖 作り方マニュアル","desc":"このbotの作り方・導入手順をまとめたマニュアルです。","href":"manual.html","startLabel":"開く"}];
+function portalCenterIndex(centers, mid) {
+  const list = Array.isArray(centers) ? centers : [];
+  let best = 0;
+  let bestDist = Infinity;
+  for (let i = 0; i < list.length; i++) {
+    const d = Math.abs(Number(list[i]) - Number(mid));
+    if (d < bestDist) { bestDist = d; best = i; }
+  }
+  return best;
+}
+function portalLoopShift(scrollLeft, setWidth) {
+  const w = Number(setWidth);
+  if (!Number.isFinite(w) || w <= 0) return 0;
+  const x = Number(scrollLeft);
+  const margin = 62;
+  if (x < w - margin) return w;
+  if (x > w * 2 + margin) return -w;
+  return 0;
+}
+(function () {
+  var carousel = document.getElementById('carousel');
+  var detail = document.getElementById('detail');
+  var dots = document.getElementById('dots');
+  var SETS = 3;
+  var currentKey = null;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var html = '';
+  for (var s = 0; s < SETS; s++) {
+    for (var i = 0; i < PORTAL_FEATURES.length; i++) {
+      var f = PORTAL_FEATURES[i];
+      html += '<div class="card' + (f.closed ? ' closed' : '') + '" data-key="' + esc(f.key) + '"><div class="icon">' + esc(f.icon) + '</div><div class="name">' + esc(f.name) + '</div></div>';
+    }
+  }
+  carousel.innerHTML = html;
+  var cards = Array.prototype.slice.call(carousel.querySelectorAll('.card'));
+  function featureByKey(key) {
+    for (var i = 0; i < PORTAL_FEATURES.length; i++) if (PORTAL_FEATURES[i].key === key) return PORTAL_FEATURES[i];
+    return null;
+  }
+  function render(key) {
+    if (key === currentKey) return;
+    currentKey = key;
+    var f = featureByKey(key);
+    if (!f) return;
+    var d = '';
+    for (var i = 0; i < PORTAL_FEATURES.length; i++) d += (PORTAL_FEATURES[i].key === key ? '●' : '○');
+    dots.textContent = d;
+    var h = '<h2>' + esc(f.title) + '</h2><p class="desc">' + esc(f.desc) + '</p>';
+    h += '<img class="shot-img" src="portal/shot-' + esc(f.key) + '.png" alt="">';
+    if (f.closed) {
+      h += '<div class="btns"><span class="btn disabled">受付停止中</span></div>';
+    } else {
+      h += '<div class="btns"><a class="btn start" href="' + esc(f.href) + '">' + esc(f.startLabel) + '</a>';
+      if (f.trial) h += '<a class="btn trial" href="' + esc(f.trial) + '">トライアル</a>';
+      h += '</div>';
+    }
+    detail.innerHTML = h;
+  }
+  function updateCenter() {
+    var mid = carousel.scrollLeft + carousel.clientWidth / 2;
+    var centers = [];
+    for (var i = 0; i < cards.length; i++) centers.push(cards[i].offsetLeft + cards[i].offsetWidth / 2);
+    var best = cards[portalCenterIndex(centers, mid)];
+    if (!best) return;
+    for (var j = 0; j < cards.length; j++) cards[j].classList.toggle('active', cards[j] === best);
+    render(best.getAttribute('data-key'));
+  }
+  // 1セット分の幅は、先頭カードと中央セット先頭カードの実測差で取る
+  // （scrollWidth には両端のセンタリング余白が含まれるため、割るとずれる）
+  function setWidth() {
+    var n = PORTAL_FEATURES.length;
+    return n > 0 && cards.length > n ? cards[n].offsetLeft - cards[0].offsetLeft : 0;
+  }
+  var adjusting = false;
+  carousel.addEventListener('scroll', function () {
+    if (!adjusting) {
+      var shift = portalLoopShift(carousel.scrollLeft, setWidth());
+      if (shift !== 0) {
+        adjusting = true;
+        carousel.scrollLeft += shift;
+        requestAnimationFrame(function () { adjusting = false; });
+      }
+    }
+    updateCenter();
+  });
+  cards.forEach(function (c) {
+    c.addEventListener('click', function () { c.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); });
+  });
+  function init() {
+    var bi = 0;
+    for (var i = 0; i < PORTAL_FEATURES.length; i++) if (PORTAL_FEATURES[i].key === 'battle') bi = i;
+    var target = cards[PORTAL_FEATURES.length + bi] || cards[bi];
+    if (target) target.scrollIntoView({ inline: 'center', block: 'nearest' });
+    updateCenter();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
 </body>
 </html>
