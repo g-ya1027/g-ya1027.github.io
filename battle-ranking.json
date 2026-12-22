@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T06:26:22.164Z",
+  "updatedAt": "2026-12-22T16:12:32.403Z",
   "metric": "exp",
   "entries": [
     {
@@ -189,6 +189,19 @@
       "rank": 15,
       "nickname": "チョムスキー˘˘",
       "radioName": "伝説のカラス将軍",
+      "level": 1,
+      "attr": null,
+      "titleId": null,
+      "titleText": null,
+      "frame": null,
+      "crown": false,
+      "pvpWin": 0,
+      "exp": 0
+    },
+    {
+      "rank": 16,
+      "nickname": "みひの",
+      "radioName": "伝説の狼隊長",
       "level": 1,
       "attr": null,
       "titleId": null,
