@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<!-- spoon-kakuzuke-page v1 -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🏆 格付けチェック | Spoon</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<style>
+  :root{ --bg:#e7ebf4; --card:#edf0f7; --ink:#3c4260; --sub:#8b91a9;
+    --sh-d:#c3cadc; --sh-l:#ffffff; --accent1:#6d7cff; --accent2:#9a6bff; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{ margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; }
+  .wrap{ max-width:560px; margin:0 auto; padding:18px 14px 44px; }
+  header{ text-align:center; padding:6px 0 2px; }
+  .mascot{ font-size:12px; letter-spacing:.3em; color:var(--sub); font-weight:700; }
+  h1{ font-size:26px; margin:5px 0 0; letter-spacing:.04em; }
+  .phase{ display:inline-block; margin-top:8px; padding:5px 14px; border-radius:999px; font-size:12.5px; font-weight:700; color:var(--sub);
+    background:var(--card); box-shadow:4px 4px 8px var(--sh-d), -4px -4px 8px var(--sh-l); }
+  .card{ background:var(--card); border-radius:22px; padding:16px; margin:14px 0 0;
+    box-shadow:7px 7px 14px var(--sh-d), -7px -7px 14px var(--sh-l); }
+  .card h2{ font-size:16px; margin:0 0 10px; }
+  .note{ font-size:12px; color:var(--sub); line-height:1.7; }
+  label.lbl{ display:block; font-size:13px; font-weight:700; margin:10px 0 6px; }
+  input[type="text"]{ width:100%; border:none; border-radius:12px; padding:11px 12px; font-size:16px; font-family:inherit; color:var(--ink);
+    background:var(--card); box-shadow:inset 4px 4px 8px var(--sh-d), inset -4px -4px 8px var(--sh-l); }
+  .genderRow{ display:flex; gap:10px; }
+  .genderRow label{ flex:1; text-align:center; padding:10px 6px; border-radius:12px; font-weight:700; font-size:14px; cursor:pointer;
+    background:var(--card); box-shadow:4px 4px 8px var(--sh-d), -4px -4px 8px var(--sh-l); }
+  .genderRow input{ display:none; }
+  .genderRow label.on{ background:linear-gradient(135deg,var(--accent1),var(--accent2)); color:#fff; }
+  button.act{ width:100%; border:none; border-radius:999px; padding:13px 10px; font-size:15.5px; font-weight:900; color:#fff; cursor:pointer;
+    background:linear-gradient(135deg,var(--accent1),var(--accent2)); box-shadow:0 5px 12px rgba(109,124,255,.4); font-family:inherit; margin-top:14px; }
+  button.act[disabled]{ opacity:.45; box-shadow:none; }
+  .myRank{ text-align:center; }
+  .myRank img{ width:170px; height:170px; object-fit:cover; border-radius:20px; box-shadow:6px 6px 12px var(--sh-d), -6px -6px 12px var(--sh-l); }
+  .myRank .rankName{ font-size:22px; font-weight:900; margin-top:10px; }
+  .myRank .who{ font-size:13px; color:var(--sub); margin-top:2px; }
+  .qPrompt{ font-size:17px; font-weight:900; line-height:1.6; margin:2px 0 12px; }
+  .choice{ display:block; width:100%; text-align:left; border:none; border-radius:16px; padding:12px; margin:0; cursor:pointer;
+    background:var(--card); box-shadow:5px 5px 10px var(--sh-d), -5px -5px 10px var(--sh-l); font-family:inherit; color:var(--ink); }
+  .choice .lab{ display:inline-block; min-width:30px; text-align:center; padding:3px 8px; border-radius:8px; font-weight:900; margin-right:8px;
+    background:linear-gradient(135deg,var(--accent1),var(--accent2)); color:#fff; }
+  .choiceWrap{ margin:0 0 10px; }
+  .choiceWrap img{ width:100%; border-radius:12px; display:block; margin:0 0 8px; }
+  .choiceWrap audio{ width:100%; display:block; margin:0 0 8px; }
+  .choice.picked{ outline:3px solid var(--accent1); }
+  .choice.correct{ outline:3px solid #2fbf71; }
+  .choice.wrong{ outline:3px solid #e5534b; }
+  .result{ font-size:15px; font-weight:900; text-align:center; padding:10px; border-radius:14px; margin:10px 0;
+    background:var(--card); box-shadow:inset 4px 4px 8px var(--sh-d), inset -4px -4px 8px var(--sh-l); }
+  .why{ font-size:13.5px; line-height:1.8; }
+  .why .src{ color:var(--sub); font-size:12px; }
+  .prow{ display:flex; align-items:center; gap:10px; padding:8px 6px; border-radius:14px; }
+  .prow + .prow{ border-top:1px solid rgba(139,145,169,.25); }
+  .prow.me{ background:rgba(109,124,255,.12); }
+  .prow img{ width:44px; height:44px; border-radius:12px; object-fit:cover; flex:0 0 auto; }
+  .prow .nm{ flex:1; font-weight:700; font-size:14.5px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .prow .nm small{ color:var(--sub); font-weight:400; }
+  .prow .rk{ font-size:13px; font-weight:900; text-align:right; }
+  .prow .st{ font-size:11.5px; color:var(--sub); text-align:right; }
+  .down{ color:#e5534b; font-weight:900; }
+  .msg{ text-align:center; font-size:13px; color:var(--sub); min-height:18px; margin-top:10px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mascot">SPOON LISTENER GAME</div>
+    <h1>🏆 格付けチェック</h1>
+    <div><span class="phase" id="kzPhase">読み込み中…</span></div>
+  </header>
+
+  <div class="card" id="kzJoinCard">
+    <h2>参加する</h2>
+    <div id="kzJoinForm">
+      <label class="lbl">ニックネーム</label>
+      <input type="text" id="kzName" maxlength="30" placeholder="Spoonの名前">
+      <label class="lbl">性別（イラストが変わります）</label>
+      <div class="genderRow">
+        <label id="kzGenderMale"><input type="radio" name="kzGender" value="male">男性</label>
+        <label id="kzGenderFemale"><input type="radio" name="kzGender" value="female">女性</label>
+      </div>
+      <button type="button" class="act" id="kzJoinBtn">一流スプナーで参加</button>
+      <p class="note">全員「一流スプナー」からスタート。間違えるか、答えないと1段ずつ下がります（最低は未ログインユーザー）。途中から参加しても、その問題は対象外です。</p>
+    </div>
+    <div class="myRank" id="kzMyRank" style="display:none">
+      <img id="kzMyImg" alt="">
+      <div class="rankName" id="kzMyRankName"></div>
+      <div class="who" id="kzMyName"></div>
+    </div>
+    <p class="msg" id="kzJoinMsg"></p>
+  </div>
+
+  <div class="card" id="kzQuestionCard" style="display:none">
+    <h2 id="kzQTitle">問題</h2>
+    <div class="qPrompt" id="kzQPrompt"></div>
+    <div id="kzChoices"></div>
+    <p class="msg" id="kzAMsg"></p>
+  </div>
+
+  <div class="card" id="kzRevealCard" style="display:none">
+    <h2>正解発表</h2>
+    <div class="qPrompt" id="kzRPrompt"></div>
+    <div id="kzRChoices"></div>
+    <div class="result" id="kzRResult"></div>
+    <p class="why"><span id="kzRWhy"></span><br><span class="src" id="kzRSrc"></span></p>
+    <div id="kzRChanges"></div>
+  </div>
+
+  <div class="card" id="kzMembersCard" style="display:none">
+    <h2>みんなの格付け</h2>
+    <div id="kzMembers"></div>
+  </div>
+
+  <p class="note" style="text-align:center;margin-top:16px">格付けはこの配信の中だけの遊びです。答えは締め切りまで何度でも変えられます。</p>
+</div>
+<script>
+(function () {
+  var DB_URL = 'https://podcastse-default-rtdb.firebaseio.com';
+  var ROOM_ID = '78f48ea742f74d19a3';
+  var RANK_LABELS = ["一流スプナー","二流スプナー","三流スプナー","聞き専リスナー","未ログインユーザー"];
+  var RANK_EMOJI = ["👑","🎧","📱","🛋️","👻"];
+  var PHASE_LABELS = { idle: '開催していません', live: '開催中（次の問題を待ってね）', asking: '回答受付中！', reveal: '正解発表', finished: '終了しました' };
+  function el(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;'); }
+
+  var deviceKey = '';
+  try {
+    deviceKey = localStorage.getItem('spoonKakuzuke.deviceKey') || '';
+    if (!deviceKey) {
+      deviceKey = '';
+      var chars = 'abcdef0123456789';
+      for (var i = 0; i < 32; i++) deviceKey += chars[Math.floor(Math.random() * chars.length)];
+      localStorage.setItem('spoonKakuzuke.deviceKey', deviceKey);
+    }
+  } catch (e) { deviceKey = 'fallback-' + Date.now(); }
+
+  var myPlayerId = '';
+  function sha256Hex(text) {
+    if (!window.crypto || !crypto.subtle || !crypto.subtle.digest) return Promise.resolve('');
+    var bytes = new TextEncoder().encode(text);
+    return crypto.subtle.digest('SHA-256', bytes).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    });
+  }
+  sha256Hex('kakuzuke-v1:' + deviceKey).then(function (h) { myPlayerId = h.slice(0, 16); render(); });
+
+  var state = null;
+  var myChoice = null;
+  var lastAskId = '';
+  var lastRevealKey = '';
+  var lastSendAt = 0;
+
+  // --- Firebase 接続（Compat SDK が主、ダメなら REST ポーリング） ---
+  var db = null;
+  try {
+    if (window.firebase && window.firebase.database && DB_URL) {
+      if (!window.firebase.apps || !window.firebase.apps.length) window.firebase.initializeApp({ databaseURL: DB_URL });
+      db = window.firebase.database();
+    }
+  } catch (e) { db = null; }
+  if (db) {
+    db.ref('rooms/' + ROOM_ID + '/kakuzukeState').on('value', function (snap) {
+      state = snap.val();
+      render();
+    }, function () { startRestPolling(); });
+  } else {
+    startRestPolling();
+  }
+  var restStarted = false;
+  function startRestPolling() {
+    if (restStarted || !DB_URL) return;
+    restStarted = true;
+    var url = DB_URL.replace(/\/+$/, '') + '/rooms/' + encodeURIComponent(ROOM_ID) + '/kakuzukeState.json';
+    var tick = function () {
+      fetch(url).then(function (r) { return r.json(); }).then(function (j) { state = j; render(); }).catch(function () {});
+    };
+    tick();
+    setInterval(tick, 3000);
+  }
+  function pushOp(op) {
+    if (db) {
+      db.ref('rooms/' + ROOM_ID + '/kakuzukeOps').push(op);
+      return;
+    }
+    var url = DB_URL.replace(/\/+$/, '') + '/rooms/' + encodeURIComponent(ROOM_ID) + '/kakuzukeOps.json';
+    fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(op) }).catch(function () {});
+  }
+
+  // --- 参加 ---
+  var gender = '';
+  function pickGender(g) {
+    gender = g;
+    el('kzGenderMale').className = g === 'male' ? 'on' : '';
+    el('kzGenderFemale').className = g === 'female' ? 'on' : '';
+  }
+  el('kzGenderMale').addEventListener('click', function () { pickGender('male'); });
+  el('kzGenderFemale').addEventListener('click', function () { pickGender('female'); });
+  try {
+    var savedName = localStorage.getItem('spoonKakuzuke.name') || '';
+    var savedGender = localStorage.getItem('spoonKakuzuke.gender') || '';
+    if (savedName) el('kzName').value = savedName;
+    if (savedGender) pickGender(savedGender);
+  } catch (e) {}
+  el('kzJoinBtn').addEventListener('click', function () {
+    var name = el('kzName').value.trim().slice(0, 30);
+    var msg = el('kzJoinMsg');
+    if (!state || !state.sessionId) { msg.textContent = 'まだ開催されていません'; return; }
+    if (!name) { msg.textContent = 'ニックネームを入れてください'; return; }
+    if (!gender) { msg.textContent = '性別を選んでください'; return; }
+    try {
+      localStorage.setItem('spoonKakuzuke.name', name);
+      localStorage.setItem('spoonKakuzuke.gender', gender);
+    } catch (e) {}
+    pushOp({ kind: 'join', deviceKey: deviceKey, sessionId: state.sessionId, name: name, gender: gender, t: Date.now() });
+    msg.textContent = '参加しました！反映まで少し待ってね';
+  });
+
+  function rankImgFile(rankIndex, g) {
+    if (rankIndex >= 0 && rankIndex <= 3 && (g === 'male' || g === 'female')) return 'rank' + rankIndex + '-' + g + '.png';
+    return 'rank4-common.png';
+  }
+  function rankImgTag(rankIndex, g, style) {
+    var f = rankImgFile(rankIndex, g);
+    return '<img src="kakuzuke/ranks/' + f + '" alt="" style="' + (style || '') + '" onerror="this.style.display=\'none\'">';
+  }
+
+  function findMe() {
+    if (!state || !state.participants || !myPlayerId) return null;
+    for (var i = 0; i < state.participants.length; i++) {
+      if (state.participants[i].playerId === myPlayerId) return state.participants[i];
+    }
+    return null;
+  }
+
+  function choiceHtml(c, idx, mode, correctIndex, picked) {
+    var cls = 'choice';
+    if (mode === 'ask' && picked === idx) cls += ' picked';
+    if (mode === 'reveal') {
+      if (idx === correctIndex) cls += ' correct';
+      else if (picked === idx) cls += ' wrong';
+    }
+    // メディアはボタンの外に出す（音声の再生タップで回答が送られてしまう事故と、
+    // 再描画で audio 要素が作り直されて再生が止まる問題を避けるため）
+    var media = '';
+    if (c.mediaUrl) {
+      if (/\.(mp3|wav|m4a|ogg)$/i.test(c.mediaUrl)) {
+        media = '<audio controls preload="metadata" src="' + esc(c.mediaUrl) + '"></audio>';
+      } else {
+        media = '<img src="' + esc(c.mediaUrl) + '" alt="">';
+      }
+    }
+    var dis = mode === 'ask' ? '' : ' disabled';
+    return '<div class="choiceWrap">' + media
+      + '<button type="button" class="' + cls + '" data-choice="' + idx + '"' + dis + '>'
+      + '<span class="lab">' + esc(c.label) + '</span><span>' + esc(c.text || '') + '</span></button></div>';
+  }
+
+  function render() {
+    if (!state) return;
+    el('kzPhase').textContent = PHASE_LABELS[state.phase] || state.phase;
+    var me = findMe();
+    // 参加カード
+    if (me) {
+      el('kzJoinForm').style.display = 'none';
+      el('kzMyRank').style.display = '';
+      el('kzMyImg').src = 'kakuzuke/ranks/' + rankImgFile(me.rankIndex, me.gender);
+      el('kzMyImg').onerror = function () { this.style.display = 'none'; };
+      el('kzMyRankName').textContent = (RANK_EMOJI[me.rankIndex] || '') + ' ' + (RANK_LABELS[me.rankIndex] || '');
+      el('kzMyName').textContent = me.nickname + ' さん';
+    } else {
+      el('kzJoinForm').style.display = '';
+      el('kzMyRank').style.display = 'none';
+    }
+    // 出題カード
+    var q = state.question;
+    if (state.phase === 'asking' && q) {
+      el('kzQuestionCard').style.display = '';
+      el('kzQTitle').textContent = '第' + state.questionNo + '問';
+      el('kzQPrompt').textContent = q.prompt;
+      if (lastAskId !== q.askId) {
+        lastAskId = q.askId;
+        myChoice = me && me.answered ? myChoice : null;
+        el('kzChoices').innerHTML = q.choices.map(function (c, i) { return choiceHtml(c, i, 'ask', -1, myChoice); }).join('');
+      } else {
+        // 同じ問題の間は選択肢 DOM を作り直さない（再生中の音声を壊さないため）。選んだ印だけ付け替える
+        var btns192 = el('kzChoices').querySelectorAll('[data-choice]');
+        for (var bi192 = 0; bi192 < btns192.length; bi192++) {
+          if (Number(btns192[bi192].getAttribute('data-choice')) === myChoice) btns192[bi192].classList.add('picked');
+          else btns192[bi192].classList.remove('picked');
+        }
+      }
+      el('kzAMsg').textContent = me ? (me.exempt ? 'この問題の途中から参加したので、この問題は対象外です' : (myChoice != null ? '回答しました（締め切りまで変更できます）' : 'タップで回答してね')) : '参加すると回答できます';
+    } else {
+      el('kzQuestionCard').style.display = 'none';
+    }
+    // 発表カード
+    var rv = state.reveal;
+    if ((state.phase === 'reveal' || state.phase === 'finished') && rv) {
+      el('kzRevealCard').style.display = '';
+      el('kzRPrompt').textContent = '第' + rv.questionNo + '問：' + rv.prompt;
+      var rKey192 = (state.sessionId || '') + ':' + rv.qid + ':' + rv.questionNo;
+      if (lastRevealKey !== rKey192) {
+        lastRevealKey = rKey192;
+        el('kzRChoices').innerHTML = rv.choices.map(function (c, i) { return choiceHtml(c, i, 'reveal', rv.correctIndex, myChoice); }).join('');
+      }
+      var res = '';
+      if (me) {
+        if (me.exempt) res = 'この問題は対象外でした';
+        else if (me.correct) res = '⭕ 正解！格付けキープ';
+        else res = '❌ ' + (me.answered ? '不正解…' : '未回答…') + ' 1段格下げ';
+      }
+      el('kzRResult').textContent = res;
+      el('kzRResult').style.display = res ? '' : 'none';
+      el('kzRWhy').textContent = '正解は ' + rv.correctLabel + '。' + (rv.rationale || '');
+      el('kzRSrc').textContent = rv.source ? '出典: ' + rv.source : '';
+      var ch = (rv.changes || []).filter(function (c) { return c.to > c.from; });
+      el('kzRChanges').innerHTML = ch.length
+        ? '<p class="note">今回下がった人: ' + ch.map(function (c) { return esc(c.nickname) + ' さん → ' + esc(RANK_LABELS[c.to] || ''); }).join('、') + '</p>'
+        : '<p class="note">今回の格下げはありませんでした</p>';
+    } else {
+      el('kzRevealCard').style.display = 'none';
+    }
+    // 参加者一覧
+    var ps = state.participants || [];
+    if (ps.length) {
+      el('kzMembersCard').style.display = '';
+      el('kzMembers').innerHTML = ps.map(function (p) {
+        var st = '';
+        if (state.phase === 'asking') st = p.exempt ? '対象外' : (p.answered ? '回答済み' : '考え中…');
+        else if ((state.phase === 'reveal' || state.phase === 'finished') && state.reveal) st = p.exempt ? '対象外' : (p.correct ? '⭕正解' : (p.answered ? '❌不正解' : '未回答'));
+        var nm = esc(p.nickname) + ' <small>#' + esc(p.tag || '') + '</small>';
+        return '<div class="prow' + (me && p.playerId === me.playerId ? ' me' : '') + '">'
+          + rankImgTag(p.rankIndex, p.gender)
+          + '<span class="nm">' + nm + '</span>'
+          + '<span><span class="rk">' + esc(RANK_LABELS[p.rankIndex] || '') + '</span><br><span class="st">' + st + '</span></span></div>';
+      }).join('');
+    } else {
+      el('kzMembersCard').style.display = 'none';
+    }
+  }
+
+  el('kzChoices').addEventListener('click', function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('[data-choice]') : null;
+    if (!btn || !state || !state.question) return;
+    if (!findMe()) return; // 未参加のタップでは回答を送らない（選択済み表示も残さない）
+    var nowMs = Date.now();
+    if (nowMs - lastSendAt < 1000) return; // 連打クールダウン
+    var choice = Number(btn.getAttribute('data-choice'));
+    if (myChoice === choice) return; // 同じ選択肢の再送は抑止
+    lastSendAt = nowMs;
+    myChoice = choice;
+    pushOp({ kind: 'answer', deviceKey: deviceKey, sessionId: state.sessionId, qid: state.question.qid, askId: state.question.askId, choice: choice, t: nowMs });
+    render();
+  });
+})();
+</script>
+</body>
+</html>
