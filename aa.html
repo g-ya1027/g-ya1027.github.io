@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<!-- spoon-aa-page v1 -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🔤 AAメーカー | Spoon bot</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; color: #fff; background-color: #0b0821;
+    background-image: radial-gradient(620px 320px at 12% -5%, rgba(255,46,136,.38), rgba(255,46,136,0) 60%), radial-gradient(720px 360px at 92% -10%, rgba(25,191,255,.32), rgba(25,191,255,0) 60%), radial-gradient(560px 520px at 50% 112%, rgba(123,47,247,.38), rgba(123,47,247,0) 62%), radial-gradient(circle, rgba(255,255,255,.5) 1px, rgba(255,255,255,0) 1.7px);
+    background-size: auto, auto, auto, 110px 110px; background-attachment: fixed; min-height: 100vh; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 18px 12px 42px; }
+  .mascot { text-align: center; font-size: 15px; letter-spacing: .25em; color: #ffd9ec; text-shadow: 0 0 10px rgba(255,79,163,.8); }
+  h1.title { text-align: center; margin: 2px 0 0; font-size: 40px; font-size: clamp(30px, 9vw, 48px); font-weight: 900; letter-spacing: .03em; line-height: 1.15;
+    background: linear-gradient(180deg, #fff6c9 5%, #ffd34d 35%, #ff9d2e 62%, #ffe98a 96%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 3px 0 #7a2c00) drop-shadow(0 8px 16px rgba(0,0,0,.55)); }
+  .sub { text-align: center; font-size: 13.5px; color: #cfc6ff; line-height: 1.7; margin: 10px 0 14px; }
+  .panel { background: rgba(16,10,44,.85); border: 2px solid #d9a441; border-radius: 14px; padding: 14px; box-shadow: 0 10px 24px rgba(0,0,0,.45); margin-bottom: 14px; }
+  .fileRow { text-align: center; }
+  #aaFile { max-width: 100%; color: #e8e2ff; font-size: 14px; }
+  .dropHint { font-size: 12px; color: #bdb4e8; margin-top: 8px; }
+  .ctl { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .ctl .lbl { font-size: 13.5px; color: #cfc6ff; min-width: 5.5em; }
+  .wbtn { border: 2px solid rgba(160,120,255,.55); background: rgba(30,20,70,.8); color: #e8e2ff; border-radius: 999px; padding: 5px 13px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .wbtn.on { background: linear-gradient(90deg, #e91e63, #7b2ff7); border-color: #ffb3cd; color: #fff; }
+  #aaWidth { width: 4.2em; font-size: 15px; padding: 4px 6px; border-radius: 8px; border: 2px solid rgba(160,120,255,.55); background: rgba(30,20,70,.8); color: #fff; }
+  #aaThreshold { flex: 1; min-width: 120px; accent-color: #e91e63; }
+  #aaThresholdVal { font-size: 13px; color: #ffd76a; min-width: 2.4em; text-align: right; }
+  .chk { font-size: 14px; color: #e8e2ff; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .chk input { width: 18px; height: 18px; accent-color: #e91e63; }
+  #aaStatus { text-align: center; font-size: 13px; color: #bdb4e8; min-height: 18px; margin-top: 10px; }
+  #aaTotal { font-size: 15px; font-weight: 800; color: #ffd76a; margin: 2px 0 10px; }
+  #aaPreview { background: rgba(5,3,18,.9); border: 1px solid rgba(160,120,255,.4); border-radius: 10px; padding: 10px; overflow-x: auto;
+    font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", monospace; font-size: 13px; line-height: 1.25; letter-spacing: 0; white-space: pre; color: #fff; margin: 0 0 12px; }
+  .aaRow { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px dashed rgba(160,120,255,.25); }
+  .aaRow:last-child { border-bottom: none; }
+  .aaLine { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", monospace; font-size: 13px; }
+  .aaCopy { flex: none; border: 2px solid #d9a441; background: linear-gradient(180deg, #3a2a6e, #241650); color: #ffd76a; border-radius: 999px; padding: 4px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .aaCopy.done { background: linear-gradient(90deg, #2e7d32, #43a047); color: #fff; border-color: #a5d6a7; }
+  #aaCopyAll { display: block; margin: 12px auto 0; background: linear-gradient(180deg, #3a2a6e, #241650); color: #ffd76a; border: 2px solid #d9a441; border-radius: 999px; padding: 8px 22px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .foot { text-align: center; color: #9d92d6; font-size: 12px; margin-top: 6px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mascot">🗿 SPOON 🗿</div>
+  <h1 class="title">AAメーカー</h1>
+  <p class="sub">画像を点字のアスキーアート（AA）に変換するツールです。<br>変換はこのページの中だけで行われ、画像が外に送られることはありません。</p>
+  <div class="panel">
+    <div class="fileRow">
+      <input type="file" id="aaFile" accept="image/*">
+      <div class="dropHint">画像をこのページにドラッグ＆ドロップしても読み込めます</div>
+    </div>
+    <div class="ctl"><span class="lbl">幅（文字数）</span><span id="aaWidthBtns"></span><input type="number" id="aaWidth" min="8" max="80" step="1" value="30"></div>
+    <div class="ctl"><span class="lbl">しきい値</span><input type="range" id="aaThreshold" min="0" max="255" step="1" value="128"><span id="aaThresholdVal">128</span></div>
+    <div class="ctl"><span class="lbl">調整</span><label class="chk"><input type="checkbox" id="aaDither" checked>ディザ（中間調を表現）</label><label class="chk"><input type="checkbox" id="aaInvert">白黒反転</label></div>
+    <div id="aaStatus">画像を選ぶと、ここに変換結果が出ます</div>
+  </div>
+  <div class="panel" id="aaResultPanel" style="display:none">
+    <div id="aaTotal"></div>
+    <pre id="aaPreview"></pre>
+    <div id="aaLines"></div>
+    <button type="button" id="aaCopyAll">全部コピー（改行つき）</button>
+  </div>
+  <div class="foot">Spoonのコメントは1件200字まで・改行が入らないので、AAは1行ずつ貼ってね。<br>各行の「コピー」ボタンで1行ずつコピーできます。</div>
+</div>
+<script>
+function grayToBrailleLines(gray, widthPx, heightPx, opts) {
+  var o = opts || {};
+  var cols = o.cols || Math.floor(widthPx / 2);
+  var threshold = typeof o.threshold === 'number' ? o.threshold : 128;
+  var invert = !!o.invert;
+  var bitsTable = [0x01, 0x02, 0x04, 0x40, 0x08, 0x10, 0x20, 0x80]; // [dx*4+dy]
+  var rows = Math.floor(heightPx / 4);
+  var px = new Array(widthPx * heightPx);
+  for (var i = 0; i < px.length; i++) px[i] = Number(gray[i]) || 0;
+  if (o.dither) {
+    // Floyd–Steinberg 誤差拡散（二値化の境目にはしきい値を使う。既定の128では
+    // Python 正本の convert('1') と同じ結果になり、しきい値を動かすと
+    // ディザONのままでも効く。game190 Neon監査 WARN への対応）
+    for (var y = 0; y < heightPx; y++) {
+      for (var x = 0; x < widthPx; x++) {
+        var idx = y * widthPx + x;
+        var old = px[idx];
+        var nv = old < threshold ? 0 : 255;
+        px[idx] = nv;
+        var err = old - nv;
+        if (x + 1 < widthPx) px[idx + 1] += err * 7 / 16;
+        if (y + 1 < heightPx) {
+          if (x > 0) px[idx + widthPx - 1] += err * 3 / 16;
+          px[idx + widthPx] += err * 5 / 16;
+          if (x + 1 < widthPx) px[idx + widthPx + 1] += err * 1 / 16;
+        }
+      }
+    }
+  }
+  var lines = [];
+  for (var by = 0; by < rows; by++) {
+    var line = '';
+    for (var bx = 0; bx < cols; bx++) {
+      var bits = 0;
+      for (var dx = 0; dx < 2; dx++) {
+        for (var dy = 0; dy < 4; dy++) {
+          var v = px[(by * 4 + dy) * widthPx + bx * 2 + dx];
+          var dark = v < threshold;
+          if (dark !== invert) bits |= bitsTable[dx * 4 + dy];
+        }
+      }
+      line += String.fromCharCode(0x2800 + bits);
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+  var WIDTH_PRESETS = [20, 30, 40];
+  var fileInput = document.getElementById('aaFile');
+  var widthInput = document.getElementById('aaWidth');
+  var widthBtns = document.getElementById('aaWidthBtns');
+  var thrInput = document.getElementById('aaThreshold');
+  var thrVal = document.getElementById('aaThresholdVal');
+  var ditherChk = document.getElementById('aaDither');
+  var invertChk = document.getElementById('aaInvert');
+  var statusEl = document.getElementById('aaStatus');
+  var resultPanel = document.getElementById('aaResultPanel');
+  var totalEl = document.getElementById('aaTotal');
+  var previewEl = document.getElementById('aaPreview');
+  var linesEl = document.getElementById('aaLines');
+  var img = null;
+  var imgUrl = '';
+  var lastLines = [];
+  function renderWidthBtns() {
+    widthBtns.innerHTML = '';
+    WIDTH_PRESETS.forEach(function (w) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'wbtn' + (String(w) === widthInput.value ? ' on' : '');
+      b.textContent = String(w);
+      b.onclick = function () { widthInput.value = String(w); renderWidthBtns(); convert(); };
+      widthBtns.appendChild(b);
+    });
+  }
+  function copyText(text, btn) {
+    function done() {
+      if (!btn) return;
+      var old = btn.textContent;
+      btn.textContent = 'コピーしました';
+      btn.classList.add('done');
+      setTimeout(function () { btn.textContent = old; btn.classList.remove('done'); }, 1200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function convert() {
+    if (!img) return;
+    var cols = parseInt(widthInput.value, 10);
+    if (!isFinite(cols)) cols = 30;
+    cols = Math.max(8, Math.min(80, cols));
+    var rows = Math.max(1, Math.floor(cols * (img.naturalHeight / img.naturalWidth) / 2));
+    var cv = document.createElement('canvas');
+    cv.width = cols * 2;
+    cv.height = rows * 4;
+    var cx = cv.getContext('2d');
+    cx.fillStyle = '#ffffff';
+    cx.fillRect(0, 0, cv.width, cv.height);
+    cx.drawImage(img, 0, 0, cv.width, cv.height);
+    var data = cx.getImageData(0, 0, cv.width, cv.height).data;
+    var gray = new Array(cv.width * cv.height);
+    for (var i = 0; i < gray.length; i++) {
+      gray[i] = data[i * 4] * 0.299 + data[i * 4 + 1] * 0.587 + data[i * 4 + 2] * 0.114;
+    }
+    var lines = grayToBrailleLines(gray, cv.width, cv.height, {
+      cols: cols,
+      threshold: parseInt(thrInput.value, 10),
+      invert: invertChk.checked,
+      dither: ditherChk.checked
+    });
+    lastLines = lines;
+    totalEl.textContent = '全部で ' + lines.length + ' 行（＝ ' + lines.length + ' コメント分）／ 1行 ' + cols + ' 字';
+    previewEl.textContent = lines.join('\n');
+    linesEl.innerHTML = '';
+    lines.forEach(function (line) {
+      var row = document.createElement('div');
+      row.className = 'aaRow';
+      var span = document.createElement('span');
+      span.className = 'aaLine';
+      span.textContent = line;
+      span.title = line;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'aaCopy';
+      btn.textContent = 'コピー';
+      btn.onclick = function () { copyText(line, btn); };
+      row.appendChild(span);
+      row.appendChild(btn);
+      linesEl.appendChild(row);
+    });
+    resultPanel.style.display = '';
+    statusEl.textContent = '変換しました。行ごとのコピーボタンで1行ずつ貼れます';
+  }
+  function loadFile(file) {
+    if (!file || !/^image\//.test(file.type || '')) { statusEl.textContent = '画像ファイルを選んでね'; return; }
+    if (imgUrl) URL.revokeObjectURL(imgUrl);
+    imgUrl = URL.createObjectURL(file);
+    var next = new Image();
+    next.onload = function () { img = next; convert(); };
+    next.onerror = function () { statusEl.textContent = '画像を読み込めませんでした'; };
+    next.src = imgUrl;
+  }
+  fileInput.addEventListener('change', function () { loadFile(fileInput.files && fileInput.files[0]); });
+  document.addEventListener('dragover', function (e) { e.preventDefault(); });
+  document.addEventListener('drop', function (e) {
+    e.preventDefault();
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) loadFile(f);
+  });
+  widthInput.addEventListener('change', function () { renderWidthBtns(); convert(); });
+  thrInput.addEventListener('input', function () { thrVal.textContent = thrInput.value; convert(); });
+  ditherChk.addEventListener('change', convert);
+  invertChk.addEventListener('change', convert);
+  document.getElementById('aaCopyAll').onclick = function () {
+    if (lastLines.length) copyText(lastLines.join('\n'), this);
+  };
+  renderWidthBtns();
+</script>
+</body>
+</html>
