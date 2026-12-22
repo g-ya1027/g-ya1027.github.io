@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T13:45:32.098Z",
+  "updatedAt": "2026-12-22T16:12:27.910Z",
   "people": [
     {
       "token": "5ba6ffcd77bfe2f6",
@@ -661,10 +661,14 @@
       "token": "bf66ebdc2737941b",
       "nickname": "みひの",
       "radioName": "伝説の狼隊長",
-      "status": "pending",
-      "pair": null,
+      "status": "ready",
+      "pair": {
+        "a": "chars/43Dw0VXiZoagsXZxOUA8qg-a.png",
+        "b": "chars/43Dw0VXiZoagsXZxOUA8qg-b.png",
+        "kind": "gender"
+      },
       "chosen": null,
-      "reroll": "notready",
+      "reroll": "ok",
       "rerollNextAt": null,
       "registered": false,
       "attrInitial": "風",
