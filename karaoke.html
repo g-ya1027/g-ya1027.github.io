@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- spoon-karaoke-page v1 -->
-<!-- karaoke-catalog: e3b0c44298fc -->
+<!-- karaoke-catalog: 97cdf21a81bb -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -37,6 +37,8 @@
   .songRow + .songRow{ border-top:1px solid rgba(139,145,169,.25); }
   .songRow .t{ flex:1; font-weight:700; font-size:14.5px; min-width:0; }
   .songRow .t small{ color:var(--sub); font-weight:400; }
+  .credit{ font-size:11.5px; color:var(--sub); padding:0 4px 8px; line-height:1.6; }
+  .credit a{ color:var(--accent1); }
   canvas#pitchBar{ width:100%; height:150px; display:block; border-radius:14px; background:#dfe4f0; }
   .bigScore{ font-size:52px; font-weight:900; text-align:center; line-height:1.1; }
   .bigScore small{ font-size:18px; color:var(--sub); }
@@ -63,7 +65,7 @@
   <div class="card">
     <h2>曲を選ぶ</h2>
     <div id="ksSongs"></div>
-    <p class="note">まず見本（原曲）を聴いてね。「歌う」を押すと、最初の音（ガイドトーン）とカウントのあと、オフボーカル（伴奏）が流れて録音が始まります。イヤホン推奨です。スピーカーで伴奏を流すと、採点の精度が落ちることがあります。</p>
+    <p class="note">見本のある曲は、まず見本（原曲）を聴いてね。「歌う」を押すと、最初の音（ガイドトーン）とカウントのあと、オフボーカル（伴奏）が流れて録音が始まります。イヤホン推奨です。スピーカーで伴奏を流すと、採点の精度が落ちることがあります。</p>
   </div>
 
   <div class="card">
@@ -77,7 +79,7 @@
     <canvas id="pitchBar" width="520" height="150"></canvas>
     <div class="count" id="ksCount"></div>
     <p class="stats" id="ksTimer"></p>
-    <label class="note"><input type="checkbox" id="ksGuideToggle"> ガイド音を鳴らす（イヤホンのときだけONにしてね）</label>
+    <label class="note" id="ksGuideLabel"><input type="checkbox" id="ksGuideToggle"> ガイド音を鳴らす（イヤホンのときだけONにしてね）</label>
     <button type="button" class="act" id="ksSingBtn" disabled>🎤 歌う</button>
     <button type="button" class="act" id="ksStopBtn" style="display:none">⏹ 止める</button>
     <audio id="ksBacking" preload="auto" style="display:none"></audio>
@@ -414,7 +416,7 @@ function buildKaraokeIRBuffer(audioCtx) {
 }
   function el(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;'); }
-  function loadSongs() { return []; }
+  function loadSongs() { return [{"id":"golden","title":"黄金の流れ星","durationSec":58.3,"audioFile":"golden.mp3","backingFile":"golden-backing.mp3","midi10":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,579,580,579,582,580,584,607,624,619,616,628,633,630,631,627,622,620,620,619,633,631,627,631,632,627,630,631,629,631,0,645,649,629,630,626,634,631,636,651,650,650,638,630,630,630,628,632,632,627,630,634,627,631,633,630,626,0,0,0,0,0,627,630,626,0,0,0,603,600,604,615,621,620,620,620,620,622,631,630,630,605,575,599,601,601,616,622,620,607,600,600,601,583,594,584,580,578,583,581,576,579,581,578,581,582,581,590,580,581,587,591,576,0,0,0,0,0,0,0,0,0,0,0,0,581,581,580,0,0,0,0,0,582,579,583,595,601,600,605,626,630,632,619,607,621,613,629,621,634,632,630,629,629,630,632,650,650,650,630,634,633,629,629,633,632,626,632,634,624,630,628,633,0,0,0,628,631,631,630,632,631,629,637,650,650,650,650,650,651,648,650,651,650,657,669,671,669,670,670,670,670,671,670,671,671,671,670,671,668,673,669,670,669,635,631,628,550,549,628,631,631,635,651,650,647,652,653,646,649,654,649,646,653,649,645,650,651,649,0,0,0,0,0,0,0,0,0,0,609,622,621,619,620,621,621,620,624,632,630,630,626,620,620,621,623,631,630,631,627,627,0,0,632,629,629,630,624,621,621,621,620,620,621,613,633,630,629,633,630,629,632,631,626,0,0,632,630,631,631,631,630,0,0,633,631,640,651,650,650,649,0,621,632,630,631,644,651,650,650,651,650,651,650,650,650,649,650,651,650,649,650,650,650,650,650,650,653,664,671,670,670,663,629,622,621,622,632,630,625,632,634,627,629,633,633,635,633,630,613,627,635,638,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,665,668,670,678,680,681,680,680,680,680,671,671,669,670,668,731,750,0,671,682,680,680,0,664,670,671,671,662,671,0,658,670,669,668,644,630,630,630,631,632,630,629,634,630,628,630,635,633,0,0,0,0,0,0,0,0,0,630,630,615,631,737,641,651,650,650,661,670,670,670,670,670,670,670,670,670,670,670,670,670,671,670,670,670,671,670,670,670,677,681,679,680,680,671,671,670,671,681,680,680,680,679,680,680,680,680,681,680,680,680,680,680,679,680,680,681,680,680,681,680,680,680,680,680,680,680,680,680,680,680,680,684,700,699,698,703,700,697,702,701,697,701,701,698,701,703,698,700,702,699,699,703,701,697,701,703,724,699,700,701,700,0,0,0,0,0,0,630,627,628,634,630,630,631,636,652,652,655,670,670,670,671,686,703,699,699,699,701,700,700,701,700,700,686,670,671,671,670,671,671,670,665,652,653,649,648,652,649,651,658,676,680,684,700,701,701,700,693,703,699,700,703,699,699,702,694,0,0,0,668,671,671,665,649,651,651,649,651,650,0,0,652,702,697,703,703,698,701,701,702,700,704,717,721,721,720,709,700,701,699,702,700,700,691,652,651,650,651,670,670,669,664,652,651,650,628,631,631,627,632,632,626,631,634,626,632,632,629,633,657,650,0,0,0,0,0,0,0,0,0,615,610,617,631,630,627,621,621,621,621,622,632,630,626,633,632,627,630,631,627,629,630,632,630,630,628,627,633,629,627,634,628,631,637,667,701,700,709,719,720,721,703,702,701,696,703,702,699,702,701,698,702,698,641,630,631,630,0,0,0,0,650,652,651,663,671,671,670,658,652,651,645,652,653,647,652,647,650,0,0,0,0,0,0,0,652,650,650,650,650,650,654,644,652,650,656,670,671,670,624,647,653,648,650,654,647,652,652,0,0,0,0,0,0,650,621,630,630,630,631,643,651,649,650,650,649,649,0,666,682,680,698,701,701,700,701,701,701,701,703,701,701,691,670,671,670,668,671,672,670,648,651,652,648,650,654,649,650,651,670,681,681,691,699,699,701,700,704,700,699,703,699,698,701,699,692,0,0,667,672,641,699,652,650,647,648,653,648,651,653,680,700,701,701,700,701,700,702,701,700,700,709,721,720,722,719,704,700,700,700,701,693,656,649,651,651,664,671,670,655,0,659,660,651,647,633,635,631,628,634,634,627,633,632,628,630,633,631,0,0,0,0,0,0,0,0,0,0,604,613,609,617,631,630,630,625,621,620,620,621,627,632,630,630,630,630,629,626,621,621,621,604,633,630,629,631,630,625,0,628,629,630,631,632,630,631,631,680,680,679,0,0,671,671,670,679,680,681,0,679,681,643,681,660,672,670,667,666,671,655,649,651,551,552,552,631,628,625,621,620,620,621,622,628,633,630,630,631,630,630,630,630,630,630,630,630,630,631,630,630,630,630,630,631,630,630,630,630,630,629,631,630,630,629,630,631,629,629,631,631,629,630,630,630,629,631,632,629,630,631,629,629,632,633,629,631,631,631,630,630,631,631,631,631,631,631,631,631,631,631,630,631,630,630,631,630,630,630,631,630,630,630,630,631,629,630,630,630,629,630,631,630,632,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"category":"A","credit":null,"sourceUrl":null}]; }
   var SONGS = loadSongs();
   var song = SONGS.length ? SONGS[0] : null;
 
@@ -449,13 +451,20 @@ function buildKaraokeIRBuffer(audioCtx) {
     var box = el('ksSongs');
     if (!SONGS.length) { box.innerHTML = '<p class="note">曲はまだ登録されていません</p>'; return; }
     box.innerHTML = SONGS.map(function (s, idx) {
-      return '<div class="songRow"><div class="t">' + esc(s.title) + ' <small>(' + Math.round(s.durationSec) + '秒)</small></div>'
-        + '<button type="button" class="sub" data-ks-pick="' + idx + '">この曲</button>'
+      var row = '<div class="songRow"><div class="t">' + esc(s.title) + ' <small>(' + Math.round(s.durationSec) + '秒)</small></div>'
+        + '<button type="button" class="sub" data-ks-pick="' + idx + '">この曲</button>';
+      if (s.category === 'B') {
+        // 区分B（見本なし）: 見本再生は出さず、クレジット表記を出す
+        var cr = '<div class="credit">' + esc(s.credit || '');
+        if (s.sourceUrl) cr += '（<a href="' + esc(s.sourceUrl) + '" target="_blank" rel="noopener">音源ページ</a>）';
+        return row + '</div>' + cr + '</div>';
+      }
+      return row
         + '<button type="button" class="sub" data-ks-listen="' + idx + '">見本を聴く</button></div>'
         + '<audio id="ksSample' + idx + '" src="karaoke/' + esc(s.audioFile) + '" preload="none"></audio>';
     }).join('');
     Array.prototype.forEach.call(box.querySelectorAll('[data-ks-pick]'), function (b) {
-      b.addEventListener('click', function () { song = SONGS[Number(b.getAttribute('data-ks-pick'))]; el('ksSingMsg').textContent = '曲: ' + song.title; });
+      b.addEventListener('click', function () { song = SONGS[Number(b.getAttribute('data-ks-pick'))]; el('ksSingMsg').textContent = '曲: ' + song.title; applyGuideUi(); });
     });
     Array.prototype.forEach.call(box.querySelectorAll('[data-ks-listen]'), function (b) {
       b.addEventListener('click', function () {
@@ -464,7 +473,19 @@ function buildKaraokeIRBuffer(audioCtx) {
       });
     });
   }
+  // 区分B（見本なし）の曲ではガイドメロディを使わない（トグルを隠し、OFFに倒す）
+  function applyGuideUi() {
+    var lbl = el('ksGuideLabel');
+    if (!lbl) return;
+    if (song && song.category === 'B') {
+      lbl.style.display = 'none';
+      el('ksGuideToggle').checked = false;
+    } else {
+      lbl.style.display = '';
+    }
+  }
   renderSongs();
+  applyGuideUi();
 
   // --- karaokeState 購読（Compat SDK が主・5秒無応答で REST 5秒ポーリングへ自動切替） ---
   var state = null;
@@ -684,7 +705,7 @@ function buildKaraokeIRBuffer(audioCtx) {
   }
   function updateGuide(nowSec) {
     if (!guideOsc || !song) return;
-    var on = el('ksGuideToggle').checked;
+    var on = song.category !== 'B' && el('ksGuideToggle').checked;
     var idx = Math.floor(nowSec * 20);
     var slice = song.midi10.slice(Math.max(0, idx - 2), idx + 3);
     var med = medianFilterFrames(slice, 5)[Math.min(2, slice.length - 1)] || 0;
