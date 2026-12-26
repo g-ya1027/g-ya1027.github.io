@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T16:12:32.398Z",
-  "live": false,
+  "updatedAt": "2026-12-26T04:11:05.110Z",
+  "live": true,
   "gkEnabled": true,
   "gkTiers": [
     {
@@ -51,7 +51,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-13T06:00:33.231Z"
+        "updatedAt": "2026-12-26T04:11:02.704Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -156,7 +156,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-13T06:00:33.231Z"
+        "updatedAt": "2026-12-26T04:11:02.704Z"
       },
       "bp": 0,
       "unspentAlloc": 1,
@@ -256,7 +256,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-13T06:00:33.231Z"
+        "updatedAt": "2026-12-26T04:11:02.704Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -356,7 +356,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-13T06:00:33.231Z"
+        "updatedAt": "2026-12-26T04:11:02.704Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -456,7 +456,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-13T06:00:33.231Z"
+        "updatedAt": "2026-12-26T04:11:02.704Z"
       },
       "bp": 8,
       "unspentAlloc": 1,
@@ -588,7 +588,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-13T06:00:33.231Z"
+        "updatedAt": "2026-12-26T04:11:02.704Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -688,7 +688,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-13T06:00:33.231Z"
+        "updatedAt": "2026-12-26T04:11:02.704Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -788,7 +788,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-13T06:00:33.231Z"
+        "updatedAt": "2026-12-26T04:11:02.704Z"
       },
       "bp": 0,
       "unspentAlloc": 1,
@@ -888,7 +888,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-13T06:00:33.231Z"
+        "updatedAt": "2026-12-26T04:11:02.704Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -988,7 +988,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-13T06:00:33.231Z"
+        "updatedAt": "2026-12-26T04:11:02.704Z"
       },
       "bp": 0,
       "unspentAlloc": 1,
@@ -1088,7 +1088,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-13T06:00:33.231Z"
+        "updatedAt": "2026-12-26T04:11:02.704Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -1188,7 +1188,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-13T06:00:33.231Z"
+        "updatedAt": "2026-12-26T04:11:02.704Z"
       },
       "bp": 0,
       "unspentAlloc": 1,
@@ -1293,7 +1293,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-13T06:00:33.231Z"
+        "updatedAt": "2026-12-26T04:11:02.704Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -1393,7 +1393,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-13T06:00:33.231Z"
+        "updatedAt": "2026-12-26T04:11:02.704Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -1493,7 +1493,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-13T06:00:33.231Z"
+        "updatedAt": "2026-12-26T04:11:02.704Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -1593,7 +1593,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-22T16:12:29.879Z"
+        "updatedAt": "2026-12-26T04:11:02.704Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
