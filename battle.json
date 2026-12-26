@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T04:11:05.110Z",
+  "updatedAt": "2026-12-26T05:05:57.909Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -51,7 +51,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-26T04:11:02.704Z"
+        "updatedAt": "2026-12-26T05:05:55.788Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -156,7 +156,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-26T04:11:02.704Z"
+        "updatedAt": "2026-12-26T05:05:55.788Z"
       },
       "bp": 0,
       "unspentAlloc": 1,
@@ -256,7 +256,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-26T04:11:02.704Z"
+        "updatedAt": "2026-12-26T05:05:55.788Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -356,7 +356,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-26T04:11:02.704Z"
+        "updatedAt": "2026-12-26T05:05:55.788Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -370,7 +370,7 @@
         "draw": 0
       },
       "honors": {
-        "rank": 11,
+        "rank": 12,
         "titleId": null,
         "titleText": null,
         "frame": null,
@@ -456,7 +456,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-26T04:11:02.704Z"
+        "updatedAt": "2026-12-26T05:05:55.788Z"
       },
       "bp": 8,
       "unspentAlloc": 1,
@@ -588,7 +588,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-26T04:11:02.704Z"
+        "updatedAt": "2026-12-26T05:05:55.788Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -688,7 +688,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-26T04:11:02.704Z"
+        "updatedAt": "2026-12-26T05:05:55.788Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -788,7 +788,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-26T04:11:02.704Z"
+        "updatedAt": "2026-12-26T05:05:55.788Z"
       },
       "bp": 0,
       "unspentAlloc": 1,
@@ -888,7 +888,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-26T04:11:02.704Z"
+        "updatedAt": "2026-12-26T05:05:55.788Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -902,7 +902,7 @@
         "draw": 0
       },
       "honors": {
-        "rank": 14,
+        "rank": 15,
         "titleId": null,
         "titleText": null,
         "frame": null,
@@ -988,7 +988,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-26T04:11:02.704Z"
+        "updatedAt": "2026-12-26T05:05:55.788Z"
       },
       "bp": 0,
       "unspentAlloc": 1,
@@ -1088,7 +1088,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-26T04:11:02.704Z"
+        "updatedAt": "2026-12-26T05:05:55.788Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -1188,7 +1188,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-26T04:11:02.704Z"
+        "updatedAt": "2026-12-26T05:05:55.788Z"
       },
       "bp": 0,
       "unspentAlloc": 1,
@@ -1293,7 +1293,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-26T04:11:02.704Z"
+        "updatedAt": "2026-12-26T05:05:55.788Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -1307,7 +1307,7 @@
         "draw": 0
       },
       "honors": {
-        "rank": 12,
+        "rank": 13,
         "titleId": null,
         "titleText": null,
         "frame": null,
@@ -1393,7 +1393,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-26T04:11:02.704Z"
+        "updatedAt": "2026-12-26T05:05:55.788Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -1407,7 +1407,7 @@
         "draw": 0
       },
       "honors": {
-        "rank": 13,
+        "rank": 14,
         "titleId": null,
         "titleText": null,
         "frame": null,
@@ -1493,7 +1493,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-26T04:11:02.704Z"
+        "updatedAt": "2026-12-26T05:05:55.788Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -1507,7 +1507,7 @@
         "draw": 0
       },
       "honors": {
-        "rank": 15,
+        "rank": 16,
         "titleId": null,
         "titleText": null,
         "frame": null,
@@ -1584,7 +1584,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0
       },
-      "exp": 0,
+      "exp": 3,
       "expNext": 10,
       "params": {
         "atk": 10,
@@ -1593,7 +1593,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-26T04:11:02.704Z"
+        "updatedAt": "2026-12-26T05:05:55.788Z"
       },
       "bp": 0,
       "unspentAlloc": 0,
@@ -1607,7 +1607,7 @@
         "draw": 0
       },
       "honors": {
-        "rank": 16,
+        "rank": 11,
         "titleId": null,
         "titleText": null,
         "frame": null,
@@ -1659,7 +1659,7 @@
         "hearts": 3,
         "spoons": 0,
         "comments": 10,
-        "visits": 0,
+        "visits": 3,
         "stayMin": 96
       },
       "img": null,
@@ -1805,6 +1805,19 @@
     },
     {
       "rank": 11,
+      "nickname": "みひの",
+      "radioName": "伝説の狼隊長",
+      "level": 1,
+      "attr": null,
+      "titleId": null,
+      "titleText": null,
+      "frame": null,
+      "crown": false,
+      "pvpWin": 0,
+      "exp": 3
+    },
+    {
+      "rank": 12,
       "nickname": "瑠璃𓈒𓂂𖧷",
       "radioName": "深夜の影総長",
       "level": 1,
@@ -1817,7 +1830,7 @@
       "exp": 2
     },
     {
-      "rank": 12,
+      "rank": 13,
       "nickname": "ザッキー【メルヘン調査員】",
       "radioName": "黄昏の魔法使い卿",
       "level": 1,
@@ -1830,7 +1843,7 @@
       "exp": 2
     },
     {
-      "rank": 13,
+      "rank": 14,
       "nickname": "スーザン",
       "radioName": "伝説の貴公子将軍",
       "level": 1,
@@ -1843,7 +1856,7 @@
       "exp": 1
     },
     {
-      "rank": 14,
+      "rank": 15,
       "nickname": "𖥨⋆͛いなもっち",
       "radioName": "暁の流れ星隊長",
       "level": 1,
@@ -1856,22 +1869,9 @@
       "exp": 1
     },
     {
-      "rank": 15,
+      "rank": 16,
       "nickname": "チョムスキー˘˘",
       "radioName": "伝説のカラス将軍",
-      "level": 1,
-      "attr": null,
-      "titleId": null,
-      "titleText": null,
-      "frame": null,
-      "crown": false,
-      "pvpWin": 0,
-      "exp": 0
-    },
-    {
-      "rank": 16,
-      "nickname": "みひの",
-      "radioName": "伝説の狼隊長",
       "level": 1,
       "attr": null,
       "titleId": null,
