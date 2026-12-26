@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T22:15:40.095Z",
+  "updatedAt": "2026-12-26T05:06:06.321Z",
   "people": [
     {
       "token": "5ba6ffcd77bfe2f6",
@@ -81,7 +81,7 @@
       "battle": {
         "level": 1,
         "rankName": "見習いDJ",
-        "rank": 11,
+        "rank": 12,
         "wins": 0,
         "losses": 0,
         "draws": 0,
@@ -382,7 +382,7 @@
       "battle": {
         "level": 1,
         "rankName": "見習いDJ",
-        "rank": 14,
+        "rank": 15,
         "wins": 0,
         "losses": 0,
         "draws": 0,
@@ -560,7 +560,7 @@
       "battle": {
         "level": 1,
         "rankName": "見習いDJ",
-        "rank": 12,
+        "rank": 13,
         "wins": 0,
         "losses": 0,
         "draws": 0,
@@ -597,7 +597,7 @@
       "battle": {
         "level": 1,
         "rankName": "見習いDJ",
-        "rank": 13,
+        "rank": 14,
         "wins": 0,
         "losses": 0,
         "draws": 0,
@@ -634,7 +634,7 @@
       "battle": {
         "level": 1,
         "rankName": "見習いDJ",
-        "rank": 15,
+        "rank": 16,
         "wins": 0,
         "losses": 0,
         "draws": 0,
@@ -676,7 +676,7 @@
       "battle": {
         "level": 1,
         "rankName": "見習いDJ",
-        "rank": 16,
+        "rank": 11,
         "wins": 0,
         "losses": 0,
         "draws": 0,
