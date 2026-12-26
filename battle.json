@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T05:35:58.055Z",
+  "updatedAt": "2026-12-26T05:40:58.071Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -116,14 +116,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 4,
         "visitsLeft": 4,
-        "stayLeftSec": 534
+        "stayLeftSec": 234
       },
       "signalsTotal": {
         "hearts": 13,
         "spoons": 0,
         "comments": 56,
         "visits": 13,
-        "stayMin": 171
+        "stayMin": 176
       },
       "img": "chars/IX2hcFW5vZmQzOFHy1THKQ-b.png",
       "pair": {
@@ -648,14 +648,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 1,
         "visitsLeft": 2,
-        "stayLeftSec": 1761
+        "stayLeftSec": 1461
       },
       "signalsTotal": {
         "hearts": 12,
         "spoons": 0,
         "comments": 19,
         "visits": 7,
-        "stayMin": 150
+        "stayMin": 155
       },
       "img": "chars/hUooGCp0KaQn-5EswSh-3A-a.png",
       "pair": {
