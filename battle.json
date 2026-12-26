@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T05:40:58.071Z",
+  "updatedAt": "2026-12-26T05:45:58.089Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -36,14 +36,14 @@
       "status": "active",
       "attr": "光",
       "attrInitial": "土",
-      "level": 1,
+      "level": 2,
       "rank": {
         "name": "見習いDJ",
         "nextName": "レギュラーDJ",
-        "progress": 0
+        "progress": 0.1111111111111111
       },
-      "exp": 9,
-      "expNext": 10,
+      "exp": 10,
+      "expNext": 30,
       "params": {
         "atk": 10,
         "def": 5,
@@ -54,7 +54,7 @@
         "updatedAt": "2026-12-26T05:05:55.788Z"
       },
       "bp": 0,
-      "unspentAlloc": 0,
+      "unspentAlloc": 1,
       "record": {
         "npcWin": 0,
         "npcLose": 0,
@@ -78,7 +78,7 @@
         "eligible": false,
         "queued": false,
         "winsKind": "total",
-        "levelNow": 1,
+        "levelNow": 2,
         "levelNeed": 50,
         "winsNow": 0,
         "winsNeed": 50
@@ -116,14 +116,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 4,
         "visitsLeft": 4,
-        "stayLeftSec": 234
+        "stayLeftSec": 1734
       },
       "signalsTotal": {
         "hearts": 13,
         "spoons": 0,
         "comments": 56,
         "visits": 13,
-        "stayMin": 176
+        "stayMin": 181
       },
       "img": "chars/IX2hcFW5vZmQzOFHy1THKQ-b.png",
       "pair": {
@@ -648,14 +648,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 1,
         "visitsLeft": 2,
-        "stayLeftSec": 1461
+        "stayLeftSec": 1161
       },
       "signalsTotal": {
         "hearts": 12,
         "spoons": 0,
         "comments": 19,
         "visits": 7,
-        "stayMin": 155
+        "stayMin": 160
       },
       "img": "chars/hUooGCp0KaQn-5EswSh-3A-a.png",
       "pair": {
@@ -1742,14 +1742,14 @@
       "rank": 6,
       "nickname": "あかちゃん。𝒮⁶ 🌙🌞ꕥ",
       "radioName": "夢追う番人卿",
-      "level": 1,
+      "level": 2,
       "attr": "光",
       "titleId": "top10",
       "titleText": "FMスプニ レギュラーDJ",
       "frame": null,
       "crown": false,
       "pvpWin": 0,
-      "exp": 9
+      "exp": 10
     },
     {
       "rank": 7,
