@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T05:06:06.321Z",
+  "updatedAt": "2026-12-26T05:51:43.987Z",
   "people": [
     {
       "token": "5ba6ffcd77bfe2f6",
@@ -19,7 +19,7 @@
       "attrInitial": "土",
       "attrDecided": "光",
       "battle": {
-        "level": 1,
+        "level": 2,
         "rankName": "見習いDJ",
         "rank": 6,
         "wins": 0,
@@ -32,8 +32,8 @@
       },
       "history": {
         "firstSeen": "2026-11-01T09:23:14.826Z",
-        "lastSeen": "2026-12-06T11:27:02.129Z",
-        "totalVisits": 12,
+        "lastSeen": "2026-12-26T05:12:45.757Z",
+        "totalVisits": 13,
         "days": [
           {
             "date": "2026-11-24",
@@ -46,16 +46,21 @@
           {
             "date": "2026-12-06",
             "count": 1
+          },
+          {
+            "date": "2026-12-26",
+            "count": 1
           }
         ],
         "since": "2026-11-24"
       },
       "listenStamps": {
-        "totalDays": 1,
+        "totalDays": 2,
         "firstDay": "2026-12-06",
-        "lastDay": "2026-12-06",
+        "lastDay": "2026-12-26",
         "days": [
-          "2026-12-06"
+          "2026-12-06",
+          "2026-12-26"
         ],
         "milestone": null,
         "nextMilestone": 10,
@@ -277,12 +282,27 @@
       },
       "history": {
         "firstSeen": "2026-11-01T09:25:26.628Z",
-        "lastSeen": "2026-11-23T08:20:45.421Z",
-        "totalVisits": 6,
-        "days": [],
+        "lastSeen": "2026-12-26T05:09:01.043Z",
+        "totalVisits": 7,
+        "days": [
+          {
+            "date": "2026-12-26",
+            "count": 1
+          }
+        ],
         "since": "2026-11-24"
       },
-      "listenStamps": null
+      "listenStamps": {
+        "totalDays": 1,
+        "firstDay": "2026-12-26",
+        "lastDay": "2026-12-26",
+        "days": [
+          "2026-12-26"
+        ],
+        "milestone": null,
+        "nextMilestone": 10,
+        "since": "2026-12-06"
+      }
     },
     {
       "token": "457cd0f8037d36ee",
