@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-kakuzuke-page v1 -->
+<!-- spoon-kakuzuke-page v2 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -63,6 +63,34 @@
   .prow .st{ font-size:11.5px; color:var(--sub); text-align:right; }
   .down{ color:#e5534b; font-weight:900; }
   .msg{ text-align:center; font-size:13px; color:var(--sub); min-height:18px; margin-top:10px; line-height:1.6; }
+  /* 発表演出（G-88・game196） */
+  .kzFx{ position:fixed; inset:0; z-index:60; background:rgba(24,26,48,.93); display:none;
+    flex-direction:column; align-items:center; justify-content:center; padding:18px 14px; }
+  .kzFx.on{ display:flex; }
+  .kzFxQ{ color:#fff; font-size:16px; font-weight:900; text-align:center; line-height:1.6; margin-bottom:14px; max-width:560px; }
+  .kzFxPanels{ display:flex; gap:12px; width:100%; max-width:560px; }
+  .kzFxPanel{ flex:1; background:#f4f6fc; border-radius:18px; padding:12px; text-align:center; color:var(--ink);
+    transition:transform .45s ease, opacity .45s ease, box-shadow .45s ease; min-width:0; }
+  .kzFxPanel .lab{ display:inline-block; min-width:34px; padding:4px 10px; border-radius:9px; font-weight:900; font-size:17px;
+    background:linear-gradient(135deg,var(--accent1),var(--accent2)); color:#fff; margin-bottom:8px; }
+  .kzFxPanel img{ width:100%; border-radius:12px; display:block; }
+  .kzFxPanel .tx{ font-size:16px; font-weight:900; line-height:1.55; word-break:break-word; }
+  .kzFxPanel .au{ font-size:13px; color:var(--sub); font-weight:700; margin-top:6px; }
+  .kzFxPanel.zoom{ transform:scale(1.13); box-shadow:0 0 0 4px #ffd94d, 0 18px 44px rgba(0,0,0,.5); }
+  .kzFxPanel.dim{ opacity:.32; transform:scale(.94); }
+  .kzFxResult{ display:none; text-align:center; margin-top:20px; color:#fff; }
+  .kzFxResult.on{ display:block; }
+  .kzFxResult img{ width:180px; height:180px; object-fit:cover; border-radius:22px; box-shadow:0 14px 34px rgba(0,0,0,.5); }
+  .kzFxResult .big{ font-size:25px; font-weight:900; margin-top:12px; }
+  .kzFxResult .sub2{ font-size:14px; opacity:.85; margin-top:4px; }
+  .kzFxDrop{ animation:kzDrop .55s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes kzDrop{ 0%{ transform:translateY(-46px); opacity:0; } 100%{ transform:translateY(0); opacity:1; } }
+  .kzConfetti{ position:absolute; width:9px; height:14px; border-radius:2px; pointer-events:none; }
+  .kzFxSkip{ color:rgba(255,255,255,.75); font-size:12px; margin-top:16px; }
+  .kzFxVideo{ width:100%; max-width:560px; border-radius:16px; background:#000; }
+  button.snd{ width:100%; border:none; border-radius:999px; padding:11px 10px; font-size:14px; font-weight:900; cursor:pointer;
+    background:var(--card); color:var(--ink); box-shadow:4px 4px 8px var(--sh-d), -4px -4px 8px var(--sh-l); font-family:inherit; margin-top:12px; }
+  button.snd.on{ background:linear-gradient(135deg,#2fbf71,#57d992); color:#fff; box-shadow:none; }
 </style>
 </head>
 <body>
@@ -91,7 +119,16 @@
       <div class="rankName" id="kzMyRankName"></div>
       <div class="who" id="kzMyName"></div>
     </div>
+    <button type="button" class="snd" id="kzSndBtn">🔊 発表の音を ON にする</button>
     <p class="msg" id="kzJoinMsg"></p>
+  </div>
+
+  <div class="kzFx" id="kzFx">
+    <div class="kzFxQ" id="kzFxQ"></div>
+    <div class="kzFxPanels" id="kzFxPanels"></div>
+    <div class="kzFxResult" id="kzFxResult"></div>
+    <video class="kzFxVideo" id="kzFxVideo" playsinline style="display:none"></video>
+    <div class="kzFxSkip">タップでスキップ</div>
   </div>
 
   <div class="card" id="kzQuestionCard" style="display:none">
@@ -341,7 +378,179 @@
     } else {
       el('kzMembersCard').style.display = 'none';
     }
+    kzFxTick(me);
   }
+
+  // ===== 発表演出（G-88・game196） =====
+  // 2択問題の発表でのみ、約6秒のオーバーレイ演出を1回だけ流す。
+  // 音は「音ON」ボタンのタップで解放された端末だけ鳴る（映像は無音でも完走）。
+  var kzSndReady = false;
+  var kzAudio = {};
+  function kzSeUrl(key) {
+    var d = { thinking: 'kakuzuke/se/thinking.mp3', fanfare: 'kakuzuke/se/fanfare.mp3', cracker: 'kakuzuke/se/cracker.mp3', wrong: 'kakuzuke/se/wrong.mp3' };
+    if (state && state.se && state.se[key]) return state.se[key];
+    return d[key] || '';
+  }
+  function kzPlaySe(key, loop) {
+    if (!kzSndReady) return null;
+    try {
+      var a = kzAudio[key];
+      if (!a) { a = new Audio(kzSeUrl(key)); kzAudio[key] = a; }
+      a.loop = !!loop;
+      a.volume = 1; // 解放時の play() が拒否された要素が無音固定にならないよう毎回戻す
+      a.currentTime = 0;
+      var p = a.play();
+      if (p && p.catch) p.catch(function () {});
+      return a;
+    } catch (e) { return null; }
+  }
+  function kzStopSe(key) {
+    var a = kzAudio[key];
+    if (a) { try { a.pause(); a.currentTime = 0; } catch (e) {} }
+  }
+  el('kzSndBtn').addEventListener('click', function () {
+    var keys = ['thinking', 'fanfare', 'cracker', 'wrong'];
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        var a = new Audio(kzSeUrl(keys[i]));
+        a.volume = 0;
+        kzAudio[keys[i]] = a;
+        var pr = a.play();
+        if (pr && pr.then) pr.then(function (x) { return function () { x.pause(); x.currentTime = 0; x.volume = 1; }; }(a)).catch(function () {});
+      } catch (e) {}
+    }
+    kzSndReady = true;
+    el('kzSndBtn').textContent = '🔊 発表の音は ON です';
+    el('kzSndBtn').className = 'snd on';
+  });
+
+  var kzFxKey = '';
+  var kzFxTimers = [];
+  var kzInterludeAt = 0;
+  var kzFxBooted = false;
+  var kzInterludePlaying = false;
+  function kzFxClear() {
+    for (var i = 0; i < kzFxTimers.length; i++) clearTimeout(kzFxTimers[i]);
+    kzFxTimers = [];
+    kzStopSe('thinking'); kzStopSe('fanfare'); kzStopSe('cracker'); kzStopSe('wrong');
+    var v = el('kzFxVideo');
+    try { v.pause(); } catch (e) {}
+    v.muted = false; // 自動再生フォールバックで付けたミュートを次回に持ち越さない
+    v.removeAttribute('src');
+    try { v.load(); } catch (e) {}
+    v.style.display = 'none';
+    kzInterludePlaying = false;
+    el('kzFx').className = 'kzFx';
+  }
+  function kzFxLater(fn, ms) { kzFxTimers.push(setTimeout(fn, ms)); }
+  function kzConfetti() {
+    var host = el('kzFx');
+    var colors = ['#ffd94d', '#ff6b9d', '#6d7cff', '#2fbf71', '#ff9f43', '#ffffff'];
+    for (var i = 0; i < 42; i++) {
+      var d = document.createElement('div');
+      d.className = 'kzConfetti';
+      d.style.background = colors[i % colors.length];
+      d.style.left = (8 + Math.random() * 84) + '%';
+      d.style.top = '16%';
+      host.appendChild(d);
+      var dx = (Math.random() * 220 - 110);
+      var dy = 180 + Math.random() * 320;
+      var rot = Math.random() * 560 - 280;
+      if (d.animate) {
+        var an = d.animate([
+          { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+          { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(' + rot + 'deg)', opacity: 0.9 }
+        ], { duration: 1300 + Math.random() * 700, easing: 'cubic-bezier(.15,.6,.4,1)' });
+        if (an && an.finished) an.finished.then(function (x) { return function () { x.remove(); }; }(d)).catch(function () {});
+      }
+      setTimeout(function (x) { return function () { if (x.parentNode) x.parentNode.removeChild(x); }; }(d), 2200);
+    }
+  }
+  function kzPanelHtml(c) {
+    var inner = '<span class="lab">' + esc(c.label) + '</span>';
+    if (c.mediaUrl && !/\.(mp3|wav|m4a|ogg)$/i.test(c.mediaUrl)) inner += '<img src="' + esc(c.mediaUrl) + '" alt="">';
+    inner += '<div class="tx">' + esc(c.text || '') + '</div>';
+    if (c.mediaUrl && /\.(mp3|wav|m4a|ogg)$/i.test(c.mediaUrl)) inner += '<div class="au">🔊 音の問題です（問題カードで聞けます）</div>';
+    return '<div class="kzFxPanel">' + inner + '</div>';
+  }
+  function kzStartFx(rv, me) {
+    kzFxClear(); // 小ネタ再生中なら止めてから発表演出に入る（重なり防止）
+    var fx = el('kzFx');
+    el('kzFxQ').textContent = '第' + rv.questionNo + '問：' + rv.prompt;
+    el('kzFxPanels').innerHTML = rv.choices.map(kzPanelHtml).join('');
+    el('kzFxResult').className = 'kzFxResult';
+    el('kzFxResult').innerHTML = '';
+    fx.className = 'kzFx on';
+    kzPlaySe('thinking', true);
+    var panels = fx.querySelectorAll('.kzFxPanel');
+    kzFxLater(function () {
+      kzStopSe('thinking');
+      for (var i = 0; i < panels.length; i++) {
+        if (i === rv.correctIndex) panels[i].classList.add('zoom');
+        else panels[i].classList.add('dim');
+      }
+      kzPlaySe('fanfare', false);
+      kzPlaySe('cracker', false);
+      kzConfetti();
+    }, 2000);
+    kzFxLater(function () {
+      var box = el('kzFxResult');
+      if (me && !me.exempt) {
+        if (me.correct) {
+          box.innerHTML = rankImgTag(me.rankIndex, me.gender)
+            + '<div class="big">🎉 格付けキープ！</div><div class="sub2">正解は ' + esc(rv.correctLabel) + ' でした</div>';
+        } else {
+          kzPlaySe('wrong', false);
+          box.innerHTML = '<span class="kzFxDrop" style="display:inline-block">' + rankImgTag(me.rankIndex, me.gender) + '</span>'
+            + '<div class="big">' + (me.answered ? '❌ 不正解…' : '❌ 未回答…') + '</div>'
+            + '<div class="sub2">' + esc(RANK_LABELS[me.rankIndex] || '') + ' に格下げ</div>';
+        }
+      } else {
+        box.innerHTML = '<div class="big">正解は ' + esc(rv.correctLabel) + '！</div>'
+          + '<div class="sub2">' + (me && me.exempt ? 'この問題は対象外でした' : '発表が終わったら下のカードで根拠も読めます') + '</div>';
+      }
+      box.className = 'kzFxResult on';
+    }, 3300);
+    kzFxLater(kzFxClear, 6300);
+  }
+  function kzFxTick(me) {
+    if (!state) return;
+    // 小ネタ: ページ表示後に at が変化した分だけ1回再生する（表示時点の既存値は
+    // 再生しない）。null に戻ったら「止める」として再生中なら止める
+    var il = state.interlude;
+    if (!kzFxBooted) {
+      kzFxBooted = true;
+      if (il && il.at) kzInterludeAt = il.at;
+    } else if (il && il.at && il.at !== kzInterludeAt) {
+      kzInterludeAt = il.at;
+      if (Date.now() - il.at < 60000 && il.name) {
+        kzFxClear();
+        kzInterludePlaying = true;
+        var v = el('kzFxVideo');
+        el('kzFxQ').textContent = '';
+        el('kzFxPanels').innerHTML = '';
+        el('kzFxResult').className = 'kzFxResult';
+        v.src = 'kakuzuke/interludes/' + il.name;
+        v.style.display = '';
+        el('kzFx').className = 'kzFx on';
+        var pr = v.play();
+        if (pr && pr.catch) pr.catch(function () { try { v.muted = true; v.play(); } catch (e) {} });
+        v.onended = function () { kzFxClear(); };
+      }
+    } else if (!il && kzInterludePlaying) {
+      kzFxClear();
+    }
+    // 発表演出: 2択の発表に入った瞬間に1回だけ
+    var rv2 = state.reveal;
+    if (state.presentation !== false && (state.phase === 'reveal' || state.phase === 'finished') && rv2 && (rv2.choices || []).length === 2) {
+      var key = (state.sessionId || '') + ':' + rv2.qid + ':' + rv2.questionNo;
+      if (kzFxKey !== key) {
+        kzFxKey = key;
+        kzStartFx(rv2, me);
+      }
+    }
+  }
+  el('kzFx').addEventListener('click', function () { kzFxClear(); });
 
   el('kzChoices').addEventListener('click', function (ev) {
     var btn = ev.target && ev.target.closest ? ev.target.closest('[data-choice]') : null;
