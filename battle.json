@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T06:01:46.160Z",
-  "live": true,
+  "updatedAt": "2026-12-27T03:54:35.439Z",
+  "live": false,
   "gkEnabled": true,
   "gkTiers": [
     {
@@ -116,14 +116,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 4,
         "visitsLeft": 4,
-        "stayLeftSec": 810
+        "stayLeftSec": 774
       },
       "signalsTotal": {
         "hearts": 13,
         "spoons": 0,
         "comments": 56,
         "visits": 13,
-        "stayMin": 196
+        "stayMin": 197
       },
       "img": "chars/IX2hcFW5vZmQzOFHy1THKQ-b.png",
       "pair": {
@@ -441,14 +441,14 @@
       "status": "active",
       "attr": "氷",
       "attrInitial": "氷",
-      "level": 3,
+      "level": 4,
       "rank": {
         "name": "見習いDJ",
         "nextName": "レギュラーDJ",
-        "progress": 0.2222222222222222
+        "progress": 0.3333333333333333
       },
-      "exp": 40,
-      "expNext": 60,
+      "exp": 60,
+      "expNext": 100,
       "params": {
         "atk": 12,
         "def": 5,
@@ -459,7 +459,7 @@
         "updatedAt": "2026-12-26T05:51:20.156Z"
       },
       "bp": 8,
-      "unspentAlloc": 0,
+      "unspentAlloc": 1,
       "record": {
         "npcWin": 0,
         "npcLose": 4,
@@ -483,7 +483,7 @@
         "eligible": false,
         "queued": false,
         "winsKind": "total",
-        "levelNow": 3,
+        "levelNow": 4,
         "levelNeed": 50,
         "winsNow": 0,
         "winsNeed": 50
@@ -516,6 +516,33 @@
         "usedToday": 0,
         "results": [
           {
+            "requestId": "tr_1798265072376_296838",
+            "day": "2026-12-26",
+            "outcome": "win",
+            "valid": true,
+            "exp": 9,
+            "turns": 13,
+            "settledAt": "2026-12-27T03:54:34.310Z"
+          },
+          {
+            "requestId": "tr_1798265007956_949268",
+            "day": "2026-12-26",
+            "outcome": "lose",
+            "valid": true,
+            "exp": 0,
+            "turns": 13,
+            "settledAt": "2026-12-27T03:54:34.308Z"
+          },
+          {
+            "requestId": "tr_1798264980832_551712",
+            "day": "2026-12-26",
+            "outcome": "win",
+            "valid": true,
+            "exp": 11,
+            "turns": 20,
+            "settledAt": "2026-12-27T03:54:34.279Z"
+          },
+          {
             "requestId": "tr_1796558139327_337117",
             "day": "2026-12-06",
             "outcome": "lose",
@@ -540,7 +567,7 @@
         "spoonsLeft": 0,
         "commentsLeft": 20,
         "visitsLeft": 4,
-        "stayLeftSec": 348
+        "stayLeftSec": 312
       },
       "signalsTotal": {
         "hearts": 60,
@@ -557,10 +584,11 @@
       },
       "chosen": "a",
       "lastAction": {
-        "requestId": "rmy40hpw93y83",
-        "ok": false,
-        "reason": "ステータスポイントがありません",
-        "at": "2026-12-26T06:01:46.054Z"
+        "requestId": "tr_1798265072376_296838",
+        "kind": "training_log",
+        "ok": true,
+        "exp": 9,
+        "at": "2026-12-27T03:54:34.310Z"
       }
     },
     {
@@ -645,7 +673,7 @@
         "spoonsLeft": 0,
         "commentsLeft": 1,
         "visitsLeft": 2,
-        "stayLeftSec": 236
+        "stayLeftSec": 201
       },
       "signalsTotal": {
         "hearts": 12,
@@ -1674,14 +1702,14 @@
       "rank": 1,
       "nickname": "kinou",
       "radioName": "永遠の貴公子の星",
-      "level": 3,
+      "level": 4,
       "attr": "氷",
       "titleId": "champion",
       "titleText": "キング・オブ・レゾナンス",
       "frame": "gold",
       "crown": true,
       "pvpWin": 0,
-      "exp": 40
+      "exp": 60
     },
     {
       "rank": 2,
