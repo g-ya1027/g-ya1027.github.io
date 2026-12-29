@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<!-- spoon-kakuzuke-watch-page v1 -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🏆 格付けチェック観戦 | Spoon</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<style>
+  :root{ --bg:#e7ebf4; --card:#edf0f7; --ink:#3c4260; --sub:#8b91a9;
+    --sh-d:#c3cadc; --sh-l:#ffffff; --accent1:#6d7cff; --accent2:#9a6bff; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{ margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; }
+  .wrap{ max-width:560px; margin:0 auto; padding:18px 14px 44px; }
+  header{ text-align:center; padding:6px 0 2px; }
+  .mascot{ font-size:12px; letter-spacing:.3em; color:var(--sub); font-weight:700; }
+  h1{ font-size:26px; margin:5px 0 0; letter-spacing:.04em; }
+  .phase{ display:inline-block; margin-top:8px; padding:5px 14px; border-radius:999px; font-size:12.5px; font-weight:700; color:var(--sub);
+    background:var(--card); box-shadow:4px 4px 8px var(--sh-d), -4px -4px 8px var(--sh-l); }
+  .card{ background:var(--card); border-radius:22px; padding:16px; margin:14px 0 0;
+    box-shadow:7px 7px 14px var(--sh-d), -7px -7px 14px var(--sh-l); }
+  .card h2{ font-size:16px; margin:0 0 10px; }
+  .note{ font-size:12px; color:var(--sub); line-height:1.7; }
+  .myRank{ text-align:center; }
+  .myRank img{ width:150px; height:150px; object-fit:cover; border-radius:20px; box-shadow:6px 6px 12px var(--sh-d), -6px -6px 12px var(--sh-l); }
+  .myRank .rankName{ font-size:21px; font-weight:900; margin-top:10px; }
+  .myRank .who{ font-size:13px; color:var(--sub); margin-top:2px; }
+  .qPrompt{ font-size:17px; font-weight:900; line-height:1.6; margin:2px 0 12px; }
+  .choice{ display:block; width:100%; text-align:left; border-radius:16px; padding:12px; margin:0;
+    background:var(--card); box-shadow:5px 5px 10px var(--sh-d), -5px -5px 10px var(--sh-l); }
+  .choice .lab{ display:inline-block; min-width:30px; text-align:center; padding:3px 8px; border-radius:8px; font-weight:900; margin-right:8px;
+    background:linear-gradient(135deg,var(--accent1),var(--accent2)); color:#fff; }
+  .choiceWrap{ margin:0 0 10px; }
+  .choiceWrap img{ width:100%; border-radius:12px; display:block; margin:0 0 8px; }
+  .choiceWrap audio{ width:100%; display:block; margin:0 0 8px; }
+  .choice.gold{ outline:3px solid #f0a500; background:linear-gradient(135deg,#fff6cf,#ffe98a); }
+  .choice.correct{ outline:3px solid #2fbf71; }
+  .choice.wrong{ outline:3px solid #e5534b; }
+  .result{ font-size:15px; font-weight:900; text-align:center; padding:10px; border-radius:14px; margin:10px 0;
+    background:var(--card); box-shadow:inset 4px 4px 8px var(--sh-d), inset -4px -4px 8px var(--sh-l); }
+  .why{ font-size:13.5px; line-height:1.8; }
+  .why .src{ color:var(--sub); font-size:12px; }
+  .msg{ text-align:center; font-size:13px; color:var(--sub); min-height:18px; margin-top:10px; line-height:1.6; }
+  /* チャンネル切替（観戦） */
+  .chanBar{ display:flex; gap:8px; overflow-x:auto; padding:4px 2px 8px; }
+  .chan{ flex:0 0 auto; border:none; border-radius:14px; padding:8px 12px; cursor:pointer; font-family:inherit; color:var(--ink);
+    background:var(--card); box-shadow:4px 4px 8px var(--sh-d), -4px -4px 8px var(--sh-l); text-align:left; max-width:180px; }
+  .chan.on{ outline:3px solid var(--accent1); }
+  .chan .cnm{ display:block; font-weight:900; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .chan .crk{ display:block; font-size:11.5px; color:var(--sub); margin-top:2px; white-space:nowrap; }
+  .dot{ display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; background:#c6cbdd; }
+  .dot.ok{ background:#2fbf71; }
+  .dot.ex{ background:#e8b93e; }
+  /* 発表演出（G-88・game196 の複製寄せ） */
+  .kzFx{ position:fixed; inset:0; z-index:60; background:rgba(24,26,48,.93); display:none;
+    flex-direction:column; align-items:center; justify-content:center; padding:18px 14px; }
+  .kzFx.on{ display:flex; }
+  .kzFxQ{ color:#fff; font-size:16px; font-weight:900; text-align:center; line-height:1.6; margin-bottom:14px; max-width:560px; }
+  .kzFxPanels{ display:flex; gap:12px; width:100%; max-width:560px; }
+  .kzFxPanel{ flex:1; background:#f4f6fc; border-radius:18px; padding:12px; text-align:center; color:var(--ink);
+    transition:transform .45s ease, opacity .45s ease, box-shadow .45s ease; min-width:0; }
+  .kzFxPanel .lab{ display:inline-block; min-width:34px; padding:4px 10px; border-radius:9px; font-weight:900; font-size:17px;
+    background:linear-gradient(135deg,var(--accent1),var(--accent2)); color:#fff; margin-bottom:8px; }
+  .kzFxPanel img{ width:100%; border-radius:12px; display:block; }
+  .kzFxPanel .tx{ font-size:16px; font-weight:900; line-height:1.55; word-break:break-word; }
+  .kzFxPanel .au{ font-size:13px; color:var(--sub); font-weight:700; margin-top:6px; }
+  .kzFxPanel.zoom{ transform:scale(1.13); box-shadow:0 0 0 4px #ffd94d, 0 18px 44px rgba(0,0,0,.5); }
+  .kzFxPanel.dim{ opacity:.32; transform:scale(.94); }
+  .kzFxResult{ display:none; text-align:center; margin-top:20px; color:#fff; }
+  .kzFxResult.on{ display:block; }
+  .kzFxResult img{ width:180px; height:180px; object-fit:cover; border-radius:22px; box-shadow:0 14px 34px rgba(0,0,0,.5); }
+  .kzFxResult .big{ font-size:25px; font-weight:900; margin-top:12px; }
+  .kzFxResult .sub2{ font-size:14px; opacity:.85; margin-top:4px; }
+  .kzFxDrop{ animation:kzDrop .55s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes kzDrop{ 0%{ transform:translateY(-46px); opacity:0; } 100%{ transform:translateY(0); opacity:1; } }
+  .kzConfetti{ position:absolute; width:9px; height:14px; border-radius:2px; pointer-events:none; }
+  .kzFxSkip{ color:rgba(255,255,255,.75); font-size:12px; margin-top:16px; }
+  .kzFxVideo{ width:100%; max-width:560px; border-radius:16px; background:#000; }
+  button.snd{ width:100%; border:none; border-radius:999px; padding:11px 10px; font-size:14px; font-weight:900; cursor:pointer;
+    background:var(--card); color:var(--ink); box-shadow:4px 4px 8px var(--sh-d), -4px -4px 8px var(--sh-l); font-family:inherit; margin-top:12px; }
+  button.snd.on{ background:linear-gradient(135deg,#2fbf71,#57d992); color:#fff; box-shadow:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mascot">SPOON LISTENER GAME</div>
+    <h1>🏆 格付けチェック観戦</h1>
+    <div><span class="phase" id="kwPhase">読み込み中…</span></div>
+  </header>
+
+  <div class="card">
+    <h2>チャンネル</h2>
+    <div class="chanBar" id="kwChannels"></div>
+    <p class="note">見たいチャレンジャーを選んでね。このページは観戦専用で、回答はできません（参加は「格付けチェック」のページからどうぞ）。</p>
+    <button type="button" class="snd" id="kwSndBtn">🔊 発表の音を ON にする</button>
+  </div>
+
+  <div class="kzFx" id="kwFx">
+    <div class="kzFxQ" id="kwFxQ"></div>
+    <div class="kzFxPanels" id="kwFxPanels"></div>
+    <div class="kzFxResult" id="kwFxResult"></div>
+    <video class="kzFxVideo" id="kwFxVideo" playsinline style="display:none"></video>
+    <div class="kzFxSkip">タップでスキップ</div>
+  </div>
+
+  <div class="card" id="kwMainCard" style="display:none">
+    <div class="myRank">
+      <img id="kwWhoImg" alt="">
+      <div class="rankName" id="kwWhoRank"></div>
+      <div class="who" id="kwWhoName"></div>
+    </div>
+    <h2 id="kwQTitle" style="margin-top:14px">問題</h2>
+    <div class="qPrompt" id="kwQPrompt"></div>
+    <div id="kwChoices"></div>
+    <p class="msg" id="kwMsg"></p>
+  </div>
+
+  <div class="card" id="kwRevealCard" style="display:none">
+    <h2>正解発表</h2>
+    <div class="qPrompt" id="kwRPrompt"></div>
+    <div id="kwRChoices"></div>
+    <div class="result" id="kwRResult"></div>
+    <p class="why"><span id="kwRWhy"></span><br><span class="src" id="kwRSrc"></span></p>
+    <div id="kwRChanges"></div>
+  </div>
+
+  <p class="note" style="text-align:center;margin-top:16px">観戦ページです。チャレンジャーが選んだ回答が、リアルタイムで金色に光ります。</p>
+</div>
+<script>
+(function () {
+  var DB_URL = 'https://podcastse-default-rtdb.firebaseio.com';
+  var ROOM_ID = '78f48ea742f74d19a3';
+  var RANK_LABELS = ["一流スプナー","二流スプナー","三流スプナー","聞き専リスナー","未ログインユーザー"];
+  var RANK_EMOJI = ["👑","🎧","📱","🛋️","👻"];
+  var PHASE_LABELS = { idle: '開催していません', live: '開催中（次の問題を待ってね）', asking: '回答受付中！', reveal: '正解発表', finished: '終了しました' };
+  function el(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;'); }
+
+  var state = null;   // kakuzukeState（進行・問題・発表）
+  var watch = null;   // kakuzukeWatch（回答の中身）
+  var channelId = ''; // 観戦中の playerId
+  var lastChoices = {}; // playerId -> 発表直前に見ていた choice（発表カードの印付け用）
+  var shownAskId = '';
+  var shownRevealKey = '';
+
+  // --- Firebase 接続（Compat SDK が主、ダメなら REST ポーリング） ---
+  var db = null;
+  try {
+    if (window.firebase && window.firebase.database && DB_URL) {
+      if (!window.firebase.apps || !window.firebase.apps.length) window.firebase.initializeApp({ databaseURL: DB_URL });
+      db = window.firebase.database();
+    }
+  } catch (e) { db = null; }
+  if (db) {
+    db.ref('rooms/' + ROOM_ID + '/kakuzukeState').on('value', function (snap) {
+      state = snap.val();
+      render();
+    }, function () { startRestPolling(); });
+    db.ref('rooms/' + ROOM_ID + '/kakuzukeWatch').on('value', function (snap) {
+      watch = snap.val();
+      render();
+    }, function () { startRestPolling(); });
+  } else {
+    startRestPolling();
+  }
+  var restStarted = false;
+  function startRestPolling() {
+    if (restStarted || !DB_URL) return;
+    restStarted = true;
+    var base = DB_URL.replace(/\/+$/, '') + '/rooms/' + encodeURIComponent(ROOM_ID);
+    var tick = function () {
+      fetch(base + '/kakuzukeState.json').then(function (r) { return r.json(); }).then(function (j) { state = j; render(); }).catch(function () {});
+      fetch(base + '/kakuzukeWatch.json').then(function (r) { return r.json(); }).then(function (j) { watch = j; render(); }).catch(function () {});
+    };
+    tick();
+    setInterval(tick, 3000);
+  }
+
+  function rankImgFile(rankIndex, g) {
+    if (rankIndex >= 0 && rankIndex <= 3 && (g === 'male' || g === 'female')) return 'rank' + rankIndex + '-' + g + '.png';
+    return 'rank4-common.png';
+  }
+  function rankImgTag(rankIndex, g, style) {
+    var f = rankImgFile(rankIndex, g);
+    return '<img src="kakuzuke/ranks/' + f + '" alt="" style="' + (style || '') + '" onerror="this.style.display=\'none\'">';
+  }
+  function findPlayer(pid) {
+    if (!state || !state.participants) return null;
+    for (var i = 0; i < state.participants.length; i++) {
+      if (state.participants[i].playerId === pid) return state.participants[i];
+    }
+    return null;
+  }
+  function watchFresh() {
+    // 観戦ノードが「いまの問題・いまのセッション」のものか照合する（前問や
+    // 前セッションの残りで誤ってハイライト・記録しないため）
+    if (!watch || !state) return false;
+    if (watch.sessionId !== state.sessionId) return false;
+    var q = state.question;
+    if (!q || watch.askId !== q.askId) return false;
+    return true;
+  }
+  function watchChoice(pid) {
+    if (!watch || !watch.players || !watchFresh()) return null;
+    var w = watch.players[pid];
+    if (w && typeof w.choice === 'number') return w.choice;
+    return null;
+  }
+
+  function choiceHtmlW(c, idx, mode, correctIndex, picked) {
+    var cls = 'choice';
+    if (mode === 'ask' && picked === idx) cls += ' gold';
+    if (mode === 'reveal') {
+      if (idx === correctIndex) cls += ' correct';
+      else if (picked === idx) cls += ' wrong';
+    }
+    // メディアは選択肢の外に出す（参加ページと同じ。再生の邪魔をしないため）
+    var media = '';
+    if (c.mediaUrl) {
+      if (/\.(mp3|wav|m4a|ogg)$/i.test(c.mediaUrl)) {
+        media = '<audio controls preload="metadata" src="' + esc(c.mediaUrl) + '"></audio>';
+      } else {
+        media = '<img src="' + esc(c.mediaUrl) + '" alt="">';
+      }
+    }
+    return '<div class="choiceWrap">' + media
+      + '<div class="' + cls + '" data-choice="' + idx + '">'
+      + '<span class="lab">' + esc(c.label) + '</span><span>' + esc(c.text || '') + '</span></div></div>';
+  }
+
+  function renderChannels(ps) {
+    var host = el('kwChannels');
+    if (!ps.length) { host.innerHTML = '<span class="note">まだ参加者がいません</span>'; return; }
+    host.innerHTML = ps.map(function (p) {
+      var dot = 'dot';
+      var st = '';
+      if (state.phase === 'asking') {
+        if (p.exempt) { dot += ' ex'; st = '対象外'; }
+        else if (p.answered) { dot += ' ok'; st = '回答済み'; }
+        else st = '考え中';
+      } else if ((state.phase === 'reveal' || state.phase === 'finished') && state.reveal) {
+        if (p.exempt) { dot += ' ex'; st = '対象外'; }
+        else if (p.correct) { dot += ' ok'; st = '⭕正解'; }
+        else st = p.answered ? '❌不正解' : '未回答';
+      }
+      return '<button type="button" class="chan' + (p.playerId === channelId ? ' on' : '') + '" data-chan="' + esc(p.playerId) + '">'
+        + '<span class="cnm"><span class="' + dot + '"></span>' + esc(p.nickname) + '</span>'
+        + '<span class="crk">' + esc((RANK_EMOJI[p.rankIndex] || '') + ' ' + (RANK_LABELS[p.rankIndex] || '')) + (st ? ' ・ ' + st : '') + '</span></button>';
+    }).join('');
+  }
+  el('kwChannels').addEventListener('click', function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('[data-chan]') : null;
+    if (!btn) return;
+    channelId = btn.getAttribute('data-chan');
+    render();
+  });
+
+  function render() {
+    if (!state) return;
+    el('kwPhase').textContent = PHASE_LABELS[state.phase] || state.phase;
+    var ps = state.participants || [];
+    if (!channelId || !findPlayer(channelId)) channelId = ps.length ? ps[0].playerId : '';
+    var q = state.question;
+    if (state.phase === 'asking' && q && shownAskId !== q.askId) {
+      shownAskId = q.askId;
+      lastChoices = {};
+    }
+    // 出題中は観戦ノードで見た選択をメモしておく（発表後は観戦ノードの
+    // choice が消えるため、発表カードで本人の印を出すにはここで控える）
+    if (state.phase === 'asking' && watch && watch.players && watchFresh()) {
+      for (var pid in watch.players) {
+        var wp = watch.players[pid];
+        if (wp && typeof wp.choice === 'number') lastChoices[pid] = wp.choice;
+      }
+    }
+    renderChannels(ps);
+    var me = findPlayer(channelId);
+    // 本体カード（観戦中チャレンジャーの視点）
+    if (me && state.phase === 'asking' && q) {
+      el('kwMainCard').style.display = '';
+      el('kwWhoImg').src = 'kakuzuke/ranks/' + rankImgFile(me.rankIndex, me.gender);
+      el('kwWhoImg').onerror = function () { this.style.display = 'none'; };
+      el('kwWhoRank').textContent = (RANK_EMOJI[me.rankIndex] || '') + ' ' + (RANK_LABELS[me.rankIndex] || '');
+      el('kwWhoName').textContent = me.nickname + ' さんを観戦中';
+      el('kwQTitle').style.display = '';
+      el('kwQTitle').textContent = '第' + state.questionNo + '問';
+      el('kwQPrompt').textContent = q.prompt;
+      var pick = watchChoice(channelId);
+      if (el('kwChoices').getAttribute('data-ask') !== q.askId) {
+        el('kwChoices').setAttribute('data-ask', q.askId);
+        el('kwChoices').innerHTML = q.choices.map(function (c, i) { return choiceHtmlW(c, i, 'ask', -1, pick); }).join('');
+      } else {
+        // 同じ問題の間は選択肢 DOM を作り直さない（再生中の音声を壊さないため）。金の印だけ付け替える
+        var divs = el('kwChoices').querySelectorAll('[data-choice]');
+        for (var di = 0; di < divs.length; di++) {
+          if (Number(divs[di].getAttribute('data-choice')) === pick) divs[di].classList.add('gold');
+          else divs[di].classList.remove('gold');
+        }
+      }
+      el('kwMsg').textContent = me.exempt ? 'この問題の途中から参加したので、この問題は対象外です'
+        : (pick != null ? me.nickname + ' さんは ' + (q.choices[pick] ? q.choices[pick].label : '') + ' と回答済み（締め切りまで変更できます）' : me.nickname + ' さんは考え中…');
+    } else if (me) {
+      el('kwMainCard').style.display = '';
+      el('kwWhoImg').src = 'kakuzuke/ranks/' + rankImgFile(me.rankIndex, me.gender);
+      el('kwWhoImg').onerror = function () { this.style.display = 'none'; };
+      el('kwWhoRank').textContent = (RANK_EMOJI[me.rankIndex] || '') + ' ' + (RANK_LABELS[me.rankIndex] || '');
+      el('kwWhoName').textContent = me.nickname + ' さんを観戦中';
+      el('kwQTitle').style.display = 'none';
+      el('kwQPrompt').textContent = '';
+      el('kwChoices').innerHTML = '';
+      el('kwChoices').removeAttribute('data-ask');
+      el('kwMsg').textContent = state.phase === 'live' ? '次の問題を待っています' : '';
+    } else {
+      el('kwMainCard').style.display = 'none';
+    }
+    // 発表カード（観戦中チャレンジャー視点）
+    var rv = state.reveal;
+    if (me && (state.phase === 'reveal' || state.phase === 'finished') && rv) {
+      el('kwRevealCard').style.display = '';
+      el('kwRPrompt').textContent = '第' + rv.questionNo + '問：' + rv.prompt;
+      var rKey = (state.sessionId || '') + ':' + rv.qid + ':' + rv.questionNo + ':' + channelId;
+      if (shownRevealKey !== rKey) {
+        shownRevealKey = rKey;
+        var myPick = (channelId in lastChoices) ? lastChoices[channelId] : null;
+        el('kwRChoices').innerHTML = rv.choices.map(function (c, i) { return choiceHtmlW(c, i, 'reveal', rv.correctIndex, myPick); }).join('');
+      }
+      var res = '';
+      if (me.exempt) res = 'この問題は対象外でした';
+      else if (me.correct) res = '⭕ 正解！格付けキープ';
+      else res = '❌ ' + (me.answered ? '不正解…' : '未回答…') + ' 1段格下げ';
+      el('kwRResult').textContent = me.nickname + ' さんは ' + res;
+      el('kwRWhy').textContent = '正解は ' + rv.correctLabel + '。' + (rv.rationale || '');
+      el('kwRSrc').textContent = rv.source ? '出典: ' + rv.source : '';
+      var ch = (rv.changes || []).filter(function (c) { return c.to > c.from; });
+      el('kwRChanges').innerHTML = ch.length
+        ? '<p class="note">今回下がった人: ' + ch.map(function (c) { return esc(c.nickname) + ' さん → ' + esc(RANK_LABELS[c.to] || ''); }).join('、') + '</p>'
+        : '<p class="note">今回の格下げはありませんでした</p>';
+    } else {
+      el('kwRevealCard').style.display = 'none';
+    }
+    kwFxTick(me);
+  }
+
+  // ===== 発表演出（G-88・game196 の複製寄せ。観戦中チャレンジャーが「自分」） =====
+  var kwSndReady = false;
+  var kwAudio = {};
+  function kwSeUrl(key) {
+    var d = { thinking: 'kakuzuke/se/thinking.mp3', fanfare: 'kakuzuke/se/fanfare.mp3', cracker: 'kakuzuke/se/cracker.mp3', wrong: 'kakuzuke/se/wrong.mp3' };
+    if (state && state.se && state.se[key]) return state.se[key];
+    return d[key] || '';
+  }
+  function kwPlaySe(key, loop) {
+    if (!kwSndReady) return null;
+    try {
+      var a = kwAudio[key];
+      if (!a) { a = new Audio(kwSeUrl(key)); kwAudio[key] = a; }
+      a.loop = !!loop;
+      a.volume = 1;
+      a.currentTime = 0;
+      var p = a.play();
+      if (p && p.catch) p.catch(function () {});
+      return a;
+    } catch (e) { return null; }
+  }
+  function kwStopSe(key) {
+    var a = kwAudio[key];
+    if (a) { try { a.pause(); a.currentTime = 0; } catch (e) {} }
+  }
+  el('kwSndBtn').addEventListener('click', function () {
+    var keys = ['thinking', 'fanfare', 'cracker', 'wrong'];
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        var a = new Audio(kwSeUrl(keys[i]));
+        a.volume = 0;
+        kwAudio[keys[i]] = a;
+        var pr = a.play();
+        if (pr && pr.then) pr.then(function (x) { return function () { x.pause(); x.currentTime = 0; x.volume = 1; }; }(a)).catch(function () {});
+      } catch (e) {}
+    }
+    kwSndReady = true;
+    el('kwSndBtn').textContent = '🔊 発表の音は ON です';
+    el('kwSndBtn').className = 'snd on';
+  });
+
+  var kwFxKey = '';
+  var kwFxTimers = [];
+  var kwInterludeAt = 0;
+  var kwFxBooted = false;
+  var kwInterludePlaying = false;
+  function kwFxClear() {
+    for (var i = 0; i < kwFxTimers.length; i++) clearTimeout(kwFxTimers[i]);
+    kwFxTimers = [];
+    kwStopSe('thinking'); kwStopSe('fanfare'); kwStopSe('cracker'); kwStopSe('wrong');
+    var v = el('kwFxVideo');
+    try { v.pause(); } catch (e) {}
+    v.muted = false;
+    v.removeAttribute('src');
+    try { v.load(); } catch (e) {}
+    v.style.display = 'none';
+    kwInterludePlaying = false;
+    el('kwFx').className = 'kzFx';
+  }
+  function kwFxLater(fn, ms) { kwFxTimers.push(setTimeout(fn, ms)); }
+  function kwConfetti() {
+    var host = el('kwFx');
+    var colors = ['#ffd94d', '#ff6b9d', '#6d7cff', '#2fbf71', '#ff9f43', '#ffffff'];
+    for (var i = 0; i < 42; i++) {
+      var d = document.createElement('div');
+      d.className = 'kzConfetti';
+      d.style.background = colors[i % colors.length];
+      d.style.left = (8 + Math.random() * 84) + '%';
+      d.style.top = '16%';
+      host.appendChild(d);
+      var dx = (Math.random() * 220 - 110);
+      var dy = 180 + Math.random() * 320;
+      var rot = Math.random() * 560 - 280;
+      if (d.animate) {
+        var an = d.animate([
+          { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+          { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(' + rot + 'deg)', opacity: 0.9 }
+        ], { duration: 1300 + Math.random() * 700, easing: 'cubic-bezier(.15,.6,.4,1)' });
+        if (an && an.finished) an.finished.then(function (x) { return function () { x.remove(); }; }(d)).catch(function () {});
+      }
+      setTimeout(function (x) { return function () { if (x.parentNode) x.parentNode.removeChild(x); }; }(d), 2200);
+    }
+  }
+  function kwPanelHtml(c) {
+    var inner = '<span class="lab">' + esc(c.label) + '</span>';
+    if (c.mediaUrl && !/\.(mp3|wav|m4a|ogg)$/i.test(c.mediaUrl)) inner += '<img src="' + esc(c.mediaUrl) + '" alt="">';
+    inner += '<div class="tx">' + esc(c.text || '') + '</div>';
+    if (c.mediaUrl && /\.(mp3|wav|m4a|ogg)$/i.test(c.mediaUrl)) inner += '<div class="au">🔊 音の問題です（問題カードで聞けます）</div>';
+    return '<div class="kzFxPanel">' + inner + '</div>';
+  }
+  function kwStartFx(rv, me) {
+    kwFxClear();
+    var fx = el('kwFx');
+    el('kwFxQ').textContent = '第' + rv.questionNo + '問：' + rv.prompt;
+    el('kwFxPanels').innerHTML = rv.choices.map(kwPanelHtml).join('');
+    el('kwFxResult').className = 'kzFxResult';
+    el('kwFxResult').innerHTML = '';
+    fx.className = 'kzFx on';
+    kwPlaySe('thinking', true);
+    var panels = fx.querySelectorAll('.kzFxPanel');
+    kwFxLater(function () {
+      kwStopSe('thinking');
+      for (var i = 0; i < panels.length; i++) {
+        if (i === rv.correctIndex) panels[i].classList.add('zoom');
+        else panels[i].classList.add('dim');
+      }
+      kwPlaySe('fanfare', false);
+      kwPlaySe('cracker', false);
+      kwConfetti();
+    }, 2000);
+    kwFxLater(function () {
+      var box = el('kwFxResult');
+      if (me && !me.exempt) {
+        if (me.correct) {
+          box.innerHTML = rankImgTag(me.rankIndex, me.gender)
+            + '<div class="big">🎉 ' + esc(me.nickname) + ' さん 格付けキープ！</div><div class="sub2">正解は ' + esc(rv.correctLabel) + ' でした</div>';
+        } else {
+          kwPlaySe('wrong', false);
+          box.innerHTML = '<span class="kzFxDrop" style="display:inline-block">' + rankImgTag(me.rankIndex, me.gender) + '</span>'
+            + '<div class="big">' + esc(me.nickname) + ' さん ' + (me.answered ? '❌ 不正解…' : '❌ 未回答…') + '</div>'
+            + '<div class="sub2">' + esc(RANK_LABELS[me.rankIndex] || '') + ' に格下げ</div>';
+        }
+      } else {
+        box.innerHTML = '<div class="big">正解は ' + esc(rv.correctLabel) + '！</div>'
+          + '<div class="sub2">' + (me && me.exempt ? 'この問題は対象外でした' : '発表が終わったら下のカードで根拠も読めます') + '</div>';
+      }
+      box.className = 'kzFxResult on';
+    }, 3300);
+    kwFxLater(kwFxClear, 6300);
+  }
+  function kwFxTick(me) {
+    if (!state) return;
+    // 小ネタ: 参加ページと同じ受け方（表示後の変化だけ1回再生）
+    var il = state.interlude;
+    if (!kwFxBooted) {
+      kwFxBooted = true;
+      if (il && il.at) kwInterludeAt = il.at;
+    } else if (il && il.at && il.at !== kwInterludeAt) {
+      kwInterludeAt = il.at;
+      if (Date.now() - il.at < 60000 && il.name) {
+        kwFxClear();
+        kwInterludePlaying = true;
+        var v = el('kwFxVideo');
+        el('kwFxQ').textContent = '';
+        el('kwFxPanels').innerHTML = '';
+        el('kwFxResult').className = 'kzFxResult';
+        v.src = 'kakuzuke/interludes/' + il.name;
+        v.style.display = '';
+        el('kwFx').className = 'kzFx on';
+        var pr = v.play();
+        if (pr && pr.catch) pr.catch(function () { try { v.muted = true; v.play(); } catch (e) {} });
+        v.onended = function () { kwFxClear(); };
+      }
+    } else if (!il && kwInterludePlaying) {
+      kwFxClear();
+    }
+    // 発表演出: 2択の発表で、観戦中チャレンジャー視点で1回だけ
+    // （チャンネルを切り替えたら、その人の視点でもう一度流す）
+    var rv2 = state.reveal;
+    if (state.presentation !== false && (state.phase === 'reveal' || state.phase === 'finished') && rv2 && (rv2.choices || []).length === 2) {
+      var key = (state.sessionId || '') + ':' + rv2.qid + ':' + rv2.questionNo + ':' + (me ? me.playerId : '');
+      if (kwFxKey !== key) {
+        kwFxKey = key;
+        kwStartFx(rv2, me);
+      }
+    }
+  }
+  el('kwFx').addEventListener('click', function () { kwFxClear(); });
+})();
+</script>
+</body>
+</html>
