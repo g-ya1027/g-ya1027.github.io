@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<!-- game199（G-91）: 合言葉の入力をなくし、bot が Firebase の shareNow へ写した合言葉で自動接続する版。
+     元は share-pages-neutral/watch.html（合言葉の手入力版）。PiP 実装はそのまま。
+     接続先（PeerJS 接頭辞・DB URL）はスクリプト先頭の定数ブロックに集約してある。
+     本番納品はこのファイルがそのまま使える形（定数は本番値）。中立版（キット用）は
+     定数2つの差し替えだけで作れる。 -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>画面共有（視聴）</title>
+<style>
+  /* game199（単位5）: ポータル（game191）の柔らかい UI に合わせた配色・ボタン */
+  :root{ --bg:#e7ebf4; --card:#edf0f7; --ink:#3c4260; --sub:#8b91a9;
+    --sh-d:#c3cadc; --sh-l:#ffffff; --accent1:#6d7cff; --accent2:#9a6bff; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; padding: 14px; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", -apple-system, sans-serif; background: var(--bg); color: var(--ink); }
+  h1 { font-size: 20px; margin: 4px 0 12px; text-align: center; letter-spacing: .04em; }
+  .stage { position: relative; background: var(--card); border-radius: 22px; padding: 10px;
+    box-shadow: 7px 7px 14px var(--sh-d), -7px -7px 14px var(--sh-l); }
+  video { width: 100%; background: #101223; border-radius: 14px; display: block; }
+  #playBtn { position: absolute; inset: 10px; display: none; align-items: center; justify-content: center; background: rgba(16,18,35,.45); border: 0; border-radius: 14px; color: #fff; font-size: 20px; font-weight: 700; cursor: pointer; }
+  .note { color: var(--sub); font-size: 12px; text-align: center; margin-top: 5px; }
+  .steps { background: var(--card); border-radius: 18px; padding: 10px 14px; font-size: 12.5px; line-height: 1.7; color: #565d7d; margin-bottom: 12px;
+    box-shadow: 5px 5px 10px var(--sh-d), -5px -5px 10px var(--sh-l); }
+  .row { display: flex; gap: 8px; margin: 12px 0; }
+  button.act { flex: 1; white-space: nowrap; font-size: 15px; font-weight: 700; padding: 12px 6px; border: 0; border-radius: 999px; cursor: pointer; font-family: inherit;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2)); color: #fff; box-shadow: 0 5px 12px rgba(109,124,255,.4); }
+  button.act:active { transform: translateY(1px); box-shadow: 0 2px 6px rgba(109,124,255,.35); }
+  button.ghost { background: var(--card); color: var(--ink); box-shadow: 4px 4px 8px var(--sh-d), -4px -4px 8px var(--sh-l); }
+  #status { font-size: 14px; line-height: 1.7; background: var(--card); border-radius: 16px; padding: 10px 14px;
+    box-shadow: inset 4px 4px 8px var(--sh-d), inset -4px -4px 8px var(--sh-l); }
+  #stats { font-size: 13px; color: #5a63a8; line-height: 1.7; margin-top: 6px; text-align: center; }
+  .ok { color: #1d9e57; font-weight: 700; } .ng { color: #d43a31; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>📺 画面共有（視聴）</h1>
+
+<div class="steps">このページを開くだけでOKです（合言葉はいりません）。共有が始まると自動で映像が出ます。映像が出たら「浮かせる」をタップすると、Spoon アプリに戻っても映像が浮いたままコメントできます。<br>iPhoneは全画面にしてから PiP アイコンをタップしてください。</div>
+
+<div class="stage">
+  <video id="video" autoplay playsinline></video>
+  <button id="playBtn">▶ 再生する</button>
+</div>
+
+<div class="row">
+  <button class="act" id="btnPip">⛶ 浮かせる（PiP）</button>
+  <button class="act ghost" id="btnRetry">再接続</button>
+</div>
+<div id="pipNote" class="note" style="display:none"></div>
+
+<div id="status">いま画面共有は行われていません。始まると自動でつながります。</div>
+<div id="stats"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1/dist/peerjs.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  // ==== 接続先の定数（納品形態ごとにここだけ差し替える） ====
+  // 本番納品はこの値のまま使う（本番の送信ページ cast.html と対になる）。
+  // 中立版（キット用）は PEER_PREFIX を 'vcast-share-' に、DB_URL をキット側の
+  // RTDB URL に差し替えて作る。
+  var PEER_PREFIX = 'lila-vcast-';
+  var DB_URL = 'https://podcastse-default-rtdb.firebaseio.com';
+  // game199: bot が shareCode から写した「共有中の合言葉」の置き場所（shareNow）。
+  // ページからは読み取りだけ（ルールで .read: true / .write: false）。
+  var POLL_MS = 4000;
+  // 接続試行の見切り時間： 試行開始からこの時間を超えても映像が来なければ、
+  // 試行中の接続は壊さずに待つのをやめ、作り直して再試行する
+  var ATTEMPT_TIMEOUT_MS = 15000;
+  var $ = function (id) { return document.getElementById(id); };
+  var video = $('video');
+  var statusEl = $('status');
+  var statsEl = $('stats');
+  function setStatus(msg, cls) { statusEl.innerHTML = ''; var d = document.createElement('div'); if (cls) d.className = cls; d.textContent = msg; statusEl.appendChild(d); }
+
+  var peer = null;
+  var mediaConn = null;
+  var statsTimer = null;
+  var wantCode = '';       // つなぐべき合言葉（shareNow の最新値。?c= 指定時はそちらを優先）
+  var urlCodeFixed = false;
+  var activeCode = '';     // 接続中・接続試行中の合言葉
+  var connected = false;   // 映像を受け取り中か
+  var attemptStartedAt = 0; // 現在の接続試行を開始した時刻
+
+  function startStats() {
+    if (statsTimer) clearInterval(statsTimer);
+    statsTimer = setInterval(function () {
+      if (!mediaConn || !mediaConn.peerConnection) return;
+      mediaConn.peerConnection.getStats(null).then(function (stats) {
+        var jbDelay = null, jbCount = 0, rtt = null;
+        stats.forEach(function (r) {
+          if (r.type === 'inbound-rtp' && r.kind === 'video') {
+            if (typeof r.jitterBufferDelay === 'number' && r.jitterBufferEmittedCount) { jbDelay = r.jitterBufferDelay; jbCount = r.jitterBufferEmittedCount; }
+          }
+          if (r.type === 'candidate-pair' && r.state === 'succeeded' && typeof r.currentRoundTripTime === 'number') rtt = r.currentRoundTripTime;
+        });
+        var parts = [];
+        if (jbDelay !== null && jbCount > 0) parts.push('再生側の保持時間: 約' + (jbDelay / jbCount).toFixed(2) + '秒');
+        if (rtt !== null) parts.push('ネットワーク往復: 約' + Math.round(rtt * 1000) + 'ms');
+        statsEl.textContent = parts.join(' ／ ');
+      }).catch(function () {});
+    }, 2000);
+  }
+
+  function teardown() {
+    if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
+    mediaConn = null;
+    if (statsTimer) { clearInterval(statsTimer); statsTimer = null; }
+    statsEl.textContent = '';
+    // 共有終了後に最後のフレーム（静止画）と再生ボタンが残らないよう画面も消す
+    video.srcObject = null;
+    $('playBtn').style.display = 'none';
+    activeCode = '';
+    connected = false;
+  }
+
+  function showWaiting() {
+    setStatus('いま画面共有は行われていません。始まると自動でつながります。');
+  }
+
+  function watch(code) {
+    teardown();
+    activeCode = code;
+    attemptStartedAt = Date.now();
+    setStatus('接続しています…');
+    peer = new Peer();
+    peer.on('open', function () {
+      var conn = peer.connect(PEER_PREFIX + code, { reliable: true });
+      conn.on('open', function () { if (activeCode === code) setStatus('送信側につながりました。映像の到着を待っています…'); });
+      conn.on('error', function () { failToWaiting(code, '送信側へつなげませんでした。'); });
+    });
+    peer.on('call', function (call) {
+      mediaConn = call;
+      call.answer();
+      call.on('stream', function (remoteStream) {
+        video.srcObject = remoteStream;
+        connected = true;
+        setStatus('映像が届きました。', 'ok');
+        startStats();
+        var p = video.play();
+        if (p && p.catch) p.catch(function () { $('playBtn').style.display = 'flex'; });
+      });
+      call.on('close', function () { failToWaiting(code, '映像が止まりました。送信側で停止したか、接続が切れました。'); });
+      call.on('error', function () { failToWaiting(code, '映像の受け取りで問題が起きました。'); });
+    });
+    peer.on('error', function (err) {
+      if (err.type === 'peer-unavailable') failToWaiting(code, '送信側が見つかりませんでした。');
+      else failToWaiting(code, '接続で問題が起きました: ' + err.type);
+    });
+  }
+
+  // 相手が見つからない・切れたときは待機表示に戻し、ポーリングでの再試行に任せる。
+  // 既に別の合言葉で接続し直していたら、古い接続の失敗では壊さない
+  function failToWaiting(code, msg) {
+    if (activeCode !== code) return;
+    teardown();
+    if (wantCode) setStatus(msg + '共有が始まっていれば、自動でもう一度つなぎます。', 'ng');
+    else showWaiting();
+  }
+
+  // shareNow を見に行き、合言葉の変化に追随する（自動リトライの本体）
+  function pollShareNow() {
+    if (urlCodeFixed) { supervise(); return; }
+    fetch(DB_URL + '/shareNow.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+      var code = data && typeof data.code === 'string' ? data.code.trim().toUpperCase() : '';
+      wantCode = code;
+      supervise();
+    }).catch(function () { /* 取得失敗は次のポーリングで回復 */ });
+  }
+
+  function supervise() {
+    if (!wantCode) {
+      if (activeCode || connected) { teardown(); }
+      showWaiting();
+      return;
+    }
+    if (activeCode === wantCode) {
+      if (connected) return; // 視聴中はそのまま
+      // 接続試行中は絶対に壊さない（確立には4秒以上かかることがある）。
+      // 試行開始から ATTEMPT_TIMEOUT_MS を超えても映像が来なければ見切って作り直す
+      if (Date.now() - attemptStartedAt < ATTEMPT_TIMEOUT_MS) return;
+    }
+    watch(wantCode);
+  }
+
+  $('btnRetry').addEventListener('click', function () {
+    if (wantCode) watch(wantCode);
+    else pollShareNow();
+  });
+  $('playBtn').addEventListener('click', function () { video.play(); $('playBtn').style.display = 'none'; });
+
+  // ---- picture-in-picture ----
+  var pipBtn = $('btnPip');
+  var pipNote = $('pipNote');
+  function pipMsg(msg) { pipNote.textContent = msg; pipNote.style.display = msg ? 'block' : 'none'; }
+  var pipOk = (typeof video.requestPictureInPicture === 'function') ||
+    (typeof video.webkitSetPresentationMode === 'function') ||
+    (typeof video.webkitEnterFullscreen === 'function');
+  if (!pipOk) pipBtn.style.display = 'none';
+  pipBtn.addEventListener('click', function () {
+    pipMsg('');
+    if (document.pictureInPictureElement) { try { document.exitPictureInPicture(); } catch (e) {} return; }
+    if (typeof video.requestPictureInPicture === 'function') {
+      try {
+        var pr = video.requestPictureInPicture();
+        if (pr && pr.catch) pr.catch(function () { pipMsg('浮かせませんでした。映像が再生中か確認してください。'); });
+      } catch (e) { pipMsg('このブラウザでは浮かせません'); }
+      return;
+    }
+    if (typeof video.webkitSupportsPresentationMode === 'function' &&
+        video.webkitSupportsPresentationMode('picture-in-picture') &&
+        typeof video.webkitSetPresentationMode === 'function') {
+      try { video.webkitSetPresentationMode('picture-in-picture'); return; } catch (e) {}
+    }
+    if (typeof video.webkitEnterFullscreen === 'function') {
+      try {
+        video.webkitEnterFullscreen();
+        pipMsg('全画面にしました。再生画面の PiP アイコンを押すか、ホームに戻ると小さく浮きます。');
+        return;
+      } catch (e) {}
+    }
+    pipMsg('このブラウザでは浮かせません');
+  });
+
+  // ?c= は従来の手渡し経路（送信ページの QR 等）の互換として残す（入力欄は廃止）
+  var params = new URLSearchParams(location.search);
+  var c = params.get('c');
+  if (c) { wantCode = c.trim().toUpperCase(); urlCodeFixed = true; watch(wantCode); }
+  else { pollShareNow(); }
+  setInterval(pollShareNow, POLL_MS);
+})();
+</script>
+</body>
+</html>
