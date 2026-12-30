@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-pet-page v10 -->
+<!-- spoon-pet-page v11 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -81,7 +81,7 @@
 var qs = '';
 try { qs = String(location.search || '');} catch (e) {}
 if (!/[?&]debug=1(&|$)/.test(qs)) return;
-var PAGE_MARKER = "spoon-pet-page v10";
+var PAGE_MARKER = "spoon-pet-page v11";
 var state = { login: '未実施', lastNode: '', lastOk: null, lastTime: ''};
 function pad2(n) { return ('0' + n).slice(-2);}
 function nowText() { var d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());}
@@ -215,7 +215,9 @@ init();
   var WALK = [{"id":"kiyomizu","label":"清水坂コース（京都）","files":{"shiba":"pet/walk/kiyomizu-shiba.mp4","mike":"pet/walk/kiyomizu-mike.mp4","buncho":"pet/walk/kiyomizu-buncho.mp4"}},{"id":"aonosoko","label":"あおのそこコース（深海）","files":{"jellyfish":"pet/walk/aonosoko-jellyfish.mp4"}},{"id":"soraumi","label":"そらうみ諸島コース（空）","files":{"spirit":"pet/walk/soraumi-spirit.mp4"}},{"id":"yumeria","label":"ユメリア大陸コース","files":{"kodragon":"pet/walk/yumeria-kodragon.mp4"}}];
   var INTERVAL = 10 * 60 * 1000;
   var params = new URLSearchParams(location.search);
-  var token = params.get('t') || '';
+  // game200: 個人リンク（?t=）は撤去。token は名鑑ログイン／共通セッション
+  // 経由でのみ得る（URL からは読まない）
+  var token = '';
   // トライアル（体験）モード（game154）: ?trial=1 でトークン不要のサンドボックス。
   // 選択・名前付け・タイマーはすべてブラウザ内だけで完結し、sendOp（petOps への
   // 書き込み）・pet.json の取得・Firebase 購読は一切行わない（バトルの ?trial=1 と同方式）。
@@ -297,8 +299,8 @@ init();
       return '<div class="pick" style="cursor:default"><img src="' + stillFile(c.speciesId, 5) + '" alt=""><div class="cap">' + esc(c.label) + '<small>' + esc(c.speciesName) + '</small></div></div>';
     }).join('');
     main.innerHTML = '<div class="card"><p class="sub" style="margin-top:0">'
-      + (unknown ? 'このリンクではペットが見つかりませんでした。<br>' : '')
-      + 'ペットは、DJからもらった「個人リンク」から開くと会えます。<br>（名鑑ページの自分のリンクから、このページへ進んでください）</p>'
+      + (unknown ? 'ペットが見つかりませんでした。<br>' : '')
+      + 'ペットに会うには、名鑑でリスナー登録をして、名前と暗証番号でログインしてね。</p>'
       + '<div class="grid">' + cards + '</div></div>';
   }
 
@@ -769,9 +771,10 @@ init();
   // 名鑑（game175）で登録した名前＋4桁 PIN でログインでき、同一端末では共通
   // セッション（localStorage の spoonListener.session＝ログインハッシュ）を引き
   // 継いで自動で自分のペットになる。照合は名鑑と同じ regByHash の単一読みで、
-  // 得た token は従来の個人リンク（?t=）とまったく同じ経路に流す（ペットの内部
-  // キー＝トークンのハッシュ、petOps の token 指定は無変更）。URL トークンが
-  // あればそちらが優先（従来どおり）。トライアル（?trial=1）では一切出さない。
+  // 得た token はそのまま内部経路に流す（ペットの内部キー＝トークンのハッシュ、
+  // petOps の token 指定は無変更）。game200 で個人リンク（?t=）は撤去され、
+  // token を得る経路はこのログイン／セッションだけになった。
+  // トライアル（?trial=1）では一切出さない。
   var sessionHash177 = '';
   try { sessionHash177 = localStorage.getItem('spoonListener.session') || ''; } catch (e) {}
   var loginVia177 = false; // セッション／ログインフォーム経由で token を得たか
