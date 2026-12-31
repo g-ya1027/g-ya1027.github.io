@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-kakuzuke-page v3 -->
+<!-- spoon-kakuzuke-page v4 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -93,6 +93,22 @@
   button.snd{ width:100%; border:none; border-radius:999px; padding:11px 10px; font-size:14px; font-weight:900; cursor:pointer;
     background:var(--card); color:var(--ink); box-shadow:4px 4px 8px var(--sh-d), -4px -4px 8px var(--sh-l); font-family:inherit; margin-top:12px; }
   button.snd.on{ background:linear-gradient(135deg,#2fbf71,#57d992); color:#fff; box-shadow:none; }
+  /* 観戦モード（game202・G-93: 観戦ページを参加ページへ内蔵） */
+  .chanBar{ display:flex; gap:8px; overflow-x:auto; padding:4px 2px 8px; }
+  .chan{ flex:0 0 auto; border:none; border-radius:14px; padding:8px 12px; cursor:pointer; font-family:inherit; color:var(--ink);
+    background:var(--card); box-shadow:4px 4px 8px var(--sh-d), -4px -4px 8px var(--sh-l); text-align:left; max-width:180px; }
+  .chan.on{ outline:3px solid var(--accent1); }
+  .chan:active{ box-shadow:inset 3px 3px 6px var(--sh-d), inset -3px -3px 6px var(--sh-l); }
+  .chan .cnm{ display:block; font-weight:900; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .chan .crk{ display:block; font-size:11.5px; color:var(--sub); margin-top:2px; white-space:nowrap; }
+  .dot{ display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; background:#c6cbdd; }
+  .dot.ok{ background:#2fbf71; }
+  .dot.ex{ background:#e8b93e; }
+  .choice.gold{ outline:3px solid #f0a500; background:linear-gradient(135deg,#fff6cf,#ffe98a); }
+  .kwWho{ text-align:center; }
+  .kwWho img{ width:150px; height:150px; object-fit:cover; border-radius:20px; box-shadow:6px 6px 12px var(--sh-d), -6px -6px 12px var(--sh-l); }
+  .kwWho .rankName{ font-size:21px; font-weight:900; margin-top:10px; }
+  .kwWho .who{ font-size:13px; color:var(--sub); margin-top:2px; }
 </style>
 </head>
 <body>
@@ -152,6 +168,34 @@
   <div class="card" id="kzMembersCard" style="display:none">
     <h2>みんなの格付け</h2>
     <div id="kzMembers"></div>
+  </div>
+
+  <div class="card" id="kzWatchCard">
+    <h2>👀 観戦モード</h2>
+    <p class="note">参加していない人は、チャレンジャーが何を選んだかリアルタイムで見守れます（回答はできません）。公平のため、このセッションに参加している人は観戦モードに入れません。</p>
+    <button type="button" class="act" id="kwEnterBtn">観戦モードに入る</button>
+    <p class="msg" id="kwGateMsg"></p>
+    <div id="kwBody" style="display:none">
+      <div class="chanBar" id="kwChannels"></div>
+      <div class="kwWho">
+        <img id="kwWhoImg" alt="">
+        <div class="rankName" id="kwWhoRank"></div>
+        <div class="who" id="kwWhoName"></div>
+      </div>
+      <h2 id="kwQTitle" style="margin-top:14px">問題</h2>
+      <div class="qPrompt" id="kwQPrompt"></div>
+      <div id="kwChoices"></div>
+      <p class="msg" id="kwMsg"></p>
+      <div id="kwReveal" style="display:none">
+        <h2>正解発表</h2>
+        <div class="qPrompt" id="kwRPrompt"></div>
+        <div id="kwRChoices"></div>
+        <div class="result" id="kwRResult"></div>
+        <p class="why"><span id="kwRWhy"></span><br><span class="src" id="kwRSrc"></span></p>
+        <div id="kwRChanges"></div>
+      </div>
+      <button type="button" class="snd" id="kwExitBtn">観戦モードを出る</button>
+    </div>
   </div>
 
   <p class="note" style="text-align:center;margin-top:16px">格付けはこの配信の中だけの遊びです。答えは締め切りまで何度でも変えられます。</p>
@@ -244,6 +288,26 @@
     if (savedName) el('kzName').value = savedName;
     if (savedGender) pickGender(savedGender);
   } catch (e) {}
+  // ===== game202（G-93・案A）: 共通セッションの token を join に併送する =====
+  // 船室（ポータル）と同じログインで入っている人は、localStorage の
+  // spoonListener.session（ログインハッシュ）から regByHash を引いて token を
+  // 得て、join op に token フィールドとして添える。bot は token→userId に
+  // 解決して参加者と名鑑を結びつけ、finish 時に最終ランクを転記する。
+  // 未ログイン・解決できない場合は token を付けない（従来どおりの参加）。
+  var kzSessionToken = null; // null=未解決 / ''=なし / それ以外=token
+  function kzResolveSessionToken() {
+    if (kzSessionToken !== null) return Promise.resolve(kzSessionToken);
+    var hash = '';
+    try { hash = localStorage.getItem('spoonListener.session') || ''; } catch (e) {}
+    if (!hash || !DB_URL || !ROOM_ID) { kzSessionToken = ''; return Promise.resolve(''); }
+    return fetch(DB_URL.replace(/\/+$/, '') + '/rooms/' + encodeURIComponent(ROOM_ID) + '/regByHash/' + encodeURIComponent(hash) + '.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        kzSessionToken = data && data.token ? String(data.token) : '';
+        return kzSessionToken;
+      })
+      .catch(function () { kzSessionToken = ''; return ''; });
+  }
   el('kzJoinBtn').addEventListener('click', function () {
     var name = el('kzName').value.trim().slice(0, 30);
     var msg = el('kzJoinMsg');
@@ -254,8 +318,15 @@
       localStorage.setItem('spoonKakuzuke.name', name);
       localStorage.setItem('spoonKakuzuke.gender', gender);
     } catch (e) {}
-    pushOp({ kind: 'join', deviceKey: deviceKey, sessionId: state.sessionId, name: name, gender: gender, t: Date.now() });
-    msg.textContent = '参加しました！反映まで少し待ってね';
+    msg.textContent = '参加しています…';
+    kzResolveSessionToken().then(function (token) {
+      var op = { kind: 'join', deviceKey: deviceKey, sessionId: state.sessionId, name: name, gender: gender, t: Date.now() };
+      if (token) op.token = token;
+      pushOp(op);
+      msg.textContent = '参加しました！反映まで少し待ってね';
+      // 観戦モード中だったら参加に切り替える（観戦データの購読を止める）
+      if (typeof kwStopWatch === 'function') kwStopWatch();
+    });
   });
 
   function rankImgFile(rankIndex, g) {
@@ -567,6 +638,200 @@
     pushOp({ kind: 'answer', deviceKey: deviceKey, sessionId: state.sessionId, qid: state.question.qid, askId: state.question.askId, choice: choice, t: nowMs });
     render();
   });
+
+  // ===== 観戦モード（game202・G-93: G-89 の観戦を参加ページへ内蔵） =====
+  // 公平ルール: このセッションに参加している人は観戦モードに入れない。
+  // 入れないだけでなく、観戦ノード（kakuzukeWatch）の購読自体を始めない
+  // （参加中の端末に回答の中身が届かないようにする）。観戦モード中に参加
+  // したら購読を止めて観戦を抜ける。演出（kzFx）の複製は持たず、発表は
+  // 下の発表ブロックで表示する（演出つき観戦は従来の観戦ページにも残る）。
+  var kwActive = false;
+  var kwWatch = null;      // kakuzukeWatch（回答の中身）
+  var kwChannelId = '';    // 観戦中の playerId
+  var kwLastChoices = {};  // playerId -> 発表直前に見ていた choice
+  var kwShownAskId = '';
+  var kwShownRevealKey = '';
+  var kwRef = null;
+  var kwRestTimer = null;
+
+  function kwFindPlayer(pid) {
+    if (!state || !state.participants) return null;
+    for (var i = 0; i < state.participants.length; i++) {
+      if (state.participants[i].playerId === pid) return state.participants[i];
+    }
+    return null;
+  }
+  function kwWatchFresh() {
+    if (!kwWatch || !state) return false;
+    if (kwWatch.sessionId !== state.sessionId) return false;
+    var q = state.question;
+    if (!q || kwWatch.askId !== q.askId) return false;
+    return true;
+  }
+  function kwWatchChoice(pid) {
+    if (!kwWatch || !kwWatch.players || !kwWatchFresh()) return null;
+    var w = kwWatch.players[pid];
+    if (w && typeof w.choice === 'number') return w.choice;
+    return null;
+  }
+  function kwChoiceHtml(c, idx, mode, correctIndex, picked) {
+    var cls = 'choice';
+    if (mode === 'ask' && picked === idx) cls += ' gold';
+    if (mode === 'reveal') {
+      if (idx === correctIndex) cls += ' correct';
+      else if (picked === idx) cls += ' wrong';
+    }
+    var media = '';
+    if (c.mediaUrl) {
+      if (/\.(mp3|wav|m4a|ogg)$/i.test(c.mediaUrl)) {
+        media = '<audio controls preload="metadata" src="' + esc(c.mediaUrl) + '"></audio>';
+      } else {
+        media = '<img src="' + esc(c.mediaUrl) + '" alt="">';
+      }
+    }
+    return '<div class="choiceWrap">' + media
+      + '<div class="' + cls + '" data-kwchoice="' + idx + '">'
+      + '<span class="lab">' + esc(c.label) + '</span><span>' + esc(c.text || '') + '</span></div></div>';
+  }
+  function kwRenderChannels(ps) {
+    var host = el('kwChannels');
+    if (!ps.length) { host.innerHTML = '<span class="note">まだ参加者がいません</span>'; return; }
+    host.innerHTML = ps.map(function (p) {
+      var dot = 'dot';
+      var st = '';
+      if (state.phase === 'asking') {
+        if (p.exempt) { dot += ' ex'; st = '対象外'; }
+        else if (p.answered) { dot += ' ok'; st = '回答済み'; }
+        else st = '考え中';
+      } else if ((state.phase === 'reveal' || state.phase === 'finished') && state.reveal) {
+        if (p.exempt) { dot += ' ex'; st = '対象外'; }
+        else if (p.correct) { dot += ' ok'; st = '⭕正解'; }
+        else st = p.answered ? '❌不正解' : '未回答';
+      }
+      return '<button type="button" class="chan' + (p.playerId === kwChannelId ? ' on' : '') + '" data-chan="' + esc(p.playerId) + '">'
+        + '<span class="cnm"><span class="' + dot + '"></span>' + esc(p.nickname) + '</span>'
+        + '<span class="crk">' + esc((RANK_EMOJI[p.rankIndex] || '') + ' ' + (RANK_LABELS[p.rankIndex] || '')) + (st ? ' ・ ' + st : '') + '</span></button>';
+    }).join('');
+  }
+  el('kwChannels').addEventListener('click', function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('[data-chan]') : null;
+    if (!btn) return;
+    kwChannelId = btn.getAttribute('data-chan');
+    kwRenderWatch();
+  });
+  function kwRenderWatch() {
+    if (!kwActive || !state) return;
+    // 参加が確定していたら観戦は続けられない（購読も止める）
+    if (findMe()) { kwStopWatch(); el('kwGateMsg').textContent = '参加したので観戦モードを終了しました'; return; }
+    var ps = state.participants || [];
+    if (!kwChannelId || !kwFindPlayer(kwChannelId)) kwChannelId = ps.length ? ps[0].playerId : '';
+    var q = state.question;
+    if (state.phase === 'asking' && q && kwShownAskId !== q.askId) {
+      kwShownAskId = q.askId;
+      kwLastChoices = {};
+    }
+    if (state.phase === 'asking' && kwWatch && kwWatch.players && kwWatchFresh()) {
+      for (var pid in kwWatch.players) {
+        var wp = kwWatch.players[pid];
+        if (wp && typeof wp.choice === 'number') kwLastChoices[pid] = wp.choice;
+      }
+    }
+    kwRenderChannels(ps);
+    var me = kwFindPlayer(kwChannelId);
+    if (me) {
+      el('kwWhoImg').src = 'kakuzuke/ranks/' + rankImgFile(me.rankIndex, me.gender);
+      el('kwWhoImg').onerror = function () { this.style.display = 'none'; };
+      el('kwWhoRank').textContent = (RANK_EMOJI[me.rankIndex] || '') + ' ' + (RANK_LABELS[me.rankIndex] || '');
+      el('kwWhoName').textContent = me.nickname + ' さんを観戦中';
+    }
+    if (me && state.phase === 'asking' && q) {
+      el('kwQTitle').style.display = '';
+      el('kwQTitle').textContent = '第' + state.questionNo + '問';
+      el('kwQPrompt').textContent = q.prompt;
+      var pick = kwWatchChoice(kwChannelId);
+      if (el('kwChoices').getAttribute('data-ask') !== q.askId) {
+        el('kwChoices').setAttribute('data-ask', q.askId);
+        el('kwChoices').innerHTML = q.choices.map(function (c, i) { return kwChoiceHtml(c, i, 'ask', -1, pick); }).join('');
+      } else {
+        var divs = el('kwChoices').querySelectorAll('[data-kwchoice]');
+        for (var di = 0; di < divs.length; di++) {
+          if (Number(divs[di].getAttribute('data-kwchoice')) === pick) divs[di].classList.add('gold');
+          else divs[di].classList.remove('gold');
+        }
+      }
+      el('kwMsg').textContent = me.exempt ? 'この問題の途中から参加したので、この問題は対象外です'
+        : (pick != null ? me.nickname + ' さんは ' + (q.choices[pick] ? q.choices[pick].label : '') + ' と回答済み' : me.nickname + ' さんは考え中…');
+    } else if (me) {
+      el('kwQTitle').style.display = 'none';
+      el('kwQPrompt').textContent = '';
+      el('kwChoices').innerHTML = '';
+      el('kwChoices').removeAttribute('data-ask');
+      el('kwMsg').textContent = state.phase === 'live' ? '次の問題を待っています' : '';
+    }
+    var rv = state.reveal;
+    if (me && (state.phase === 'reveal' || state.phase === 'finished') && rv) {
+      el('kwReveal').style.display = '';
+      el('kwRPrompt').textContent = '第' + rv.questionNo + '問：' + rv.prompt;
+      var rKey = (state.sessionId || '') + ':' + rv.qid + ':' + rv.questionNo + ':' + kwChannelId;
+      if (kwShownRevealKey !== rKey) {
+        kwShownRevealKey = rKey;
+        var myPick = (kwChannelId in kwLastChoices) ? kwLastChoices[kwChannelId] : null;
+        el('kwRChoices').innerHTML = rv.choices.map(function (c, i) { return kwChoiceHtml(c, i, 'reveal', rv.correctIndex, myPick); }).join('');
+      }
+      var res = '';
+      if (me.exempt) res = 'この問題は対象外でした';
+      else if (me.correct) res = '⭕ 正解！格付けキープ';
+      else res = '❌ ' + (me.answered ? '不正解…' : '未回答…') + ' 1段格下げ';
+      el('kwRResult').textContent = me.nickname + ' さんは ' + res;
+      el('kwRWhy').textContent = '正解は ' + rv.correctLabel + '。' + (rv.rationale || '');
+      el('kwRSrc').textContent = rv.source ? '出典: ' + rv.source : '';
+      var ch = (rv.changes || []).filter(function (c) { return c.to > c.from; });
+      el('kwRChanges').innerHTML = ch.length
+        ? '<p class="note">今回下がった人: ' + ch.map(function (c) { return esc(c.nickname) + ' さん → ' + esc(RANK_LABELS[c.to] || ''); }).join('、') + '</p>'
+        : '<p class="note">今回の格下げはありませんでした</p>';
+    } else {
+      el('kwReveal').style.display = 'none';
+    }
+  }
+  function kwStartWatch() {
+    if (kwActive) return;
+    if (findMe()) { el('kwGateMsg').textContent = 'このセッションに参加している人は観戦できません（公平のため）'; return; }
+    if (!state || !state.sessionId) { el('kwGateMsg').textContent = 'まだ開催されていません'; return; }
+    kwActive = true;
+    el('kwGateMsg').textContent = '';
+    el('kwEnterBtn').style.display = 'none';
+    el('kwBody').style.display = '';
+    if (db) {
+      kwRef = db.ref('rooms/' + ROOM_ID + '/kakuzukeWatch');
+      kwRef.on('value', function (snap) { kwWatch = snap.val(); kwRenderWatch(); }, function () {});
+    } else if (DB_URL) {
+      var url = DB_URL.replace(/\/+$/, '') + '/rooms/' + encodeURIComponent(ROOM_ID) + '/kakuzukeWatch.json';
+      var tick = function () {
+        if (!kwActive) return;
+        fetch(url).then(function (r) { return r.json(); }).then(function (j) { kwWatch = j; kwRenderWatch(); }).catch(function () {});
+      };
+      tick();
+      kwRestTimer = setInterval(tick, 3000);
+    }
+    kwRenderWatch();
+  }
+  function kwStopWatch() {
+    if (!kwActive) return;
+    kwActive = false;
+    kwWatch = null;
+    if (kwRef) { try { kwRef.off(); } catch (e) {} kwRef = null; }
+    if (kwRestTimer) { clearInterval(kwRestTimer); kwRestTimer = null; }
+    el('kwEnterBtn').style.display = '';
+    el('kwBody').style.display = 'none';
+  }
+  el('kwEnterBtn').addEventListener('click', kwStartWatch);
+  el('kwExitBtn').addEventListener('click', kwStopWatch);
+  // 進行状態の再描画に合わせて観戦側も追随させる（元の render を包む）
+  var kwBaseRender = render;
+  render = function () {
+    kwBaseRender();
+    if (kwActive) kwRenderWatch();
+  };
 })();
 </script>
 </body>
