@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T10:45:23.700Z",
+  "updatedAt": "2026-12-31T10:46:26.747Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -472,7 +472,7 @@
       },
       "hp": {
         "stored": 100,
-        "updatedAt": "2026-12-31T10:33:16.845Z"
+        "updatedAt": "2026-12-31T10:45:47.207Z"
       },
       "bp": 8,
       "unspentAlloc": 0,
@@ -579,14 +579,14 @@
         ]
       },
       "signals": {
-        "heartsLeft": 10,
+        "heartsLeft": 9,
         "spoonsLeft": 0,
         "commentsLeft": 20,
         "visitsLeft": 3,
         "stayLeftSec": 1529
       },
       "signalsTotal": {
-        "hearts": 60,
+        "hearts": 61,
         "spoons": 12,
         "comments": 220,
         "visits": 10,
@@ -600,13 +600,12 @@
       },
       "chosen": "a",
       "lastAction": {
-        "requestId": "rmybftphxi5s4",
-        "ok": true,
-        "reason": null,
-        "battleId": null,
-        "state": "queued",
+        "requestId": "pvp-queue",
         "kind": "pvp_queue",
-        "at": "2026-12-31T10:45:17.179Z"
+        "ok": true,
+        "state": "npc_fallback",
+        "battleId": "bt_dbd43813c9cd0f5a",
+        "at": "2026-12-31T10:45:47.209Z"
       }
     },
     {
