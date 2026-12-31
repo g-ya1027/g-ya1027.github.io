@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T10:44:20.872Z",
+  "updatedAt": "2026-12-31T10:45:23.700Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -226,14 +226,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 15,
         "visitsLeft": 2,
-        "stayLeftSec": 354
+        "stayLeftSec": 232
       },
       "signalsTotal": {
         "hearts": 19,
         "spoons": 0,
         "comments": 105,
         "visits": 14,
-        "stayMin": 305
+        "stayMin": 308
       },
       "img": "chars/Lnrdo_b3TeGyRY8fNTyEhA-b.png",
       "pair": {
@@ -463,7 +463,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0.3333333333333333
       },
-      "exp": 70,
+      "exp": 79,
       "expNext": 100,
       "params": {
         "atk": 13,
@@ -529,8 +529,26 @@
         "week": 3
       },
       "training": {
-        "usedToday": 1,
+        "usedToday": 3,
         "results": [
+          {
+            "requestId": "tr_1798713906931_655064",
+            "day": "2026-12-31",
+            "outcome": "win",
+            "valid": true,
+            "exp": 9,
+            "turns": 19,
+            "settledAt": "2026-12-31T10:45:06.352Z"
+          },
+          {
+            "requestId": "tr_1798713876209_685739",
+            "day": "2026-12-31",
+            "outcome": "lose",
+            "valid": true,
+            "exp": 0,
+            "turns": 15,
+            "settledAt": "2026-12-31T10:44:35.746Z"
+          },
           {
             "requestId": "tr_1798713853079_7582",
             "day": "2026-12-31",
@@ -557,24 +575,6 @@
             "exp": 0,
             "turns": 13,
             "settledAt": "2026-12-27T03:54:34.308Z"
-          },
-          {
-            "requestId": "tr_1798264980832_551712",
-            "day": "2026-12-26",
-            "outcome": "win",
-            "valid": true,
-            "exp": 11,
-            "turns": 20,
-            "settledAt": "2026-12-27T03:54:34.279Z"
-          },
-          {
-            "requestId": "tr_1796558139327_337117",
-            "day": "2026-12-06",
-            "outcome": "lose",
-            "valid": true,
-            "exp": 0,
-            "turns": 17,
-            "settledAt": "2026-12-06T11:55:41.216Z"
           }
         ]
       },
@@ -583,14 +583,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 20,
         "visitsLeft": 3,
-        "stayLeftSec": 1651
+        "stayLeftSec": 1529
       },
       "signalsTotal": {
         "hearts": 60,
         "spoons": 12,
         "comments": 220,
         "visits": 10,
-        "stayMin": 332
+        "stayMin": 334
       },
       "img": "chars/-WeTXIQQZKnw7bOqcJfAhg-a.png",
       "pair": {
@@ -600,11 +600,13 @@
       },
       "chosen": "a",
       "lastAction": {
-        "requestId": "tr_1798713853079_7582",
-        "kind": "training_log",
+        "requestId": "rmybftphxi5s4",
         "ok": true,
-        "exp": 9,
-        "at": "2026-12-31T10:44:12.326Z"
+        "reason": null,
+        "battleId": null,
+        "state": "queued",
+        "kind": "pvp_queue",
+        "at": "2026-12-31T10:45:17.179Z"
       }
     },
     {
@@ -1725,7 +1727,7 @@
       "frame": "gold",
       "crown": true,
       "pvpWin": 0,
-      "exp": 70
+      "exp": 79
     },
     {
       "rank": 2,
