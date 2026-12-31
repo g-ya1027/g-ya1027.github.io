@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-radio-chars v15 -->
+<!-- spoon-radio-chars v16 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -89,7 +89,7 @@
 var qs = '';
 try { qs = String(location.search || '');} catch (e) {}
 if (!/[?&]debug=1(&|$)/.test(qs)) return;
-var PAGE_MARKER = "spoon-radio-chars v15";
+var PAGE_MARKER = "spoon-radio-chars v16";
 var state = { login: '未実施', lastNode: '', lastOk: null, lastTime: ''};
 function pad2(n) { return ('0' + n).slice(-2);}
 function nowText() { var d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());}
@@ -218,11 +218,12 @@ init();
 <script>
   var DB_URL = 'https://podcastse-default-rtdb.firebaseio.com';
   var ROOM_ID = '78f48ea742f74d19a3';
-  // game200: 個人リンク（?t=）は撤去。token はログイン／共通セッション
-  // 経由でのみ得る（URL からは読まない）。urlToken はログアウト時の
-  // 戻し先として残すが、常に空（＝未ログイン表示に戻る）。
-  var token = '';
-  var urlToken = token;
+  // game200: 個人リンク（?t=）は撤去。token（平文）はログイン／共通セッション
+  // 経由でのみ得て、ページの外（公開データ・属性値）には出さない。
+  // game202 再監査対応: 表示対象の指定は照合キー（matchKey = sha256
+  // 'spoon-chars-v1:' + token）で行う。viewKey が表示中の人の照合キー、
+  // myKey がログイン中セッション（自分の token）の照合キー。
+  var viewKey = '';
   var mainEl = document.getElementById('main');
   var subEl = document.getElementById('headSub');
   var people = [];
@@ -242,11 +243,20 @@ init();
   // 端末バインド（game75／game80で共通化）: この端末の「持ち主キー」。全カード共通の1個を持ち、
   // 最初に操作した端末のキーが bot に登録され、以後の選択・再抽選は同じキーを持つ端末からだけ受け付けられます。
   // game75 のカード別キー（spoonChars.ownerKey.<token>）が残っていれば、その値を共通キーとして引き継ぎます。
+  // game202 再監査対応: 引き継ぎは token の値に依存せず、この端末に残っている旧キー
+  // そのものを探して引き継ぐ（旧キーはこの端末で操作した本人のものだけが残るため、
+  // 接尾辞の token が分からなくても引き継ぎの意味は変わらない）。
   function ownerKey() {
     try {
       var k = localStorage.getItem('spoonChars.deviceKey');
       if (k) return k;
-      var legacy = localStorage.getItem('spoonChars.ownerKey.' + token);
+      var legacy = null;
+      try {
+        for (var li = 0; li < localStorage.length; li++) {
+          var lk = localStorage.key(li);
+          if (lk && lk.indexOf('spoonChars.ownerKey.') === 0) { legacy = localStorage.getItem(lk); if (legacy) break; }
+        }
+      } catch (e3) { legacy = null; }
       if (legacy) {
         try { localStorage.setItem('spoonChars.deviceKey', legacy); } catch (e2) {}
         return legacy;
@@ -260,7 +270,7 @@ init();
     } catch (e) { return ''; }
   }
   // ===== G-71（game175）: リスナー登録（名前＋PIN＋チャット貼り付けコード）とログイン =====
-  // 登録: このページが Firebase の regPending に保留登録（token・名前・ログインハッシュ・
+  // 登録: このページが Firebase の regPending に保留登録（照合キー・名前・ログインハッシュ・
   // 属性の希望）を置き、コマンドコード（!登録 123456）を発行する。本人がコードを配信
   // チャットに貼ると bot が本人確認して確定し、regByHash に「ログインハッシュ→token」を
   // 書く。ページは regByHash を見張って完了を検知する。
@@ -272,13 +282,13 @@ init();
   var sessionHash = '';
   var sessionToken = '';
   try { sessionHash = localStorage.getItem('spoonListener.session') || ''; } catch (e) {}
-  var regUi = { open: false, name: null, pin: '', attr: null, attrTouched: false, code: '', hash: '', deadline: 0, done: false, timer: null, forToken: '' };
-  // game200 再監査2 WARN1: regUi は「いま登録操作をしている本人の token」を
-  // forToken に持ち、表示対象が変わったら resetRegUi で初期化する（前の人の
+  var regUi = { open: false, name: null, pin: '', attr: null, attrTouched: false, code: '', hash: '', deadline: 0, done: false, timer: null, forKey: '' };
+  // game200 再監査2 WARN1: regUi は「いま登録操作をしている本人の照合キー」を
+  // forKey に持ち、表示対象が変わったら resetRegUi で初期化する（前の人の
   // コード・名前・PIN・完了表示が別人のページに漏れないように）
   function resetRegUi() {
     if (regUi.timer) { clearInterval(regUi.timer); regUi.timer = null; }
-    regUi = { open: false, name: null, pin: '', attr: null, attrTouched: false, code: '', hash: '', deadline: 0, done: false, timer: null, forToken: '' };
+    regUi = { open: false, name: null, pin: '', attr: null, attrTouched: false, code: '', hash: '', deadline: 0, done: false, timer: null, forKey: '' };
   }
   function sha256Hex(text) {
     if (!window.crypto || !crypto.subtle || !crypto.subtle.digest) return Promise.resolve('');
@@ -304,6 +314,13 @@ init();
       .then(function (r) { return r.ok ? r.json() : null; })
       .catch(function () { return null; });
   }
+  // 自分の照合キー（chars.json の matchKey と突き合わせるための値）。
+  // sessionToken を差し替えたら必ず refreshMyKey() を通してから描画する
+  var myKey = '';
+  function refreshMyKey() {
+    if (!sessionToken) { myKey = ''; return Promise.resolve(''); }
+    return sha256Hex('spoon-chars-v1:' + sessionToken).then(function (k) { myKey = k || ''; return myKey; });
+  }
   function saveSession(hash) {
     sessionHash = hash || '';
     try {
@@ -315,7 +332,7 @@ init();
   function renderRegBar() {
     var bar = document.getElementById('regBar');
     if (!bar) return;
-    var mode = (sessionToken && me && me.token === sessionToken) ? 'session' : 'login';
+    var mode = (sessionToken && me && myKey && me.matchKey === myKey) ? 'session' : 'login';
     if (mode === regBarMode && bar.innerHTML) return;
     regBarMode = mode;
     if (mode === 'session') {
@@ -349,9 +366,8 @@ init();
         if (data && data.token) {
           saveSession(hash);
           sessionToken = data.token;
-          token = data.token;
           noticeMsg = 'ログインしました♪';
-          load();
+          refreshMyKey().then(function () { viewKey = myKey; load(); });
         } else {
           var m2 = document.getElementById('loginMsg');
           if (m2) m2.textContent = '名前か暗証番号が違うか、まだ登録されていません';
@@ -362,7 +378,8 @@ init();
   function doLogout() {
     saveSession('');
     sessionToken = '';
-    token = urlToken;
+    myKey = '';
+    viewKey = '';
     noticeMsg = '';
     // game200 再監査2 WARN1: ログアウトでも登録まわりの途中状態は初期化する
     resetRegUi();
@@ -372,7 +389,7 @@ init();
   function regSectionHtml(p) {
     // game200 再監査2 WARN1: 登録まわりの状態は表示中の本人にだけ属する。
     // 対象が変わっていたら初期化してから、その人の分として引き直す
-    if (regUi.forToken !== p.token) { resetRegUi(); regUi.forToken = p.token; }
+    if (regUi.forKey !== p.matchKey) { resetRegUi(); regUi.forKey = p.matchKey; }
     var html = '<div class="lbl">📝 リスナー登録</div>';
     if (p.registered || regUi.done) {
       html += '<div class="msg">✅ 登録済みです。別の端末では、名前と暗証番号でログインできます。</div>';
@@ -420,7 +437,8 @@ init();
     regLoginHash(name, pin).then(function (hash) {
       if (!hash) { var m0 = document.getElementById('regMsg'); if (m0) m0.textContent = 'この端末では登録機能が使えませんでした'; return; }
       var code = String(Math.floor(100000 + Math.random() * 900000));
-      var payload = { token: token, name: String(name).slice(0, 60), loginHash: hash, t: Date.now() };
+      // 対象の指定は平文 token ではなく照合キー（bot がストア側で解決する）
+      var payload = { matchKey: viewKey, name: String(name).slice(0, 60), loginHash: hash, t: Date.now() };
       var chosen = regUi.attrTouched ? regUi.attr : null;
       if (me && me.attrInitial && !me.attrDecided && chosen && chosen !== me.attrInitial) payload.attr = chosen;
       fetch(DB_URL + '/rooms/' + encodeURIComponent(ROOM_ID) + '/regPending/' + code + '.json', {
@@ -463,7 +481,7 @@ init();
           sessionToken = data.token;
           noticeMsg = '登録できました♪';
           if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-          load();
+          refreshMyKey().then(function () { load(); });
         }
       });
     }, 3000);
@@ -748,17 +766,17 @@ init();
     // （ボタンへのフォーカスでは止めない: コード発行直後の表示切り替えを妨げないため）
     var ae = document.activeElement;
     if (regUi.open && !regUi.code && ae && mainEl.contains(ae) && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return;
-    if (token) {
+    if (viewKey) {
       me = null;
-      for (var i = 0; i < people.length; i++) if (people[i].token === token) me = people[i];
+      for (var i = 0; i < people.length; i++) if (people[i].matchKey === viewKey) me = people[i];
       if (me) { renderMe(); renderRegBar(); return; }
     } else {
       // game200 再監査2 WARN2: 一覧表示では me を放置せず、セッションの
       // 本人に引き直す（ログイン中に他人のページ→「一覧に戻る」と辿っても、
       // 上部バーの「ログイン中」表示がズレないように）
       me = null;
-      if (sessionToken) {
-        for (var j = 0; j < people.length; j++) if (people[j].token === sessionToken) me = people[j];
+      if (myKey) {
+        for (var j = 0; j < people.length; j++) if (people[j].matchKey === myKey) me = people[j];
       }
     }
     renderRoster();
@@ -769,7 +787,7 @@ init();
     var ready = people.filter(function (p) { return p.status === 'ready' && p.pair; });
     // game200 追加修正: キャラ準備中の人はギャラリーに載らないため、このままでは
     // 自分のページ（登録フォーム）にたどり着けない。ギャラリーの下に名前行の
-    // 区画を足し、完成カードと同じ流儀（ページ内状態で token をセット）で
+    // 区画を足し、完成カードと同じ流儀（ページ内状態で照合キーをセット）で
     // 自分のページを開けるようにする。ギャラリー自体は従来どおり ready のみ。
     var pending = people.filter(function (p) { return !(p.status === 'ready' && p.pair); });
     if (!ready.length && !pending.length) { mainEl.innerHTML = '<div class="card"><div class="pending">まだ公開されたキャラはいません。<br>ラジオネームが付くと、ここに載ります。</div></div>'; return; }
@@ -780,8 +798,8 @@ init();
       html += '<div class="grid">';
       ready.forEach(function (p) {
         var img = p.chosen === 'b' ? p.pair.b : p.pair.a;
-        html += '<div class="card" data-token="' + esc(p.token) + '"><img class="char" src="' + esc(img) + '" alt=""><div class="pname">' + esc(p.nickname) + '</div><div class="rname">『' + esc(p.radioName) + '』</div>';
-        if (p.chosen) html += '<button type="button" class="sub2" data-card="' + esc(p.token) + '">🪪 カード</button>';
+        html += '<div class="card" data-key="' + esc(p.matchKey) + '"><img class="char" src="' + esc(img) + '" alt=""><div class="pname">' + esc(p.nickname) + '</div><div class="rname">『' + esc(p.radioName) + '』</div>';
+        if (p.chosen) html += '<button type="button" class="sub2" data-card="' + esc(p.matchKey) + '">🪪 カード</button>';
         html += '</div>';
       });
       html += '</div>';
@@ -792,17 +810,18 @@ init();
       html += '<div class="card"' + (ready.length ? ' style="margin-top:14px"' : '') + '><div class="lbl" style="margin-top:0">🎨 キャラ準備中のみなさん</div>';
       html += '<div class="msg" style="text-align:left">タップすると自分のページが開きます。リスナー登録は自分のページからできます。</div>';
       pending.forEach(function (p) {
-        html += '<button type="button" class="sub2" data-pending-token="' + esc(p.token) + '">' + esc(p.nickname) + '『' + esc(p.radioName) + '』</button>';
+        html += '<button type="button" class="sub2" data-pending-key="' + esc(p.matchKey) + '">' + esc(p.nickname) + '『' + esc(p.radioName) + '』</button>';
       });
       html += '</div>';
     }
     mainEl.innerHTML = html;
-    var cards = mainEl.querySelectorAll('[data-token]');
+    var cards = mainEl.querySelectorAll('[data-key]');
     for (var i = 0; i < cards.length; i++) {
       cards[i].addEventListener('click', function () {
         // game200: 個人リンク（?t=）は撤去。カードのタップは URL を変えず、
-        // ページ内の状態だけでその人のページを開く（従来の遷移先と同じ表示）
-        token = this.getAttribute('data-token') || '';
+        // ページ内の状態だけでその人のページを開く（従来の遷移先と同じ表示）。
+        // 対象の指定は照合キー（平文 token は公開データに無い）
+        viewKey = this.getAttribute('data-key') || '';
         render();
       });
     }
@@ -811,15 +830,15 @@ init();
       cardBtns[j].addEventListener('click', function (ev) {
         ev.stopPropagation();
         var t = this.getAttribute('data-card');
-        for (var k = 0; k < people.length; k++) if (people[k].token === t) openProfileCard(people[k]);
+        for (var k = 0; k < people.length; k++) if (people[k].matchKey === t) openProfileCard(people[k]);
       });
     }
-    var pendingRows = mainEl.querySelectorAll('[data-pending-token]');
+    var pendingRows = mainEl.querySelectorAll('[data-pending-key]');
     for (var m = 0; m < pendingRows.length; m++) {
       pendingRows[m].addEventListener('click', function () {
         // game200 追加修正: 準備中の名前行も、完成カードと同じ流儀で
         // ページ内の状態だけで自分のページを開く
-        token = this.getAttribute('data-pending-token') || '';
+        viewKey = this.getAttribute('data-pending-key') || '';
         render();
       });
     }
@@ -892,7 +911,7 @@ init();
     if (backBtn200) {
       backBtn200.addEventListener('click', function () {
         // game200 監査修正: カードタップで開いたページから、手動リロードなしで
-        // 一覧へ戻れるようにする（URLは変えず、表示対象の token だけ外す。
+        // 一覧へ戻れるようにする（URLは変えず、表示対象の照合キーだけ外す。
         // ログイン中のセッションは保持されるので、自分のカードを開き直せる）
         // game200 追加修正: 戻る時に登録まわりの途中状態（regUi）を持ち越さない。
         // ただし登録コード発行中（regUi.code あり）は、コードと見張りタイマーを
@@ -903,7 +922,7 @@ init();
           resetRegUi();
         }
         regBarMode = '';
-        token = '';
+        viewKey = '';
         render();
       });
     }
@@ -923,7 +942,7 @@ init();
         var w = this.getAttribute('data-choose');
         msgEl.textContent = '送信中…';
         noticeMsg = '';
-        postOp({ kind: 'choose', token: token, choice: w, k: ownerKey() }).then(function (ok) {
+        postOp({ kind: 'choose', matchKey: viewKey, choice: w, k: ownerKey() }).then(function (ok) {
           msgEl.textContent = ok ? '送信しました♪ 反映まで少し待ってね（このページは自動で更新されます）' : '送信できませんでした（時間をおいてもう一度）';
           if (ok) {
             pendingOp = { kind: 'choose', want: w, deadline: Date.now() + 70000 };
@@ -941,7 +960,7 @@ init();
         var wish = (document.getElementById('wish') || {}).value || '';
         msgEl.textContent = '送信中…';
         noticeMsg = '';
-        postOp({ kind: 'reroll', token: token, wish: wish, k: ownerKey() }).then(function (ok) {
+        postOp({ kind: 'reroll', matchKey: viewKey, wish: wish, k: ownerKey() }).then(function (ok) {
           msgEl.textContent = ok ? '申請を送信しました♪ 新しい絵を楽しみに待っててね' : '送信できませんでした（時間をおいてもう一度）';
           if (ok) {
             pendingOp = { kind: 'reroll', deadline: Date.now() + 70000 };
@@ -996,13 +1015,14 @@ init();
   if (lbEl) lbEl.addEventListener('click', function (ev) { if (ev.target === lbEl) closeBigImage(); });
   // G-71: 保存済みセッション（ログインハッシュ）から自分の token を引いて
   // から読み込む（引けなければ通常の一覧表示）。game200 以降、token を得る
-  // 経路はこのセッションとログインフォームだけ
+  // 経路はこのセッションとログインフォームだけ。自分のページは照合キー
+  // （viewKey = myKey）で開く
   function startLoad() {
-    if (!urlToken && sessionHash) {
+    if (sessionHash) {
       fetchRegByHash(sessionHash).then(function (data) {
         if (data && data.token) {
           sessionToken = data.token;
-          token = data.token;
+          return refreshMyKey().then(function () { viewKey = myKey; load(); });
         }
         load();
       });
