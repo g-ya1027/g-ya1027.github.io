@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T10:37:01.267Z",
+  "updatedAt": "2026-12-31T10:38:46.166Z",
   "live": true,
   "people": {
     "a4a3d479ae7142a3a2bc8f18389ec12e05bcb0235a5a9ec37f4306c5e352352c": {
@@ -42,12 +42,12 @@
       "speciesId": "kodragon",
       "speciesName": "子ドラゴン",
       "name": "ティラミス",
-      "stage": 1,
-      "stageName": "たまご",
+      "stage": 2,
+      "stageName": "あかちゃん",
       "earnedStage": 2,
-      "evolutionReady": true,
+      "evolutionReady": false,
       "points": 1,
-      "nextStagePoints": 1,
+      "nextStagePoints": 30,
       "heartStartAt": 1798713418766,
       "nextRenameAt": null
     },
