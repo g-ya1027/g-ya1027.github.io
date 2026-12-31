@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T10:47:43.580Z",
+  "updatedAt": "2026-12-31T10:48:45.460Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -147,7 +147,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0.1111111111111111
       },
-      "exp": 25,
+      "exp": 26,
       "expNext": 30,
       "params": {
         "atk": 10,
@@ -222,18 +222,18 @@
         ]
       },
       "signals": {
-        "heartsLeft": 0,
+        "heartsLeft": 10,
         "spoonsLeft": 0,
-        "commentsLeft": 15,
+        "commentsLeft": 14,
         "visitsLeft": 2,
-        "stayLeftSec": 232
+        "stayLeftSec": 30
       },
       "signalsTotal": {
         "hearts": 20,
         "spoons": 0,
-        "comments": 105,
+        "comments": 106,
         "visits": 14,
-        "stayMin": 308
+        "stayMin": 311
       },
       "img": "chars/Lnrdo_b3TeGyRY8fNTyEhA-b.png",
       "pair": {
@@ -463,7 +463,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0.3333333333333333
       },
-      "exp": 79,
+      "exp": 80,
       "expNext": 100,
       "params": {
         "atk": 13,
@@ -581,16 +581,16 @@
       "signals": {
         "heartsLeft": 9,
         "spoonsLeft": 0,
-        "commentsLeft": 20,
+        "commentsLeft": 17,
         "visitsLeft": 3,
-        "stayLeftSec": 1529
+        "stayLeftSec": 1327
       },
       "signalsTotal": {
         "hearts": 71,
         "spoons": 12,
-        "comments": 220,
+        "comments": 223,
         "visits": 10,
-        "stayMin": 334
+        "stayMin": 337
       },
       "img": "chars/-WeTXIQQZKnw7bOqcJfAhg-a.png",
       "pair": {
@@ -600,12 +600,13 @@
       },
       "chosen": "a",
       "lastAction": {
-        "requestId": "pvp-queue",
-        "kind": "pvp_queue",
+        "requestId": "rmybfy1948nvy",
         "ok": true,
-        "state": "npc_fallback",
-        "battleId": "bt_dbd43813c9cd0f5a",
-        "at": "2026-12-31T10:45:47.209Z"
+        "reason": null,
+        "battleId": null,
+        "state": "queued",
+        "kind": "pvp_queue",
+        "at": "2026-12-31T10:48:39.158Z"
       }
     },
     {
@@ -1726,7 +1727,7 @@
       "frame": "gold",
       "crown": true,
       "pvpWin": 0,
-      "exp": 79
+      "exp": 80
     },
     {
       "rank": 2,
@@ -1739,7 +1740,7 @@
       "frame": "silver",
       "crown": false,
       "pvpWin": 0,
-      "exp": 25
+      "exp": 26
     },
     {
       "rank": 3,
