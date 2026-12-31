@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-portal-page v19 -->
+<!-- spoon-portal-page v20 -->
 <!-- spoon-portal-cabin v1 -->
 <!-- voice-letter-state: closed -->
 <!-- song-request-state: open -->
@@ -317,6 +317,29 @@
   .wantedBounty{ position:absolute; top:76.5%; left:5%; width:54%; text-align:center; color:var(--ink); }
   .wantedBounty .wbLabel{ display:block; font-size:12px; font-size:4.4cqw; letter-spacing:.34em; }
   .wantedBounty .wbVal{ display:block; font-family:var(--serif); font-weight:700; margin-top:2px; font-size:19px; font-size:6.8cqw; }
+  /* ===== DJ確認モード（game203） ===== */
+  /* 確認中バナー: 画面のいちばん上に固定し、船室・全画面ビューのどちらを
+     見ていても「確認中」であることと終わり方が分かるようにする。
+     バナーの分だけ、船室と全画面ビューの内側に上余白を足す（body.djOn） */
+  .djBanner{ position:fixed; top:0; left:0; right:0; z-index:70; display:flex; align-items:center; gap:10px;
+    padding:8px 12px; background:linear-gradient(180deg,#54381f,#6b4a2f); color:var(--cream);
+    font-size:12.5px; font-weight:700; line-height:1.5; box-shadow:0 4px 14px rgba(0,0,0,.45); }
+  .djBanner span{ flex:1; min-width:0; }
+  .djBanner button{ flex:0 0 auto; font-family:inherit; font-size:12px; font-weight:900; color:var(--ink); white-space:nowrap;
+    background:var(--paper); border:1.5px solid var(--gold); border-radius:999px; padding:6px 12px; cursor:pointer; }
+  .djBanner button:active{ transform:translateY(1px); }
+  body.djOn .cabin{ padding-top:48px; }
+  body.djOn .viewInner{ padding-top:62px; }
+  /* 人選びのボタンは副ボタンの見た目で縦に並べる */
+  .djPickBtn{ margin:0 0 8px; }
+  /* 確認中に押せないもの（リンク・設定タイルなど）は色を落として分かるようにする */
+  .railBtn.djOff, .item.djOff{ filter:grayscale(.6); opacity:.6; }
+  /* 押せない理由のトースト */
+  .djToast{ position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px); z-index:80;
+    background:rgba(20,14,8,.92); color:var(--cream); font-size:12.5px; font-weight:700; line-height:1.6;
+    padding:10px 16px; border-radius:999px; opacity:0; pointer-events:none; text-align:center; max-width:88vw;
+    transition:opacity .25s ease, transform .25s ease; }
+  .djToast.on{ opacity:1; transform:translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
@@ -353,8 +376,27 @@
       <a class="subBtn" href="battle.html?trial=1">バトル</a>
       <a class="subBtn" href="pet.html?trial=1">ペット</a>
     </div>
+    <div class="sep"></div>
+    <p class="secT">DJの方（確認用）</p>
+    <p class="secD">合言葉を入れると、登録リスナーの船室とプロフィールを「見るだけ」で確認できます。操作はできません。</p>
+    <button type="button" class="subBtn" id="pvDjOpen">DJ確認用</button>
+    <div id="pvDjPanel" hidden>
+      <input type="password" class="txtin" id="pvDjPass" placeholder="合言葉" autocomplete="off" style="margin-top:10px">
+      <button type="button" class="actBtn" id="pvDjEnter">確認モードに入る</button>
+      <div class="msg" id="pvDjMsg"></div>
+      <div id="pvDjPick" hidden>
+        <p class="secD">見る人を選んでください。</p>
+        <div id="pvDjPickList"></div>
+      </div>
+    </div>
   </div>
 </div>
+
+<div class="djBanner" id="pvDjBanner" hidden>
+  <span id="pvDjBannerText"></span>
+  <button type="button" id="pvDjExit">確認を終わる</button>
+</div>
+<div class="djToast" id="pvDjToast"></div>
 
 <div class="cabin" id="pvCabin" hidden>
   <div class="cabinBg" id="pvCabinBg"></div>
@@ -592,6 +634,207 @@ var PORTAL_LINES_B = ["俺氏、またアホなことしてる…","今日の俺
     });
   }
   el('pvLoginBtn').addEventListener('click', function () { bgmTryStart(); doLogin(); });
+
+  // ===== DJ確認モード（game203） =====
+  // ログイン画面の「DJ確認用」から、合言葉を知る DJ だけが登録リスナーの
+  // 船室・プロフィールを「見る専用」で確認できる。合言葉そのものは送らず、
+  // PBKDF2 でストレッチした検証値だけを書き込み専用ノード djViewOps へ送る
+  // （bot 側の条件と一致させる: ソルトは 'spoon-djview-v1:' + 部屋ID、120000回）。
+  // 認証が通ったセッションに対してだけ、bot がその人の個別データを
+  // その場限りの置き場 djView/<セッションID> へ書くので、ページはそれを
+  // 読んで表示する。確認モードの状態は端末のログイン状態
+  // （localStorage の spoonListener.session）には一切残さない。
+  var djMode = false;
+  var djSessionId = '';
+  var djPerson = null;
+  var djPollTimer = null;
+  // リクエスト世代（連番）: 人選びを連続タップしたり入り直したりしたら
+  // 世代を進め、古い世代の非同期応答はタイマーを作らず結果も使わない
+  // （タイマーの並走と、別人のデータの誤表示を防ぐ）
+  var djReqGen = 0;
+  function djStopPoll() {
+    if (djPollTimer) { clearInterval(djPollTimer); djPollTimer = null; }
+  }
+  var djToastTimer = null;
+  function djOffNote() {
+    var t = el('pvDjToast');
+    if (!t) return;
+    t.textContent = 'DJ確認中は操作できません（見るだけです）';
+    t.classList.add('on');
+    if (djToastTimer) clearTimeout(djToastTimer);
+    djToastTimer = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+  function djComputeVerifier(pass) {
+    if (!window.crypto || !crypto.subtle || !crypto.subtle.importKey) return Promise.resolve('');
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(String(pass || '')), 'PBKDF2', false, ['deriveBits'])
+      .then(function (key) {
+        return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode('spoon-djview-v1:' + ROOM_ID), iterations: 120000, hash: 'SHA-256' }, key, 256);
+      })
+      .then(function (bits) {
+        var arr = new Uint8Array(bits);
+        var out = '';
+        for (var i = 0; i < arr.length; i++) out += ('0' + arr[i].toString(16)).slice(-2);
+        return out;
+      })
+      .catch(function () { return ''; });
+  }
+  function djRandomHex(n) {
+    var arr = new Uint8Array(n);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
+    else for (var i = 0; i < n; i++) arr[i] = Math.floor(Math.random() * 256);
+    var out = '';
+    for (var i = 0; i < n; i++) out += ('0' + arr[i].toString(16)).slice(-2);
+    return out;
+  }
+  function djSendOp(op) {
+    if (!DB_URL || !ROOM_ID) return Promise.resolve(false);
+    var key = String(Date.now()) + '-' + djRandomHex(6);
+    return fetch(DB_URL.replace(/\/+$/, '') + '/rooms/' + encodeURIComponent(ROOM_ID) + '/djViewOps/' + key + '.json', {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(op)
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+  function djEnter() {
+    // 入り直しのときは、前回のポーリングと進行中のリクエストを先に無効化する。
+    // 世代を捕捉し、非同期の鎖の各段で照合する（連打で古い鎖が後から
+    // 完了しても、セッション ID や表示を上書きしないため）
+    djStopPoll();
+    var gen = ++djReqGen;
+    var pass = (el('pvDjPass') || {}).value || '';
+    var msg = el('pvDjMsg');
+    if (!pass) { msg.textContent = '合言葉を入れてね'; return; }
+    if (!DB_URL || !ROOM_ID) { msg.textContent = '接続先が未設定です（DJ側の設定待ち）'; return; }
+    msg.textContent = '確認中…';
+    djComputeVerifier(pass).then(function (verifier) {
+      if (gen !== djReqGen) return; // 新しい入り直しが始まっていたら、この鎖は進めない
+      if (!verifier) { msg.textContent = 'この端末では確認機能が使えませんでした'; return; }
+      djSessionId = djRandomHex(32);
+      djSendOp({ kind: 'auth', sessionId: djSessionId, verifier: verifier, t: Date.now() }).then(function (sent) {
+        if (gen !== djReqGen) return;
+        if (!sent) { msg.textContent = '送れませんでした。少し待ってからもう一度どうぞ'; return; }
+        // 人選びの一覧は公開名簿（chars.json）から作る（bot は介さない）
+        fetch('chars.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (gen !== djReqGen) return;
+            var people = data && data.people ? data.people : [];
+            if (!people.length) { msg.textContent = '登録リスナーがまだいません'; return; }
+            msg.textContent = '';
+            renderDjPicker(people);
+          })
+          .catch(function () {
+            if (gen !== djReqGen) return;
+            msg.textContent = '名簿を読み込めませんでした';
+          });
+      });
+    });
+  }
+  function renderDjPicker(people) {
+    var list = el('pvDjPickList');
+    var h = '';
+    for (var i = 0; i < people.length; i++) {
+      var p = people[i];
+      var label = p.nickname || '（名前なし）';
+      if (p.radioName) label += '（' + p.radioName + '）';
+      h += '<button type="button" class="subBtn djPickBtn" data-djpick="' + i + '">' + esc(label) + '</button>';
+    }
+    list.innerHTML = h;
+    el('pvDjPick').hidden = false;
+    var btns = list.querySelectorAll('[data-djpick]');
+    for (var b = 0; b < btns.length; b++) {
+      btns[b].addEventListener('click', function () {
+        var person = people[Number(this.getAttribute('data-djpick'))];
+        if (person) djViewPerson(person);
+      });
+    }
+  }
+  function djViewPerson(person) {
+    var msg = el('pvDjMsg');
+    // 世代を進めてから始める: 連続タップで前のリクエストの応答が後から
+    // 届いても、古い世代はタイマーを作らず結果も使わない（並走防止）
+    var gen = ++djReqGen;
+    var sid = djSessionId;
+    // 対象を連続で選んでも前のポーリングが残らないよう、先に止めてから始める
+    djStopPoll();
+    msg.textContent = 'その人の船室を読み込んでいます…';
+    djPerson = person;
+    djSendOp({ kind: 'view', sessionId: sid, matchKey: person.matchKey, t: Date.now() }).then(function () {
+      if (gen !== djReqGen) return; // 新しいリクエストに移っていたら何もしない
+      var tries = 0;
+      djPollTimer = setInterval(function () {
+        if (gen !== djReqGen) { djStopPoll(); return; }
+        tries++;
+        fetch(DB_URL.replace(/\/+$/, '') + '/rooms/' + encodeURIComponent(ROOM_ID) + '/djView/' + encodeURIComponent(sid) + '.json')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (gen !== djReqGen) return; // 取得中に選び直されていたら表示しない
+            // 応答に付いた対象者のキーと、いま選んでいる人が一致するとき
+            // だけ表示する（置き場の使い回しで前任者のデータが残って
+            // いても、別人の画面には出さない）
+            if (data && typeof data === 'object' && data.matchKey === person.matchKey) {
+              djStopPoll();
+              startDjView(person, data);
+            } else if (tries >= 14) {
+              djStopPoll();
+              msg.textContent = '確認データを取得できませんでした（合言葉が違うか、bot が応答していません）';
+            }
+          })
+          .catch(function () {
+            if (gen !== djReqGen) return; // 旧世代の通信エラーで、新しい世代のポーリングや表示を壊さない
+            if (tries >= 14) {
+              djStopPoll();
+              msg.textContent = '確認データを取得できませんでした（合言葉が違うか、bot が応答していません）';
+            }
+          });
+      }, 700);
+    });
+  }
+  function startDjView(person, data) {
+    djMode = true;
+    me = person;
+    myPrivate = data;
+    el('pvDjBannerText').textContent = '👀 DJ確認中：' + (person.nickname || person.radioName || 'リスナー') + 'さんとして表示しています（操作できません）';
+    el('pvDjBanner').hidden = false;
+    document.body.classList.add('djOn');
+    showCabin();
+  }
+  function exitDjView() {
+    djStopPoll();
+    djReqGen++; // 進行中のリクエストがあっても、終了後に表示へ割り込まないように
+    if (djSessionId) djSendOp({ kind: 'end', sessionId: djSessionId, t: Date.now() });
+    djMode = false;
+    djSessionId = '';
+    djPerson = null;
+    me = null;
+    myPrivate = null;
+    el('pvDjBanner').hidden = true;
+    document.body.classList.remove('djOn');
+    closeSheet();
+    closeView();
+    el('pvCabin').hidden = true;
+    var sp = el('pvSplash');
+    sp.hidden = false;
+    sp.classList.remove('out');
+    sp.classList.add('done');
+    var v = el('pvSplashVideo');
+    if (v) {
+      try {
+        if (v.duration) v.currentTime = Math.max(0, v.duration - 0.05);
+        v.pause();
+      } catch (e) {}
+    }
+    el('pvLogin').hidden = false;
+    var passIn = el('pvDjPass');
+    if (passIn) passIn.value = '';
+    el('pvDjPick').hidden = true;
+    el('pvDjMsg').textContent = '';
+  }
+  el('pvDjOpen').addEventListener('click', function () {
+    var p = el('pvDjPanel');
+    p.hidden = !p.hidden;
+    if (!p.hidden) { var inp = el('pvDjPass'); if (inp) inp.focus(); }
+  });
+  el('pvDjEnter').addEventListener('click', function () { bgmTryStart(); djEnter(); });
+  el('pvDjExit').addEventListener('click', exitDjView);
   // ログアウトは上段ボタンから廃止し、設定シートの中から呼ぶ（doLogout に集約）
   function doLogout() {
     saveSession('');
@@ -734,17 +977,25 @@ var PORTAL_LINES_B = ["俺氏、またアホなことしてる…","今日の俺
       if (c.direct) {
         var f = featureByKey(c.keys[0]);
         if (f && !f.closed) {
-          h += '<a class="railBtn" href="' + esc(f.href) + '"><span class="ri">' + railIcon(c.id) + '</span><span class="rl">' + esc(c.label) + '</span></a>';
+          // DJ確認中は他ページへのリンクを張らず、押せない見た目のボタンにする
+          if (djMode) {
+            h += '<button type="button" class="railBtn djOff" data-djoff="1"><span class="ri">' + railIcon(c.id) + '</span><span class="rl">' + esc(c.label) + '</span></button>';
+          } else {
+            h += '<a class="railBtn" href="' + esc(f.href) + '"><span class="ri">' + railIcon(c.id) + '</span><span class="rl">' + esc(c.label) + '</span></a>';
+          }
           continue;
         }
       }
       h += '<button type="button" class="railBtn" data-cat="' + esc(c.id) + '"><span class="ri">' + railIcon(c.id) + '</span><span class="rl">' + esc(c.label) + '</span></button>';
     }
     // 設定タイルはカテゴリではなく、レールのいちばん下に常設する（道具シートには入れない）
-    h += '<button type="button" class="railBtn toBottom" data-cat="settings"><span class="ri">' + railIcon('settings') + '</span><span class="rl">設定</span></button>';
+    // DJ確認中は設定（ログアウト含む）も押せない見た目にする
+    h += '<button type="button" class="railBtn toBottom' + (djMode ? ' djOff' : '') + '" data-cat="settings"' + (djMode ? ' data-djoff="1"' : '') + '><span class="ri">' + railIcon('settings') + '</span><span class="rl">設定</span></button>';
     el('pvRail').innerHTML = h;
   }
   el('pvRail').addEventListener('click', function (ev) {
+    var off = ev.target && ev.target.closest ? ev.target.closest('[data-djoff]') : null;
+    if (off) { djOffNote(); return; }
     var btn = ev.target && ev.target.closest ? ev.target.closest('[data-cat]') : null;
     if (!btn) return;
     var catId = btn.getAttribute('data-cat');
@@ -769,6 +1020,7 @@ var PORTAL_LINES_B = ["俺氏、またアホなことしてる…","今日の俺
     if (vbg) vbg.style.filter = v;
   }
   function openSettings() {
+    if (djMode) { djOffNote(); return; } // DJ確認中は設定（ログアウト含む）を開かない
     el('pvSheetTitle').textContent = '⚙️ 設定';
     el('pvSheetSub').textContent = '音量と明るさはこの端末に保存されます';
     el('pvSheetItems').innerHTML =
@@ -964,6 +1216,10 @@ var PORTAL_LINES_B = ["俺氏、またアホなことしてる…","今日の俺
       if (f.closed) {
         h += '<div class="item closed"><span class="ii">' + esc(f.icon) + '</span><div class="it"><div class="iname">' + esc(f.name) + '</div>'
           + '<div class="idesc">' + esc(f.desc) + '</div></div><span class="igo">受付停止中</span></div>';
+      } else if (djMode) {
+        // DJ確認中は他ページへのリンクを張らない（見る専用の徹底）
+        h += '<div class="item djOff"><span class="ii">' + esc(f.icon) + '</span><div class="it"><div class="iname">' + esc(f.name) + '</div>'
+          + '<div class="idesc">' + esc(f.desc) + '</div></div><span class="igo">確認中は使えません</span></div>';
       } else {
         h += '<div class="item"><span class="ii">' + esc(f.icon) + '</span><div class="it"><div class="iname">' + esc(f.name) + '</div>'
           + '<div class="idesc">' + esc(f.desc) + '</div></div>'
