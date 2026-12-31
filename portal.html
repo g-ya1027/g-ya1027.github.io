@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-portal-page v22 -->
+<!-- spoon-portal-page v23 -->
 <!-- spoon-portal-cabin v1 -->
 <!-- voice-letter-state: closed -->
 <!-- song-request-state: open -->
@@ -322,6 +322,10 @@
     filter:blur(10px) sepia(.6) contrast(1.05) brightness(.72); }
   .wantedPhoto .wpFg{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
     filter:sepia(.6) contrast(1.05); }
+  /* キャラ絵が無い人の代替表示（game206）: 海賊など他人の絵は入れず、
+     紙の質感に合う単色シルエットを写真窓の中央に置く */
+  .wantedPhoto .wpNone{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+  .wantedPhoto .wpNone svg{ height:82%; width:auto; display:block; }
   .wantedName{ position:absolute; top:65.2%; left:10%; right:10%; text-align:center; font-family:var(--serif); font-weight:700;
     color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:20px; font-size:7.2cqw; }
   .wantedBounty{ position:absolute; top:76.5%; left:5%; width:54%; text-align:center; color:var(--ink); }
@@ -1185,15 +1189,29 @@ var PORTAL_LINES_B = ["G_YA氏、またアホなことしてる…","今日のG_
       + '</div>';
     return h;
   }
-  // 手配書カード（プロフィールの一部）: 肖像は自分のキャラ絵（無い人は海賊）、
+  // 手配書カード（プロフィールの一部）: 肖像は必ず自分のキャラ絵を使う。
+  // a/b の選択中の側を使い、未選択の人は名鑑の並びと同じ a 側を出す。
+  // キャラ絵自体が無い人は、海賊（＝DJ 本人の絵）など他人の絵は入れず、
+  // シルエットの代替表示にする（game206。手配書は本人のものなので、
+  // フォールバックで他人を出すのは誤り）。DJ確認モードでも me は同じ
+  // 名鑑データ（pair/chosen を含む）なので、同じ選択になる。
   // 懸賞金は累計スプーン数を「ロンゴ」として表示する（README の通貨名の作法）
+  var WANTED_NO_PHOTO = '<div class="wpNone" role="img" aria-label="まだキャラ絵がありません">'
+    + '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="42" r="21" fill="#c9a86a" opacity="0.85"/>'
+    + '<path d="M18 120 C22 84 38 72 60 72 C82 72 98 84 102 120 Z" fill="#c9a86a" opacity="0.85"/></svg></div>';
   function wantedHtml() {
-    var photo = 'portal/pirate-greet.png';
-    if (me && me.pair && (me.chosen === 'a' || me.chosen === 'b')) photo = me.pair[me.chosen];
+    var photo = null;
+    if (me && me.pair) {
+      var side = me.chosen === 'b' ? 'b' : 'a';
+      photo = me.pair[side] || me.pair[side === 'b' ? 'a' : 'b'] || null;
+    }
     var name = me && me.radioName ? me.radioName : displayName();
     var spoons = myPrivate && myPrivate.contribution ? (myPrivate.contribution.spoons || 0) : 0;
+    var photoHtml = photo
+      ? '<img class="wpBg" src="' + esc(photo) + '" alt="" aria-hidden="true"><img class="wpFg" src="' + esc(photo) + '" alt="">'
+      : WANTED_NO_PHOTO;
     return '<div class="wanted"><div class="wantedTitle">WANTED</div>'
-      + '<div class="wantedPhoto"><img class="wpBg" src="' + esc(photo) + '" alt="" aria-hidden="true"><img class="wpFg" src="' + esc(photo) + '" alt=""></div>'
+      + '<div class="wantedPhoto">' + photoHtml + '</div>'
       + '<div class="wantedName">' + esc(name) + '</div>'
       + '<div class="wantedBounty"><span class="wbLabel">懸賞金</span><span class="wbVal">'
       + Number(spoons).toLocaleString('ja-JP') + ' ロンゴ</span></div></div>';
