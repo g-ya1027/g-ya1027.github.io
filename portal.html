@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-portal-page v20 -->
+<!-- spoon-portal-page v21 -->
 <!-- spoon-portal-cabin v1 -->
 <!-- voice-letter-state: closed -->
 <!-- song-request-state: open -->
@@ -237,6 +237,10 @@
   .propRight{ right:0; width:23%; max-width:88px; }
   /* マイルームには置かない（キャプテンルーム専用） */
   .cabin.myroom .prop{ display:none; }
+  /* マイルームの自キャラ絵は全身イラスト（切り抜きではない）ため、海賊用の
+     height:136% だと拡大されて顔や全体が切れる。マイルームだけ枠内に全体を
+     収める（contain・下寄せ）表示にする（game204） */
+  .cabin.myroom .charImg{ width:100%; height:100%; object-fit:contain; object-position:50% 100%; }
   .charNote{ color:#e8dcc0; font-size:11.5px; text-align:center; padding:4px 10px 2px; line-height:1.7; text-shadow:0 1px 4px rgba(0,0,0,.6); }
   .cabinFoot{ text-align:center; font-size:10.5px; color:#9db0cc; padding:0 64px 14px; line-height:1.7; min-height:64px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; }
   /* ===== シート ===== */
@@ -330,8 +334,9 @@
   .djBanner button:active{ transform:translateY(1px); }
   body.djOn .cabin{ padding-top:48px; }
   body.djOn .viewInner{ padding-top:62px; }
-  /* 人選びのボタンは副ボタンの見た目で縦に並べる */
-  .djPickBtn{ margin:0 0 8px; }
+  /* 人選びのボタンは副ボタンの見た目で縦に並べる。長いニックネームでも
+     はみ出さないよう、1行・折り返しなし・末尾省略にする（game204） */
+  .djPickBtn{ margin:0 0 8px; overflow:hidden; text-overflow:ellipsis; }
   /* 確認中に押せないもの（リンク・設定タイルなど）は色を落として分かるようにする */
   .railBtn.djOff, .item.djOff{ filter:grayscale(.6); opacity:.6; }
   /* 押せない理由のトースト */
@@ -449,8 +454,8 @@
 <script>
 var PORTAL_FEATURES = [{"key":"songs","icon":"🎼","name":"曲リスト","title":"🎤 歌える曲リスト","desc":"リクエストしたい曲を探せます。曲名や歌手名で検索もできます。","href":"./","startLabel":"開く"},{"key":"clap","icon":"👏","name":"ドンドンパン！","title":"👏 ドンドンパン！","desc":"配信中にタイミングを合わせてボタンを押す、みんなで参加するゲームです。","href":"clap.html","startLabel":"開く"},{"key":"battle","icon":"⚔️","name":"バトル","title":"⚔️ バトルゲーム","desc":"配信で育てた自分のキャラクター同士で対戦するゲーム。ハートやコメントで経験値がたまってレベルアップ。属性の相性とスキルで逆転もあるよ。まずはトライアルで、登録なしで遊び方を試せます。","href":"battle.html","startLabel":"ゲーム開始","trial":"battle.html?trial=1"},{"key":"chars","icon":"🪪","name":"名鑑","title":"🪪 バトルゲーム・ラジオネーム名鑑","desc":"みんなのイメージキャラが見られます。","href":"chars.html","startLabel":"開く"},{"key":"pet","icon":"🐾","name":"ペット","title":"🐾 リスナーペット","desc":"配信中だけ会える、あなた専用のペットです（名鑑でログインして開いてね）。トライアルでは登録なしで様子を試せます。","href":"pet.html","startLabel":"開く","trial":"pet.html?trial=1"},{"key":"voice","icon":"🎙️","name":"ボイスレター","title":"🎙️ ボイスおたより","desc":"今は受付を止めています。","closed":true},{"key":"karaoke","icon":"🎤","name":"カラオケ採点","title":"🎤 カラオケ採点","desc":"見本曲を歌って、その場で音程を採点します。ランキングでみんなと競えます。","href":"karaoke.html","startLabel":"開く"},{"key":"song","icon":"🎵","name":"曲オーダー","title":"🎵 曲オーダー","desc":"あなただけの曲を作る企画の窓口です（受付中）。","href":"song.html","startLabel":"開く"},{"key":"ehon","icon":"📚","name":"絵本","title":"📚 絵本の本棚","desc":"朗読枠のとき、DJと同じページの絵本が見られます。","href":"ehon.html","startLabel":"開く"},{"key":"mission","icon":"🌱","name":"ミッション","title":"🌱 育成ミッション","desc":"みんなの参加で育つ木の様子と、貢献ランキングが見られます。","href":"mission.html","startLabel":"開く"},{"key":"bingo","icon":"🎉","name":"ビンゴ","title":"🎉 ビンゴ大会","desc":"大会中はみんなのカードが見られます。","href":"bingo.html","startLabel":"開く"},{"key":"aa","icon":"🎨","name":"AAメーカー","title":"🎨 AAメーカー","desc":"画像を点字のアスキーアートに変換できます。コメント欄に1行ずつ貼って遊んでね。","href":"aa.html","startLabel":"開く"},{"key":"kakuzuke","icon":"🏆","name":"格付けチェック","title":"🏆 格付けチェック","desc":"みんなで答える格付けゲーム。一流スプナーから始まって、間違えるか答えないと1段ずつ格下げ。最後まで一流で残れるかな？","href":"kakuzuke.html","startLabel":"開く"},{"key":"kakuzukeWatch","icon":"👀","name":"格付け観戦","title":"👀 格付け観戦","desc":"格付けチェックの観戦専用ページ。チャレンジャーが何を選んだか、リアルタイムで見守れます（回答は参加ページから）。","href":"kakuzuke-watch.html","startLabel":"観戦する"},{"key":"ring","icon":"⭕️","name":"アイコンリング","title":"⭕️ アイコンリング付けツール","desc":"アイコンにカラーのリングを付けられます。","href":"ring.html","startLabel":"開く"},{"key":"manual","icon":"📖","name":"作り方マニュアル","title":"📖 作り方マニュアル","desc":"このbotの作り方・導入手順をまとめたマニュアルです。","href":"manual.html","startLabel":"開く"}];
 var PORTAL_CATEGORIES = [{"id":"play","label":"遊ぶ","icon":"🎮","keys":["battle","kakuzuke","karaoke","bingo"]},{"id":"watch","label":"見る","icon":"👀","keys":["songs","ehon"]},{"id":"prank","label":"イタズラ","icon":"🎭","keys":["clap"]},{"id":"pet","label":"ペット","icon":"🐾","keys":["pet"],"direct":true},{"id":"records","label":"プロフィール","icon":"👤","keys":["chars","mission"],"special":["wanted","contribution","game","pet","museum"]},{"id":"order","label":"オーダー","icon":"✉️","keys":["song","voice"],"special":["meyasubako"]},{"id":"tools","label":"道具","icon":"🧰","keys":["ring","aa","manual"]}];
-var PORTAL_LINES_A = ["{nickname}氏、いらっしゃい。はろみー。ようこそ俺氏の船へ。","{nickname}氏、今日も来てくれたんだな。ゆっくりしていきな。","お、{nickname}氏。ちょうど出航前でな、いい時に来た。","{nickname}氏、その調子で乗船記録が伸びてるぞ。船長として嬉しいね。","波の音が聞こえるかい、{nickname}氏。ここは落ち着く場所だろ？","{nickname}氏、困ったことがあったら左の棚から道具を出して使いな。","今日の俺氏は何をするんだろうな。歌か、雑談か…まあ楽しみにしよう。","{nickname}氏、ペットの様子はどうだい？ たまには顔を見せてやりな。","この船に乗ったからには、{nickname}氏ももう仲間だ。遠慮はいらないよ。","{nickname}氏、あんたの頑張りはプロフィールに残ってる。たまには眺めてみな。","風向きがいい日は、いい歌が聞ける気がするんだ。{nickname}氏もそう思うだろ？","{nickname}氏、また来てくれてありがとうな。それが一番の貢献だよ。"];
-var PORTAL_LINES_B = ["俺氏、またアホなことしてる…","今日の俺氏、なんだか楽しそうだな。","俺氏の歌、今日は調子いいみたい。","また新しい企画？ 俺氏、考えるよね…","そろそろ俺氏、休憩したらいいのに。","俺氏の配信、つい長く居ちゃうんだよな。","今日も船は賑やかだね。俺氏のおかげかな。","俺氏、今のとこ面白かったな。…内緒だけど。","俺氏が笑ってると、こっちまで嬉しくなる。"];
+var PORTAL_LINES_A = ["{nickname}氏、いらっしゃい。はろみー。ようこそG_YA氏の船へ。","{nickname}氏、今日も来てくれたんだな。ゆっくりしていきな。","お、{nickname}氏。ちょうど出航前でな、いい時に来た。","{nickname}氏、その調子で乗船記録が伸びてるぞ。船長として嬉しいね。","波の音が聞こえるかい、{nickname}氏。ここは落ち着く場所だろ？","{nickname}氏、困ったことがあったら左の棚から道具を出して使いな。","今日のG_YA氏は何をするんだろうな。歌か、雑談か…まあ楽しみにしよう。","{nickname}氏、ペットの様子はどうだい？ たまには顔を見せてやりな。","この船に乗ったからには、{nickname}氏ももう仲間だ。遠慮はいらないよ。","{nickname}氏、あんたの頑張りはプロフィールに残ってる。たまには眺めてみな。","風向きがいい日は、いい歌が聞ける気がするんだ。{nickname}氏もそう思うだろ？","{nickname}氏、また来てくれてありがとうな。それが一番の貢献だよ。"];
+var PORTAL_LINES_B = ["G_YA氏、またアホなことしてる…","今日のG_YA氏、なんだか楽しそうだな。","G_YA氏の歌、今日は調子いいみたい。","また新しい企画？ G_YA氏、考えるよね…","そろそろG_YA氏、休憩したらいいのに。","G_YA氏の配信、つい長く居ちゃうんだよな。","今日も船は賑やかだね。G_YA氏のおかげかな。","G_YA氏、今のとこ面白かったな。…内緒だけど。","G_YA氏が笑ってると、こっちまで嬉しくなる。"];
 (function () {
   var DB_URL = 'https://podcastse-default-rtdb.firebaseio.com';
   var ROOM_ID = '78f48ea742f74d19a3';
@@ -733,8 +738,9 @@ var PORTAL_LINES_B = ["俺氏、またアホなことしてる…","今日の俺
     var h = '';
     for (var i = 0; i < people.length; i++) {
       var p = people[i];
+      // ボタンの文面はニックネームのみ（ラジオネームを足すと長くなって
+      // はみ出すため入れない。game204・G_YA 指示）
       var label = p.nickname || '（名前なし）';
-      if (p.radioName) label += '（' + p.radioName + '）';
       h += '<button type="button" class="subBtn djPickBtn" data-djpick="' + i + '">' + esc(label) + '</button>';
     }
     list.innerHTML = h;
@@ -860,7 +866,6 @@ var PORTAL_LINES_B = ["俺氏、またアホなことしてる…","今日の俺
   }
 
   // ===== 船室 =====
-  var charMode = 'pirate'; // キャプテンルームでの表示: 'pirate' | 'own'
   var room = 'captain'; // 'captain' | 'my'（マイルームはページ内だけの状態。再ログイン不要）
   var lineIdx = 0;
   function displayName() {
@@ -870,8 +875,10 @@ var PORTAL_LINES_B = ["俺氏、またアホなことしてる…","今日の俺
   function hasOwnChar() {
     return !!(me && me.pair && (me.chosen === 'a' || me.chosen === 'b'));
   }
-  // マイルームでは必ず自分のキャラ（独り言プール B）。キャプテンルームは従来どおり
-  function effCharMode() { return room === 'my' ? 'own' : charMode; }
+  // キャプテンルームでは常に共通の海賊キャラ（会話プール A）、マイルームでは
+  // 必ず自分のキャラ（独り言プール B）。通常表示・DJ確認表示で共通の本体
+  // ロジック（game204・G_YA 指示。自キャラがあってもキャプテンルームは海賊）
+  function effCharMode() { return room === 'my' ? 'own' : 'pirate'; }
   function renderCabin() {
     // ランクは個別データ（listenerPrivate）の転記値。取れない・無い間は「リスナー」
     var privRank = myPrivate && myPrivate.kakuzukeRank ? myPrivate.kakuzukeRank : null;
@@ -882,7 +889,6 @@ var PORTAL_LINES_B = ["俺氏、またアホなことしてる…","今日の俺
     var rn = (myPrivate && (myPrivate.radioName || myPrivate.nickname)) || (me && (me.radioName || me.nickname)) || '';
     el('pvRadioName').textContent = rn;
     el('pvRadioName').hidden = !rn;
-    charMode = hasOwnChar() ? 'own' : 'pirate';
     room = 'captain';
     lineIdx = 0;
     renderRail();
