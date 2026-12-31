@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T10:50:50.240Z",
+  "updatedAt": "2026-12-31T10:51:52.122Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -147,7 +147,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0.1111111111111111
       },
-      "exp": 26,
+      "exp": 27,
       "expNext": 30,
       "params": {
         "atk": 10,
@@ -226,14 +226,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 12,
         "visitsLeft": 2,
-        "stayLeftSec": 30
+        "stayLeftSec": 1641
       },
       "signalsTotal": {
         "hearts": 20,
         "spoons": 0,
         "comments": 108,
         "visits": 14,
-        "stayMin": 311
+        "stayMin": 314
       },
       "img": "chars/Lnrdo_b3TeGyRY8fNTyEhA-b.png",
       "pair": {
@@ -472,7 +472,7 @@
       },
       "hp": {
         "stored": 95,
-        "updatedAt": "2026-12-31T10:50:42.354Z"
+        "updatedAt": "2026-12-31T10:51:48.250Z"
       },
       "bp": 10,
       "unspentAlloc": 0,
@@ -583,14 +583,14 @@
         "spoonsLeft": 0,
         "commentsLeft": 15,
         "visitsLeft": 3,
-        "stayLeftSec": 1327
+        "stayLeftSec": 1138
       },
       "signalsTotal": {
         "hearts": 71,
         "spoons": 12,
         "comments": 225,
         "visits": 10,
-        "stayMin": 337
+        "stayMin": 341
       },
       "img": "chars/-WeTXIQQZKnw7bOqcJfAhg-a.png",
       "pair": {
@@ -600,12 +600,13 @@
       },
       "chosen": "a",
       "lastAction": {
-        "requestId": "pvp-queue",
-        "kind": "pvp_queue",
+        "requestId": "rmybg23dweaqi",
         "ok": true,
-        "state": "npc_fallback",
-        "battleId": "bt_0f3715eda0526394",
-        "at": "2026-12-31T10:49:09.273Z"
+        "reason": null,
+        "battleId": "bt_df3e3bb063f839b6",
+        "state": null,
+        "kind": "battle_start_npc",
+        "at": "2026-12-31T10:51:48.251Z"
       }
     },
     {
@@ -1739,7 +1740,7 @@
       "frame": "silver",
       "crown": false,
       "pvpWin": 0,
-      "exp": 26
+      "exp": 27
     },
     {
       "rank": 3,
