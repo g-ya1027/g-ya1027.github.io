@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T10:43:17.267Z",
+  "updatedAt": "2026-12-31T10:44:20.872Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -224,14 +224,14 @@
       "signals": {
         "heartsLeft": 1,
         "spoonsLeft": 0,
-        "commentsLeft": 16,
+        "commentsLeft": 15,
         "visitsLeft": 2,
         "stayLeftSec": 354
       },
       "signalsTotal": {
         "hearts": 19,
         "spoons": 0,
-        "comments": 104,
+        "comments": 105,
         "visits": 14,
         "stayMin": 305
       },
@@ -463,10 +463,10 @@
         "nextName": "レギュラーDJ",
         "progress": 0.3333333333333333
       },
-      "exp": 61,
+      "exp": 70,
       "expNext": 100,
       "params": {
-        "atk": 12,
+        "atk": 13,
         "def": 5,
         "attrValue": 10
       },
@@ -475,7 +475,7 @@
         "updatedAt": "2026-12-31T10:33:16.845Z"
       },
       "bp": 8,
-      "unspentAlloc": 1,
+      "unspentAlloc": 0,
       "record": {
         "npcWin": 0,
         "npcLose": 4,
@@ -529,8 +529,17 @@
         "week": 3
       },
       "training": {
-        "usedToday": 0,
+        "usedToday": 1,
         "results": [
+          {
+            "requestId": "tr_1798713853079_7582",
+            "day": "2026-12-31",
+            "outcome": "win",
+            "valid": true,
+            "exp": 9,
+            "turns": 15,
+            "settledAt": "2026-12-31T10:44:12.326Z"
+          },
           {
             "requestId": "tr_1798265072376_296838",
             "day": "2026-12-26",
@@ -566,15 +575,6 @@
             "exp": 0,
             "turns": 17,
             "settledAt": "2026-12-06T11:55:41.216Z"
-          },
-          {
-            "requestId": "tr_1796557538542_721663",
-            "day": "2026-12-06",
-            "outcome": "lose",
-            "valid": true,
-            "exp": 0,
-            "turns": 20,
-            "settledAt": "2026-12-06T11:45:39.844Z"
           }
         ]
       },
@@ -600,11 +600,11 @@
       },
       "chosen": "a",
       "lastAction": {
-        "requestId": "tr_1798265072376_296838",
+        "requestId": "tr_1798713853079_7582",
         "kind": "training_log",
         "ok": true,
         "exp": 9,
-        "at": "2026-12-27T03:54:34.310Z"
+        "at": "2026-12-31T10:44:12.326Z"
       }
     },
     {
@@ -1725,7 +1725,7 @@
       "frame": "gold",
       "crown": true,
       "pvpWin": 0,
-      "exp": 61
+      "exp": 70
     },
     {
       "rank": 2,
