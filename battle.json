@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T10:37:04.476Z",
+  "updatedAt": "2026-12-31T10:38:06.534Z",
   "live": true,
   "gkEnabled": true,
   "gkTiers": [
@@ -147,7 +147,7 @@
         "nextName": "レギュラーDJ",
         "progress": 0.1111111111111111
       },
-      "exp": 15,
+      "exp": 24,
       "expNext": 30,
       "params": {
         "atk": 10,
@@ -170,10 +170,10 @@
         "draw": 0
       },
       "honors": {
-        "rank": 3,
+        "rank": 2,
         "titleId": "medalist",
         "titleText": "レゾナンス・メダリスト",
-        "frame": "bronze",
+        "frame": "silver",
         "crown": false
       },
       "evolutionStage": 0,
@@ -208,38 +208,46 @@
         "week": 3
       },
       "training": {
-        "usedToday": 0,
-        "results": []
+        "usedToday": 1,
+        "results": [
+          {
+            "requestId": "tr_1798713461903_942834",
+            "day": "2026-12-31",
+            "outcome": "win",
+            "valid": true,
+            "exp": 9,
+            "turns": 19,
+            "settledAt": "2026-12-31T10:37:40.640Z"
+          }
+        ]
       },
       "signals": {
         "heartsLeft": 1,
         "spoonsLeft": 0,
-        "commentsLeft": 1,
+        "commentsLeft": 0,
         "visitsLeft": 3,
         "stayLeftSec": 798
       },
       "signalsTotal": {
         "hearts": 19,
         "spoons": 0,
-        "comments": 99,
+        "comments": 100,
         "visits": 13,
         "stayMin": 298
       },
-      "img": null,
+      "img": "chars/Lnrdo_b3TeGyRY8fNTyEhA-b.png",
       "pair": {
         "a": "chars/Lnrdo_b3TeGyRY8fNTyEhA-a.png",
         "b": "chars/Lnrdo_b3TeGyRY8fNTyEhA-b.png",
         "kind": "gender"
       },
-      "chosen": null,
+      "chosen": "b",
       "lastAction": {
-        "requestId": "rmybfibutggf2",
-        "ok": false,
-        "reason": "進行中の対戦がありません",
-        "battleId": null,
-        "state": null,
-        "kind": "resume",
-        "at": "2026-12-31T10:36:28.021Z"
+        "requestId": "tr_1798713461903_942834",
+        "kind": "training_log",
+        "ok": true,
+        "exp": 9,
+        "at": "2026-12-31T10:37:40.640Z"
       }
     },
     {
@@ -1235,10 +1243,10 @@
         "draw": 0
       },
       "honors": {
-        "rank": 2,
+        "rank": 3,
         "titleId": "medalist",
         "titleText": "レゾナンス・メダリスト",
-        "frame": "silver",
+        "frame": "bronze",
         "crown": false
       },
       "evolutionStage": 0,
@@ -1721,29 +1729,29 @@
     },
     {
       "rank": 2,
-      "nickname": "甘瞳ももか",
-      "radioName": "黄金の流れ星卿",
-      "level": 2,
-      "attr": "光",
-      "titleId": "medalist",
-      "titleText": "レゾナンス・メダリスト",
-      "frame": "silver",
-      "crown": false,
-      "pvpWin": 0,
-      "exp": 20
-    },
-    {
-      "rank": 3,
       "nickname": "しゅーくりーむ  ",
       "radioName": "深夜の貴公子名人",
       "level": 2,
       "attr": "火",
       "titleId": "medalist",
       "titleText": "レゾナンス・メダリスト",
+      "frame": "silver",
+      "crown": false,
+      "pvpWin": 0,
+      "exp": 24
+    },
+    {
+      "rank": 3,
+      "nickname": "甘瞳ももか",
+      "radioName": "黄金の流れ星卿",
+      "level": 2,
+      "attr": "光",
+      "titleId": "medalist",
+      "titleText": "レゾナンス・メダリスト",
       "frame": "bronze",
       "crown": false,
       "pvpWin": 0,
-      "exp": 15
+      "exp": 20
     },
     {
       "rank": 4,
