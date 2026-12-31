@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-battle-page v38 -->
+<!-- spoon-battle-page v39 -->
 <!-- ultvideos:31c39a7f6458cd76|ultvoices:e0f34c75d8593d9a|ultbgms:4afd10ad6352a04f|ultvoicevols:8e0d8dc809c4dc15|ultbgmvols:51e009e9b5df9d47|trialroster:0895b5b09f718e4d -->
 <html lang="ja">
 <head>
@@ -300,7 +300,7 @@
 var qs = '';
 try { qs = String(location.search || '');} catch (e) {}
 if (!/[?&]debug=1(&|$)/.test(qs)) return;
-var PAGE_MARKER = "spoon-battle-page v38";
+var PAGE_MARKER = "spoon-battle-page v39";
 var state = { login: '未実施', lastNode: '', lastOk: null, lastTime: ''};
 function pad2(n) { return ('0' + n).slice(-2);}
 function nowText() { var d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());}
@@ -1033,16 +1033,21 @@ init();
     minePairView82 = me && me.chosen === 'b' ? 'b' : 'a';
     renderMine();
   }
-  // chars.json（choose の受理で bot が即時に再公開する）を見て反映を判定する
+  // chars.json（choose の受理で bot が即時に再公開する）を見て反映を判定する。
+  // 自分の行は照合キー（matchKey = sha256('spoon-chars-v1:' + token)）で引く
+  // （chars.json に平文 token は載っていない。game202 再監査対応）
   function watchPair88() {
-    if (!pairPending88) return;
-    fetch('chars.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-      if (!pairPending88) return;
-      var ppl = (j && j.people) || [];
-      var mine = null;
-      for (var i = 0; i < ppl.length; i++) if (ppl[i].token === token) mine = ppl[i];
-      if (mine && mine.chosen === pairPending88.want) { confirmPair88(); return; }
-      if (Date.now() > pairPending88.deadline) revertPair88();
+    if (!pairPending88 || !token) return;
+    sha256Text177('spoon-chars-v1:' + token).then(function (mk) {
+      if (!pairPending88 || !mk) return null;
+      return fetch('chars.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!pairPending88) return;
+        var ppl = (j && j.people) || [];
+        var mine = null;
+        for (var i = 0; i < ppl.length; i++) if (ppl[i].matchKey === mk) mine = ppl[i];
+        if (mine && mine.chosen === pairPending88.want) { confirmPair88(); return; }
+        if (Date.now() > pairPending88.deadline) revertPair88();
+      });
     }).catch(function () {
       if (pairPending88 && Date.now() > pairPending88.deadline) revertPair88();
     });
