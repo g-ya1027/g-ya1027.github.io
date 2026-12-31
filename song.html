@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-song-request v3 -->
+<!-- spoon-song-request v4 -->
 <!-- song-request-state: open -->
 <html lang="ja">
 <head>
@@ -318,24 +318,28 @@ return { tags: tags, counts: counts};
     Promise.all([p1, p2]).then(function (res) {
       var chars = res[0];
       var pets = res[1];
-      if (chars && chars.people) {
-        for (var i = 0; i < chars.people.length; i++) {
-          var person = chars.people[i];
-          if (person && person.token === myToken) {
-            found.nickname = person.nickname || '';
-            found.radioName = person.radioName || '';
-            if (person.battle) {
-              found.attr = person.battle.attr || person.attrDecided || '';
-              found.battleLevel = person.battle.level || 0;
-              found.battleRank = person.battle.rankName || '';
-              found.battleWins = person.battle.wins || 0;
+      // 名鑑の自分の行は照合キー（matchKey = sha256('spoon-chars-v1:' + token)）で
+      // 引く（chars.json に平文 token は載っていない。game202 再監査対応）
+      return sha256Hex('spoon-chars-v1:' + myToken).then(function (mk) {
+        if (chars && chars.people && mk) {
+          for (var i = 0; i < chars.people.length; i++) {
+            var person = chars.people[i];
+            if (person && person.matchKey === mk) {
+              found.nickname = person.nickname || '';
+              found.radioName = person.radioName || '';
+              if (person.battle) {
+                found.attr = person.battle.attr || person.attrDecided || '';
+                found.battleLevel = person.battle.level || 0;
+                found.battleRank = person.battle.rankName || '';
+                found.battleWins = person.battle.wins || 0;
+              }
+              if (person.listenStamps) found.stampDays = person.listenStamps.totalDays || 0;
+              break;
             }
-            if (person.listenStamps) found.stampDays = person.listenStamps.totalDays || 0;
-            break;
           }
         }
-      }
-      sha256Hex(myToken).then(function (hash) {
+        return sha256Hex(myToken);
+      }).then(function (hash) {
         if (pets && pets.people && hash && pets.people[hash]) {
           var pet = pets.people[hash];
           if (pet.hasPet) {
