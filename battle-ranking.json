@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T03:54:35.446Z",
+  "updatedAt": "2026-12-31T10:38:06.538Z",
   "metric": "exp",
   "entries": [
     {
@@ -18,29 +18,29 @@
     },
     {
       "rank": 2,
-      "nickname": "甘瞳ももか",
-      "radioName": "黄金の流れ星卿",
-      "level": 2,
-      "attr": "光",
-      "titleId": "medalist",
-      "titleText": "レゾナンス・メダリスト",
-      "frame": "silver",
-      "crown": false,
-      "pvpWin": 0,
-      "exp": 20
-    },
-    {
-      "rank": 3,
       "nickname": "しゅーくりーむ  ",
       "radioName": "深夜の貴公子名人",
       "level": 2,
       "attr": "火",
       "titleId": "medalist",
       "titleText": "レゾナンス・メダリスト",
+      "frame": "silver",
+      "crown": false,
+      "pvpWin": 0,
+      "exp": 24
+    },
+    {
+      "rank": 3,
+      "nickname": "甘瞳ももか",
+      "radioName": "黄金の流れ星卿",
+      "level": 2,
+      "attr": "光",
+      "titleId": "medalist",
+      "titleText": "レゾナンス・メダリスト",
       "frame": "bronze",
       "crown": false,
       "pvpWin": 0,
-      "exp": 15
+      "exp": 20
     },
     {
       "rank": 4,
