@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-portal-page v21 -->
+<!-- spoon-portal-page v22 -->
 <!-- spoon-portal-cabin v1 -->
 <!-- voice-letter-state: closed -->
 <!-- song-request-state: open -->
@@ -314,8 +314,14 @@
     background:url("portal/ui-wanted.webp") center/100% 100% no-repeat; box-shadow:var(--shadow); container-type:inline-size; }
   .wantedTitle{ position:absolute; top:9%; left:0; right:0; text-align:center; font-family:var(--serif); font-weight:700;
     letter-spacing:.14em; color:var(--ink); font-size:27px; font-size:11cqw; }
-  .wantedPhoto{ position:absolute; left:15.9%; top:24.4%; width:68.4%; height:37.1%; overflow:hidden; }
-  .wantedPhoto img{ width:100%; height:100%; object-fit:cover; object-position:top center; filter:sepia(.6) contrast(1.05); }
+  .wantedPhoto{ position:absolute; left:15.9%; top:24.4%; width:68.4%; height:37.1%; overflow:hidden; background:#2a1c10; }
+  /* 肖像は縦長の全身イラストが前提。cover だと横長の写真枠に帯状に切り取られ
+     顔が切れるため、全体を contain で収め、余白は同じ絵をぼかして埋める
+     （顔位置が絵ごとに違っても顔〜全体が必ず見える。game205） */
+  .wantedPhoto .wpBg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.25);
+    filter:blur(10px) sepia(.6) contrast(1.05) brightness(.72); }
+  .wantedPhoto .wpFg{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+    filter:sepia(.6) contrast(1.05); }
   .wantedName{ position:absolute; top:65.2%; left:10%; right:10%; text-align:center; font-family:var(--serif); font-weight:700;
     color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:20px; font-size:7.2cqw; }
   .wantedBounty{ position:absolute; top:76.5%; left:5%; width:54%; text-align:center; color:var(--ink); }
@@ -454,7 +460,7 @@
 <script>
 var PORTAL_FEATURES = [{"key":"songs","icon":"🎼","name":"曲リスト","title":"🎤 歌える曲リスト","desc":"リクエストしたい曲を探せます。曲名や歌手名で検索もできます。","href":"./","startLabel":"開く"},{"key":"clap","icon":"👏","name":"ドンドンパン！","title":"👏 ドンドンパン！","desc":"配信中にタイミングを合わせてボタンを押す、みんなで参加するゲームです。","href":"clap.html","startLabel":"開く"},{"key":"battle","icon":"⚔️","name":"バトル","title":"⚔️ バトルゲーム","desc":"配信で育てた自分のキャラクター同士で対戦するゲーム。ハートやコメントで経験値がたまってレベルアップ。属性の相性とスキルで逆転もあるよ。まずはトライアルで、登録なしで遊び方を試せます。","href":"battle.html","startLabel":"ゲーム開始","trial":"battle.html?trial=1"},{"key":"chars","icon":"🪪","name":"名鑑","title":"🪪 バトルゲーム・ラジオネーム名鑑","desc":"みんなのイメージキャラが見られます。","href":"chars.html","startLabel":"開く"},{"key":"pet","icon":"🐾","name":"ペット","title":"🐾 リスナーペット","desc":"配信中だけ会える、あなた専用のペットです（名鑑でログインして開いてね）。トライアルでは登録なしで様子を試せます。","href":"pet.html","startLabel":"開く","trial":"pet.html?trial=1"},{"key":"voice","icon":"🎙️","name":"ボイスレター","title":"🎙️ ボイスおたより","desc":"今は受付を止めています。","closed":true},{"key":"karaoke","icon":"🎤","name":"カラオケ採点","title":"🎤 カラオケ採点","desc":"見本曲を歌って、その場で音程を採点します。ランキングでみんなと競えます。","href":"karaoke.html","startLabel":"開く"},{"key":"song","icon":"🎵","name":"曲オーダー","title":"🎵 曲オーダー","desc":"あなただけの曲を作る企画の窓口です（受付中）。","href":"song.html","startLabel":"開く"},{"key":"ehon","icon":"📚","name":"絵本","title":"📚 絵本の本棚","desc":"朗読枠のとき、DJと同じページの絵本が見られます。","href":"ehon.html","startLabel":"開く"},{"key":"mission","icon":"🌱","name":"ミッション","title":"🌱 育成ミッション","desc":"みんなの参加で育つ木の様子と、貢献ランキングが見られます。","href":"mission.html","startLabel":"開く"},{"key":"bingo","icon":"🎉","name":"ビンゴ","title":"🎉 ビンゴ大会","desc":"大会中はみんなのカードが見られます。","href":"bingo.html","startLabel":"開く"},{"key":"aa","icon":"🎨","name":"AAメーカー","title":"🎨 AAメーカー","desc":"画像を点字のアスキーアートに変換できます。コメント欄に1行ずつ貼って遊んでね。","href":"aa.html","startLabel":"開く"},{"key":"kakuzuke","icon":"🏆","name":"格付けチェック","title":"🏆 格付けチェック","desc":"みんなで答える格付けゲーム。一流スプナーから始まって、間違えるか答えないと1段ずつ格下げ。最後まで一流で残れるかな？","href":"kakuzuke.html","startLabel":"開く"},{"key":"kakuzukeWatch","icon":"👀","name":"格付け観戦","title":"👀 格付け観戦","desc":"格付けチェックの観戦専用ページ。チャレンジャーが何を選んだか、リアルタイムで見守れます（回答は参加ページから）。","href":"kakuzuke-watch.html","startLabel":"観戦する"},{"key":"ring","icon":"⭕️","name":"アイコンリング","title":"⭕️ アイコンリング付けツール","desc":"アイコンにカラーのリングを付けられます。","href":"ring.html","startLabel":"開く"},{"key":"manual","icon":"📖","name":"作り方マニュアル","title":"📖 作り方マニュアル","desc":"このbotの作り方・導入手順をまとめたマニュアルです。","href":"manual.html","startLabel":"開く"}];
 var PORTAL_CATEGORIES = [{"id":"play","label":"遊ぶ","icon":"🎮","keys":["battle","kakuzuke","karaoke","bingo"]},{"id":"watch","label":"見る","icon":"👀","keys":["songs","ehon"]},{"id":"prank","label":"イタズラ","icon":"🎭","keys":["clap"]},{"id":"pet","label":"ペット","icon":"🐾","keys":["pet"],"direct":true},{"id":"records","label":"プロフィール","icon":"👤","keys":["chars","mission"],"special":["wanted","contribution","game","pet","museum"]},{"id":"order","label":"オーダー","icon":"✉️","keys":["song","voice"],"special":["meyasubako"]},{"id":"tools","label":"道具","icon":"🧰","keys":["ring","aa","manual"]}];
-var PORTAL_LINES_A = ["{nickname}氏、いらっしゃい。はろみー。ようこそG_YA氏の船へ。","{nickname}氏、今日も来てくれたんだな。ゆっくりしていきな。","お、{nickname}氏。ちょうど出航前でな、いい時に来た。","{nickname}氏、その調子で乗船記録が伸びてるぞ。船長として嬉しいね。","波の音が聞こえるかい、{nickname}氏。ここは落ち着く場所だろ？","{nickname}氏、困ったことがあったら左の棚から道具を出して使いな。","今日のG_YA氏は何をするんだろうな。歌か、雑談か…まあ楽しみにしよう。","{nickname}氏、ペットの様子はどうだい？ たまには顔を見せてやりな。","この船に乗ったからには、{nickname}氏ももう仲間だ。遠慮はいらないよ。","{nickname}氏、あんたの頑張りはプロフィールに残ってる。たまには眺めてみな。","風向きがいい日は、いい歌が聞ける気がするんだ。{nickname}氏もそう思うだろ？","{nickname}氏、また来てくれてありがとうな。それが一番の貢献だよ。"];
+var PORTAL_LINES_A = ["{nickname}氏、いらっしゃい。はろみー。ようこそ俺氏の船へ。","{nickname}氏、今日も来てくれたんだな。ゆっくりしていきな。","お、{nickname}氏。ちょうど出航前でな、いい時に来た。","{nickname}氏、その調子で乗船記録が伸びてるぞ。船長として嬉しいね。","波の音が聞こえるかい、{nickname}氏。ここは落ち着く場所だろ？","{nickname}氏、困ったことがあったら左の棚から道具を出して使いな。","今日の俺氏は何をするんだろうな。歌か、雑談か…まあ楽しみにしよう。","{nickname}氏、ペットの様子はどうだい？ たまには顔を見せてやりな。","この船に乗ったからには、{nickname}氏ももう仲間だ。遠慮はいらないよ。","{nickname}氏、あんたの頑張りはプロフィールに残ってる。たまには眺めてみな。","風向きがいい日は、いい歌が聞ける気がするんだ。{nickname}氏もそう思うだろ？","{nickname}氏、また来てくれてありがとうな。それが一番の貢献だよ。"];
 var PORTAL_LINES_B = ["G_YA氏、またアホなことしてる…","今日のG_YA氏、なんだか楽しそうだな。","G_YA氏の歌、今日は調子いいみたい。","また新しい企画？ G_YA氏、考えるよね…","そろそろG_YA氏、休憩したらいいのに。","G_YA氏の配信、つい長く居ちゃうんだよな。","今日も船は賑やかだね。G_YA氏のおかげかな。","G_YA氏、今のとこ面白かったな。…内緒だけど。","G_YA氏が笑ってると、こっちまで嬉しくなる。"];
 (function () {
   var DB_URL = 'https://podcastse-default-rtdb.firebaseio.com';
@@ -1187,7 +1193,7 @@ var PORTAL_LINES_B = ["G_YA氏、またアホなことしてる…","今日のG_
     var name = me && me.radioName ? me.radioName : displayName();
     var spoons = myPrivate && myPrivate.contribution ? (myPrivate.contribution.spoons || 0) : 0;
     return '<div class="wanted"><div class="wantedTitle">WANTED</div>'
-      + '<div class="wantedPhoto"><img src="' + esc(photo) + '" alt=""></div>'
+      + '<div class="wantedPhoto"><img class="wpBg" src="' + esc(photo) + '" alt="" aria-hidden="true"><img class="wpFg" src="' + esc(photo) + '" alt=""></div>'
       + '<div class="wantedName">' + esc(name) + '</div>'
       + '<div class="wantedBounty"><span class="wbLabel">懸賞金</span><span class="wbVal">'
       + Number(spoons).toLocaleString('ja-JP') + ' ロンゴ</span></div></div>';
