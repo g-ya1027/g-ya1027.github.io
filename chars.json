@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T03:54:51.925Z",
+  "updatedAt": "2026-12-31T05:37:19.545Z",
   "people": [
     {
-      "token": "5ba6ffcd77bfe2f6",
+      "matchKey": "06447b412e6874882014a8840decdcc659133368f28e46f3772d088eb6f23074",
       "nickname": "あかちゃん。𝒮⁶ 🌙🌞ꕥ",
       "radioName": "夢追う番人卿",
       "status": "ready",
@@ -68,7 +68,7 @@
       }
     },
     {
-      "token": "266dc71e8ae0ca46",
+      "matchKey": "c32b5f5d0a5e776ecd50ac7a77728bc1eba2311c4999091cca5a65cfd7053cf5",
       "nickname": "瑠璃𓈒𓂂𖧷",
       "radioName": "深夜の影総長",
       "status": "ready",
@@ -105,7 +105,7 @@
       "listenStamps": null
     },
     {
-      "token": "25d95e678229d98b",
+      "matchKey": "14bc0813b0b7ef3d7cba7a3f580f78531b5b66504bfc6f1786afb8341390d6f9",
       "nickname": "しゅーくりーむ  ",
       "radioName": "深夜の貴公子名人",
       "status": "ready",
@@ -166,7 +166,7 @@
       }
     },
     {
-      "token": "9c9a8171a3df9a8a",
+      "matchKey": "a9d817cc34053a6fd8ce33ff40b31013f3f6796dbc10e3d53ca80b6f7b58f5b1",
       "nickname": "しょこ",
       "radioName": "黄昏の番人総長",
       "status": "ready",
@@ -203,7 +203,7 @@
       "listenStamps": null
     },
     {
-      "token": "346ff9043e49151e",
+      "matchKey": "070fb374ec309de1c0a9bd1430bbf90f69ca8620cdbb2d35c05cadd42aa08370",
       "nickname": "kinou",
       "radioName": "永遠の貴公子の星",
       "status": "ready",
@@ -257,7 +257,7 @@
       "listenStamps": null
     },
     {
-      "token": "d64b2d75ebd6e20f",
+      "matchKey": "6719abb53e225c3443f605b19fd8bc76054775f924ed69c3654272360e5ff236",
       "nickname": "ぁゎゎ",
       "radioName": "疾風の船長将軍",
       "status": "ready",
@@ -309,7 +309,7 @@
       }
     },
     {
-      "token": "457cd0f8037d36ee",
+      "matchKey": "2e38982015054a015050a411953df6fd5b8d29b628e17cd123afe7842c37dadb",
       "nickname": "⚔️👑うみいろくん👑⚔️",
       "radioName": "彗星の狼将軍",
       "status": "ready",
@@ -346,7 +346,7 @@
       "listenStamps": null
     },
     {
-      "token": "9b076a7fc2c9dfbc",
+      "matchKey": "1f83198a2a78c185fdf6668709dc8e36b7b0aa75d71ae5213c64cc686966213d",
       "nickname": "月野 弥太郎⑅︎◡̈︎*𓈒𓂂𖧷 ",
       "radioName": "黄昏の流れ星の星",
       "status": "ready",
@@ -388,7 +388,7 @@
       "listenStamps": null
     },
     {
-      "token": "024d4a2debbab7be",
+      "matchKey": "ea3387612b143fd68be45e2f3042bf31e3f74df83c877de34fcacac357e0f43b",
       "nickname": "𖥨⋆͛いなもっち",
       "radioName": "暁の流れ星隊長",
       "status": "ready",
@@ -440,7 +440,7 @@
       }
     },
     {
-      "token": "cf225da5b96f2571",
+      "matchKey": "f5420770433adb2922839caa561a637a0d0d6199f875226b9eb68efc0eb71c64",
       "nickname": "月野詩織.",
       "radioName": "深夜の流れ星番長",
       "status": "ready",
@@ -477,7 +477,7 @@
       "listenStamps": null
     },
     {
-      "token": "f1295416008796dc",
+      "matchKey": "620d3a28ce1610593ac4e916d19dcbd62260a50843fce2ad281bd0c64e7ff624",
       "nickname": "涼さん-1.0",
       "radioName": "伝説の猫又先生",
       "status": "ready",
@@ -514,7 +514,7 @@
       "listenStamps": null
     },
     {
-      "token": "48b8d51ae8375236",
+      "matchKey": "b2d78325b37f92544dbadad203d65f4d46359f6d9b68430b31a88fa7f45aaa7e",
       "nickname": "甘瞳ももか",
       "radioName": "黄金の流れ星卿",
       "status": "ready",
@@ -566,7 +566,7 @@
       }
     },
     {
-      "token": "9a701646b723dc2f",
+      "matchKey": "cbf0e9ad4b8ef1851d9549b061df3bc21e4b779f59c84725e4d75d3cc7039cae",
       "nickname": "ザッキー【メルヘン調査員】",
       "radioName": "黄昏の魔法使い卿",
       "status": "ready",
@@ -603,7 +603,7 @@
       "listenStamps": null
     },
     {
-      "token": "4c8edec8f6732c71",
+      "matchKey": "8e64618e594a9e720e06a29bd7f3cca5f501463d1a3dff29b75d8b889e8ae32c",
       "nickname": "スーザン",
       "radioName": "伝説の貴公子将軍",
       "status": "ready",
@@ -640,7 +640,7 @@
       "listenStamps": null
     },
     {
-      "token": "c9024d2d259f0546",
+      "matchKey": "68f93d080593bbdbb1745e17a15433ccc045568abaacffd3400c79ce0b71a226",
       "nickname": "チョムスキー˘˘",
       "radioName": "伝説のカラス将軍",
       "status": "ready",
@@ -682,7 +682,7 @@
       "listenStamps": null
     },
     {
-      "token": "bf66ebdc2737941b",
+      "matchKey": "3bc3b6e9cd985ead75564b6878064604aa0d5976f2039277880b737e1827a7ef",
       "nickname": "みひの",
       "radioName": "伝説の狼隊長",
       "status": "ready",
