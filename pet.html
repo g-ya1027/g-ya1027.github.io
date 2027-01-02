@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-pet-page v11 -->
+<!-- spoon-pet-page v12 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -81,7 +81,7 @@
 var qs = '';
 try { qs = String(location.search || '');} catch (e) {}
 if (!/[?&]debug=1(&|$)/.test(qs)) return;
-var PAGE_MARKER = "spoon-pet-page v11";
+var PAGE_MARKER = "spoon-pet-page v12";
 var state = { login: '未実施', lastNode: '', lastOk: null, lastTime: ''};
 function pad2(n) { return ('0' + n).slice(-2);}
 function nowText() { var d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());}
@@ -301,6 +301,17 @@ init();
     main.innerHTML = '<div class="card"><p class="sub" style="margin-top:0">'
       + (unknown ? 'ペットが見つかりませんでした。<br>' : '')
       + 'ペットに会うには、名鑑でリスナー登録をして、名前と暗証番号でログインしてね。</p>'
+      + '<div class="grid">' + cards + '</div></div>';
+  }
+
+  // G-100（game209）: 名前なしの人には種類選択ではなく案内を出す
+  // （ペットはラジオネームが付いてから迎えられる）
+  function renderNeedName(me) {
+    var cards = CATS.map(function (c) {
+      return '<div class="pick" style="cursor:default"><img src="' + stillFile(c.speciesId, 5) + '" alt=""><div class="cap">' + esc(c.label) + '<small>' + esc(c.speciesName) + '</small></div></div>';
+    }).join('');
+    main.innerHTML = '<div class="card"><p class="sub" style="margin-top:0">'
+      + esc(me.nickname || '') + 'さん、ペットはラジオネームが付いたら迎えられるよ。<br>配信に通うとラジオネームが付きます。楽しみに待っててね。</p>'
       + '<div class="grid">' + cards + '</div></div>';
   }
 
@@ -729,6 +740,10 @@ init();
     }
     var me = data.people[myHash];
     if (!me.hasPet) {
+      if (me.named === false) {
+        if (renderSig !== 'needname') { renderSig = 'needname'; renderNeedName(me); }
+        return;
+      }
       if (renderSig !== 'select') { renderSig = 'select'; renderSelect(me); }
       return;
     }
