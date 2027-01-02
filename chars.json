@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T10:46:49.328Z",
+  "updatedAt": "2027-01-02T06:55:36.113Z",
   "people": [
     {
       "matchKey": "06447b412e6874882014a8840decdcc659133368f28e46f3772d088eb6f23074",
@@ -227,7 +227,7 @@
         "rankName": "見習いDJ",
         "rank": 1,
         "wins": 0,
-        "losses": 4,
+        "losses": 6,
         "draws": 0,
         "attr": "氷",
         "attrInitial": "氷",
@@ -739,10 +739,14 @@
       "matchKey": "2678901636921c72cc2bd08b50e889e1bf6ac5e559c2ca0bc0f81b436718b2a8",
       "nickname": "kyou",
       "radioName": "静寂の侍の星",
-      "status": "pending",
-      "pair": null,
+      "status": "ready",
+      "pair": {
+        "a": "chars/ZSQ09fxZU8gnP-7Pckqy0A-a.png",
+        "b": "chars/ZSQ09fxZU8gnP-7Pckqy0A-b.png",
+        "kind": "gender"
+      },
       "chosen": null,
-      "reroll": "notready",
+      "reroll": "ok",
       "rerollNextAt": null,
       "registered": false,
       "attrInitial": "雷",
@@ -796,10 +800,14 @@
       "matchKey": "67d283244351bb34b266371989289aeca8beb34daee9eca5fdae58f8ae4ad52d",
       "nickname": "⬡ᶜ₆ᴴ₆さよがわ",
       "radioName": "月夜のカラスの星",
-      "status": "pending",
-      "pair": null,
+      "status": "ready",
+      "pair": {
+        "a": "chars/ox3wKh_WbV_h8LzZUDnBKA-a.jpg",
+        "b": "chars/ox3wKh_WbV_h8LzZUDnBKA-b.jpg",
+        "kind": "gender"
+      },
       "chosen": null,
-      "reroll": "notready",
+      "reroll": "ok",
       "rerollNextAt": null,
       "registered": false,
       "attrInitial": "闇",
@@ -841,10 +849,14 @@
       "matchKey": "7c26949f8f131171f85998df2fc60dc2e8a8bc04fc10923f1a74d2dea80a2ae4",
       "nickname": "𝓨̆̈𝓾𝓲 冬眠中💤",
       "radioName": "真夜中の魔法使い総長",
-      "status": "pending",
-      "pair": null,
+      "status": "ready",
+      "pair": {
+        "a": "chars/wMXxsdQjP9SGb73t6To_Fw-a.jpg",
+        "b": "chars/wMXxsdQjP9SGb73t6To_Fw-b.jpg",
+        "kind": "gender"
+      },
       "chosen": null,
-      "reroll": "notready",
+      "reroll": "ok",
       "rerollNextAt": null,
       "registered": false,
       "attrInitial": "火",
@@ -868,6 +880,43 @@
         "lastDay": "2026-12-12",
         "days": [
           "2026-12-12"
+        ],
+        "milestone": null,
+        "nextMilestone": 10,
+        "since": "2026-12-06"
+      }
+    },
+    {
+      "matchKey": "37d9d7c8325201ee88773b4c41825dbb600ea334eb865b130ea145a10827c05a",
+      "nickname": "ひこうき🔱🦇",
+      "radioName": "黄昏の博士名人",
+      "status": "pending",
+      "pair": null,
+      "chosen": null,
+      "reroll": "notready",
+      "rerollNextAt": null,
+      "registered": false,
+      "attrInitial": "雷",
+      "attrDecided": null,
+      "battle": null,
+      "history": {
+        "firstSeen": "2026-11-19T12:22:35.844Z",
+        "lastSeen": "2026-12-31T10:49:26.851Z",
+        "totalVisits": 3,
+        "days": [
+          {
+            "date": "2026-12-31",
+            "count": 1
+          }
+        ],
+        "since": "2026-11-24"
+      },
+      "listenStamps": {
+        "totalDays": 1,
+        "firstDay": "2026-12-31",
+        "lastDay": "2026-12-31",
+        "days": [
+          "2026-12-31"
         ],
         "milestone": null,
         "nextMilestone": 10,
