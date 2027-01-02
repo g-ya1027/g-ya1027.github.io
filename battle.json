@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T06:53:22.436Z",
+  "updatedAt": "2027-01-02T06:55:42.438Z",
   "live": false,
   "gkEnabled": true,
   "gkTiers": [
@@ -1713,6 +1713,306 @@
       },
       "chosen": null,
       "lastAction": null
+    },
+    {
+      "tokenHash": "6f61b2392b894c9bbbf024cc22a9e5ab978622a2d0306154de210de9b8e15fa3",
+      "nickname": "kyou",
+      "radioName": "静寂の侍の星",
+      "status": "awaiting",
+      "attr": null,
+      "attrInitial": "雷",
+      "level": 1,
+      "rank": {
+        "name": "見習いDJ",
+        "nextName": "レギュラーDJ",
+        "progress": 0
+      },
+      "exp": 0,
+      "expNext": 10,
+      "params": {
+        "atk": 10,
+        "def": 5,
+        "attrValue": 10
+      },
+      "hp": {
+        "stored": 100,
+        "updatedAt": "2027-01-02T06:55:39.925Z"
+      },
+      "bp": 0,
+      "unspentAlloc": 0,
+      "record": {
+        "npcWin": 0,
+        "npcLose": 0,
+        "pvpWin": 0,
+        "pvpLose": 0,
+        "gkWin": 0,
+        "gkLose": 0,
+        "draw": 0
+      },
+      "honors": {
+        "rank": 17,
+        "titleId": null,
+        "titleText": null,
+        "frame": null,
+        "crown": false
+      },
+      "evolutionStage": 0,
+      "evolution": {
+        "stage": 0,
+        "nextKind": "evo1",
+        "eligible": false,
+        "queued": false,
+        "winsKind": "total",
+        "levelNow": 1,
+        "levelNeed": 50,
+        "winsNow": 0,
+        "winsNeed": 50
+      },
+      "illust": {
+        "evo1": null,
+        "evo2": null,
+        "gold": null,
+        "win": null,
+        "lose": null
+      },
+      "illustRequests": [],
+      "illustWeekDone": 0,
+      "skill": {
+        "learned": false,
+        "name": null,
+        "desc": null,
+        "price": 30
+      },
+      "gkLeft": {
+        "day": 1,
+        "week": 3
+      },
+      "training": {
+        "usedToday": 0,
+        "results": []
+      },
+      "signals": {
+        "heartsLeft": 7,
+        "spoonsLeft": 0,
+        "commentsLeft": 2,
+        "visitsLeft": 5,
+        "stayLeftSec": 1052
+      },
+      "signalsTotal": {
+        "hearts": 43,
+        "spoons": 5,
+        "comments": 78,
+        "visits": 0,
+        "stayMin": 312
+      },
+      "img": null,
+      "pair": {
+        "a": "chars/ZSQ09fxZU8gnP-7Pckqy0A-a.png",
+        "b": "chars/ZSQ09fxZU8gnP-7Pckqy0A-b.png",
+        "kind": "gender"
+      },
+      "chosen": null,
+      "lastAction": null
+    },
+    {
+      "tokenHash": "a7c2ae969e77293b002103c30ab52f666e1afcccc19aba7e33eef935c2e857a3",
+      "nickname": "⬡ᶜ₆ᴴ₆さよがわ",
+      "radioName": "月夜のカラスの星",
+      "status": "awaiting",
+      "attr": null,
+      "attrInitial": "闇",
+      "level": 1,
+      "rank": {
+        "name": "見習いDJ",
+        "nextName": "レギュラーDJ",
+        "progress": 0
+      },
+      "exp": 0,
+      "expNext": 10,
+      "params": {
+        "atk": 10,
+        "def": 5,
+        "attrValue": 10
+      },
+      "hp": {
+        "stored": 100,
+        "updatedAt": "2027-01-02T06:55:39.933Z"
+      },
+      "bp": 0,
+      "unspentAlloc": 0,
+      "record": {
+        "npcWin": 0,
+        "npcLose": 0,
+        "pvpWin": 0,
+        "pvpLose": 0,
+        "gkWin": 0,
+        "gkLose": 0,
+        "draw": 0
+      },
+      "honors": {
+        "rank": 18,
+        "titleId": null,
+        "titleText": null,
+        "frame": null,
+        "crown": false
+      },
+      "evolutionStage": 0,
+      "evolution": {
+        "stage": 0,
+        "nextKind": "evo1",
+        "eligible": false,
+        "queued": false,
+        "winsKind": "total",
+        "levelNow": 1,
+        "levelNeed": 50,
+        "winsNow": 0,
+        "winsNeed": 50
+      },
+      "illust": {
+        "evo1": null,
+        "evo2": null,
+        "gold": null,
+        "win": null,
+        "lose": null
+      },
+      "illustRequests": [],
+      "illustWeekDone": 0,
+      "skill": {
+        "learned": false,
+        "name": null,
+        "desc": null,
+        "price": 30
+      },
+      "gkLeft": {
+        "day": 1,
+        "week": 3
+      },
+      "training": {
+        "usedToday": 0,
+        "results": []
+      },
+      "signals": {
+        "heartsLeft": 8,
+        "spoonsLeft": 0,
+        "commentsLeft": 9,
+        "visitsLeft": 5,
+        "stayLeftSec": 277
+      },
+      "signalsTotal": {
+        "hearts": 22,
+        "spoons": 3,
+        "comments": 71,
+        "visits": 0,
+        "stayMin": 175
+      },
+      "img": null,
+      "pair": {
+        "a": "chars/ox3wKh_WbV_h8LzZUDnBKA-a.jpg",
+        "b": "chars/ox3wKh_WbV_h8LzZUDnBKA-b.jpg",
+        "kind": "gender"
+      },
+      "chosen": null,
+      "lastAction": null
+    },
+    {
+      "tokenHash": "41bdee686eafe2a9acd4a1a0a9bc945faf8bd1e879020c443e46e6b826da457f",
+      "nickname": "𝓨̆̈𝓾𝓲 冬眠中💤",
+      "radioName": "真夜中の魔法使い総長",
+      "status": "awaiting",
+      "attr": null,
+      "attrInitial": "火",
+      "level": 1,
+      "rank": {
+        "name": "見習いDJ",
+        "nextName": "レギュラーDJ",
+        "progress": 0
+      },
+      "exp": 0,
+      "expNext": 10,
+      "params": {
+        "atk": 10,
+        "def": 5,
+        "attrValue": 10
+      },
+      "hp": {
+        "stored": 100,
+        "updatedAt": "2027-01-02T06:55:39.935Z"
+      },
+      "bp": 0,
+      "unspentAlloc": 0,
+      "record": {
+        "npcWin": 0,
+        "npcLose": 0,
+        "pvpWin": 0,
+        "pvpLose": 0,
+        "gkWin": 0,
+        "gkLose": 0,
+        "draw": 0
+      },
+      "honors": {
+        "rank": 19,
+        "titleId": null,
+        "titleText": null,
+        "frame": null,
+        "crown": false
+      },
+      "evolutionStage": 0,
+      "evolution": {
+        "stage": 0,
+        "nextKind": "evo1",
+        "eligible": false,
+        "queued": false,
+        "winsKind": "total",
+        "levelNow": 1,
+        "levelNeed": 50,
+        "winsNow": 0,
+        "winsNeed": 50
+      },
+      "illust": {
+        "evo1": null,
+        "evo2": null,
+        "gold": null,
+        "win": null,
+        "lose": null
+      },
+      "illustRequests": [],
+      "illustWeekDone": 0,
+      "skill": {
+        "learned": false,
+        "name": null,
+        "desc": null,
+        "price": 30
+      },
+      "gkLeft": {
+        "day": 1,
+        "week": 3
+      },
+      "training": {
+        "usedToday": 0,
+        "results": []
+      },
+      "signals": {
+        "heartsLeft": 0,
+        "spoonsLeft": 0,
+        "commentsLeft": 15,
+        "visitsLeft": 5,
+        "stayLeftSec": 720
+      },
+      "signalsTotal": {
+        "hearts": 130,
+        "spoons": 8,
+        "comments": 165,
+        "visits": 0,
+        "stayMin": 228
+      },
+      "img": null,
+      "pair": {
+        "a": "chars/wMXxsdQjP9SGb73t6To_Fw-a.jpg",
+        "b": "chars/wMXxsdQjP9SGb73t6To_Fw-b.jpg",
+        "kind": "gender"
+      },
+      "chosen": null,
+      "lastAction": null
     }
   ],
   "ranking": [
@@ -1915,6 +2215,45 @@
       "rank": 16,
       "nickname": "チョムスキー˘˘",
       "radioName": "伝説のカラス将軍",
+      "level": 1,
+      "attr": null,
+      "titleId": null,
+      "titleText": null,
+      "frame": null,
+      "crown": false,
+      "pvpWin": 0,
+      "exp": 0
+    },
+    {
+      "rank": 17,
+      "nickname": "kyou",
+      "radioName": "静寂の侍の星",
+      "level": 1,
+      "attr": null,
+      "titleId": null,
+      "titleText": null,
+      "frame": null,
+      "crown": false,
+      "pvpWin": 0,
+      "exp": 0
+    },
+    {
+      "rank": 18,
+      "nickname": "⬡ᶜ₆ᴴ₆さよがわ",
+      "radioName": "月夜のカラスの星",
+      "level": 1,
+      "attr": null,
+      "titleId": null,
+      "titleText": null,
+      "frame": null,
+      "crown": false,
+      "pvpWin": 0,
+      "exp": 0
+    },
+    {
+      "rank": 19,
+      "nickname": "𝓨̆̈𝓾𝓲 冬眠中💤",
+      "radioName": "真夜中の魔法使い総長",
       "level": 1,
       "attr": null,
       "titleId": null,
