@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-kakuzuke-watch-page v2 -->
+<!-- spoon-kakuzuke-watch-page v3 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -8,80 +8,117 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
-  :root{ --bg:#e7ebf4; --card:#edf0f7; --ink:#3c4260; --sub:#8b91a9;
-    --sh-d:#c3cadc; --sh-l:#ffffff; --accent1:#6d7cff; --accent2:#9a6bff; }
-  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  body{ margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; }
-  .wrap{ max-width:560px; margin:0 auto; padding:18px 14px 44px; }
-  header{ text-align:center; padding:6px 0 2px; }
-  .mascot{ font-size:12px; letter-spacing:.3em; color:var(--sub); font-weight:700; }
-  h1{ font-size:26px; margin:5px 0 0; letter-spacing:.04em; }
-  .phase{ display:inline-block; margin-top:8px; padding:5px 14px; border-radius:999px; font-size:12.5px; font-weight:700; color:var(--sub);
-    background:var(--card); box-shadow:4px 4px 8px var(--sh-d), -4px -4px 8px var(--sh-l); }
-  .card{ background:var(--card); border-radius:24px; padding:16px; margin:14px 0 0;
-    box-shadow:7px 7px 14px var(--sh-d), -7px -7px 14px var(--sh-l); }
-  .card h2{ font-size:16px; margin:0 0 10px; }
-  .note{ font-size:12px; color:var(--sub); line-height:1.7; }
-  .myRank{ text-align:center; }
-  .myRank img{ width:150px; height:150px; object-fit:cover; border-radius:20px; box-shadow:6px 6px 12px var(--sh-d), -6px -6px 12px var(--sh-l); }
-  .myRank .rankName{ font-size:21px; font-weight:900; margin-top:10px; }
-  .myRank .who{ font-size:13px; color:var(--sub); margin-top:2px; }
-  .qPrompt{ font-size:17px; font-weight:900; line-height:1.6; margin:2px 0 12px; }
-  .choice{ display:block; width:100%; text-align:left; border-radius:16px; padding:12px; margin:0;
-    background:var(--card); box-shadow:5px 5px 10px var(--sh-d), -5px -5px 10px var(--sh-l); }
-  .choice .lab{ display:inline-block; min-width:30px; text-align:center; padding:3px 8px; border-radius:8px; font-weight:900; margin-right:8px;
-    background:linear-gradient(135deg,var(--accent1),var(--accent2)); color:#fff; }
-  .choiceWrap{ margin:0 0 10px; }
-  .choiceWrap img{ width:100%; border-radius:12px; display:block; margin:0 0 8px; }
-  .choiceWrap audio{ width:100%; display:block; margin:0 0 8px; }
-  .choice.gold{ outline:3px solid #f0a500; background:linear-gradient(135deg,#fff6cf,#ffe98a); }
-  .choice.correct{ outline:3px solid #2fbf71; }
-  .choice.wrong{ outline:3px solid #e5534b; }
-  .result{ font-size:15px; font-weight:900; text-align:center; padding:10px; border-radius:14px; margin:10px 0;
-    background:var(--card); box-shadow:inset 4px 4px 8px var(--sh-d), inset -4px -4px 8px var(--sh-l); }
-  .why{ font-size:13.5px; line-height:1.8; }
-  .why .src{ color:var(--sub); font-size:12px; }
-  .msg{ text-align:center; font-size:13px; color:var(--sub); min-height:18px; margin-top:10px; line-height:1.6; }
-  /* チャンネル切替（観戦） */
-  .chanBar{ display:flex; gap:8px; overflow-x:auto; padding:4px 2px 8px; }
-  .chan{ flex:0 0 auto; border:none; border-radius:14px; padding:8px 12px; cursor:pointer; font-family:inherit; color:var(--ink);
-    background:var(--card); box-shadow:4px 4px 8px var(--sh-d), -4px -4px 8px var(--sh-l); text-align:left; max-width:180px; }
-  .chan.on{ outline:3px solid var(--accent1); }
-  .chan:active{ box-shadow:inset 3px 3px 6px var(--sh-d), inset -3px -3px 6px var(--sh-l); }
-  .chan .cnm{ display:block; font-weight:900; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .chan .crk{ display:block; font-size:11.5px; color:var(--sub); margin-top:2px; white-space:nowrap; }
-  .dot{ display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; background:#c6cbdd; }
-  .dot.ok{ background:#2fbf71; }
-  .dot.ex{ background:#e8b93e; }
-  /* 発表演出（G-88・game196 の複製寄せ） */
-  .kzFx{ position:fixed; inset:0; z-index:60; background:rgba(24,26,48,.93); display:none;
-    flex-direction:column; align-items:center; justify-content:center; padding:18px 14px; }
-  .kzFx.on{ display:flex; }
-  .kzFxQ{ color:#fff; font-size:16px; font-weight:900; text-align:center; line-height:1.6; margin-bottom:14px; max-width:560px; }
-  .kzFxPanels{ display:flex; gap:12px; width:100%; max-width:560px; }
-  .kzFxPanel{ flex:1; background:#f4f6fc; border-radius:18px; padding:12px; text-align:center; color:var(--ink);
-    transition:transform .45s ease, opacity .45s ease, box-shadow .45s ease; min-width:0; }
-  .kzFxPanel .lab{ display:inline-block; min-width:34px; padding:4px 10px; border-radius:9px; font-weight:900; font-size:17px;
-    background:linear-gradient(135deg,var(--accent1),var(--accent2)); color:#fff; margin-bottom:8px; }
-  .kzFxPanel img{ width:100%; border-radius:12px; display:block; }
-  .kzFxPanel .tx{ font-size:16px; font-weight:900; line-height:1.55; word-break:break-word; }
-  .kzFxPanel .au{ font-size:13px; color:var(--sub); font-weight:700; margin-top:6px; }
-  .kzFxPanel.zoom{ transform:scale(1.13); box-shadow:0 0 0 4px #ffd94d, 0 18px 44px rgba(0,0,0,.5); }
-  .kzFxPanel.dim{ opacity:.32; transform:scale(.94); }
-  .kzFxResult{ display:none; text-align:center; margin-top:20px; color:#fff; }
-  .kzFxResult.on{ display:block; }
-  .kzFxResult img{ width:180px; height:180px; object-fit:cover; border-radius:22px; box-shadow:0 14px 34px rgba(0,0,0,.5); }
-  .kzFxResult .big{ font-size:25px; font-weight:900; margin-top:12px; }
-  .kzFxResult .sub2{ font-size:14px; opacity:.85; margin-top:4px; }
-  .kzFxDrop{ animation:kzDrop .55s cubic-bezier(.2,1.4,.4,1); }
-  @keyframes kzDrop{ 0%{ transform:translateY(-46px); opacity:0; } 100%{ transform:translateY(0); opacity:1; } }
-  .kzConfetti{ position:absolute; width:9px; height:14px; border-radius:2px; pointer-events:none; }
-  .kzFxSkip{ color:rgba(255,255,255,.75); font-size:12px; margin-top:16px; }
-  .kzFxVideo{ width:100%; max-width:560px; border-radius:16px; background:#000; }
-  button.snd{ width:100%; border:none; border-radius:999px; padding:11px 10px; font-size:14px; font-weight:900; cursor:pointer;
-    background:var(--card); color:var(--ink); box-shadow:4px 4px 8px var(--sh-d), -4px -4px 8px var(--sh-l); font-family:inherit; margin-top:12px; }
-  button.snd.on{ background:linear-gradient(135deg,#2fbf71,#57d992); color:#fff; box-shadow:none; }
+  /* ===== game210 v4統合: こはく v4（真紅×金×羊皮紙）・観戦ページ ===== */
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; color: #f7ead0; background-color: #160509;
+    background-image: linear-gradient(180deg, rgba(22,5,9,.55), rgba(22,5,9,.88) 45%, rgba(10,3,5,.94)), url("portal/ui-v4-velvet.webp");
+    background-size: auto, cover; background-position: 0 0, 50% 50%; background-repeat: no-repeat; min-height: 100vh; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 20px 14px 48px; }
+  h1 { text-align: center; font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", "Yu Mincho", serif; font-weight: 900; font-size: clamp(21px, 6vw, 28px); letter-spacing: .06em; margin: 10px 0 6px;
+    color: #ffdf7e; -webkit-text-stroke: 1.2px #4a2a06;
+    text-shadow: 0 -1px 0 #fffbe0, 0 1px 0 #d9ae56, 0 2px 0 #9a6f1c, 0 3px 4px rgba(0,0,0,.5), 0 0 16px rgba(255,214,110,.65); }
+  /* 羊皮紙カード: 太い金の金属フレーム＋飾り角＋内側の罫 */
+  .card { position: relative; margin: 0 0 18px; border-radius: 20px; padding: 26px 16px 20px; color: #33200f;
+    background: linear-gradient(180deg, rgba(255,250,236,.62), rgba(246,228,190,.55)) padding-box, url("portal/ui-v4-parchment.webp") center/cover padding-box, linear-gradient(135deg, #fff6cf 0%, #d9a93f 18%, #fff1b8 36%, #b8862a 55%, #f7dc8c 74%, #9a6a1a 100%) border-box;
+    border: 5px solid transparent;
+    box-shadow: 0 0 0 2px #3a2406, 0 0 0 4px rgba(242,207,114,.4), 0 0 18px rgba(242,207,114,.28), 0 16px 28px -12px rgba(0,0,0,.95), inset 0 0 0 2px #fff6d8, inset 0 0 0 3px rgba(154,106,26,.45), inset 0 0 30px rgba(120,76,20,.32); }
+  .card::before { content: ""; position: absolute; inset: -13px; pointer-events: none; z-index: 5;
+    background: url("portal/ui-v4-corner-tl.webp") left top/44px no-repeat, url("portal/ui-v4-corner-tr.webp") right top/44px no-repeat, url("portal/ui-v4-corner-bl.webp") left bottom/44px no-repeat, url("portal/ui-v4-corner-br.webp") right bottom/44px no-repeat; }
+  .card::after { content: ""; position: absolute; inset: 7px; border: 1.5px solid rgba(154,106,26,.35); border-radius: 13px; pointer-events: none; }
+  .card h2 { position: relative; margin: -4px 0 12px; padding: 9px 12px; text-align: center; font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; font-size: 17.5px; font-weight: 900; letter-spacing: .08em; color: #ffe9a8;
+    background: linear-gradient(180deg, #c1161f 0%, #a1121f 45%, #5e0a12 100%); border: 1.5px solid #f2cf72; border-radius: 11px;
+    box-shadow: inset 0 1px 0 rgba(255,235,180,.55), inset 0 -8px 12px rgba(0,0,0,.35), 0 3px 6px rgba(60,20,0,.35); text-shadow: 0 2px 0 #2a060a, 0 0 8px rgba(255,214,110,.35); }
+  .msg { text-align: center; font-size: 13px; color: #5e4226; min-height: 18px; margin-top: 10px; line-height: 1.6; }
+  .kwWho { font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; font-size: 16px; font-weight: 900; text-align: center; color: #2a180b; margin-bottom: 6px; }
+  .kwImg { width: 100%; border-radius: 12px; display: block; border: 2px solid #c9a050; box-shadow: 0 2px 8px rgba(90,56,16,.35); }
+  .kwVideo { width: 100%; border-radius: 12px; display: block; background: #000; border: 2px solid #c9a050; box-shadow: 0 2px 8px rgba(90,56,16,.35); }
+  .why { font-size: 13.5px; line-height: 1.8; color: #5e4226; background: rgba(255,250,236,.55); border: 1.5px dashed #c9a050; border-radius: 12px; padding: 10px 12px; margin-top: 10px; }
+  .prow { display: flex; justify-content: space-between; gap: 10px; padding: 8px 4px; border-bottom: 1px solid rgba(154,106,26,.35); font-size: 14.5px; color: #33200f; }
+  .result { font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; font-size: 19px; font-weight: 900; text-align: center; color: #2a180b; margin: 6px 0; line-height: 1.6; }
+  .myRank { text-align: center; font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; font-size: 17px; font-weight: 900; color: #a1121f; margin-top: 12px; }
+  .note { font-size: 12px; color: #5e4226; line-height: 1.8; margin-top: 12px; }
+  .wrap > .note { color: #dcbc85; text-shadow: 0 1px 2px rgba(0,0,0,.7); }
+  button.act { position: relative; overflow: hidden; width: 100%; margin-top: 14px; border: 2px solid #f2cf72; border-radius: 16px; padding: 14px 10px; font-size: 17px; font-weight: 900; font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; letter-spacing: .18em; color: #fff3cf; cursor: pointer;
+    background: linear-gradient(180deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,.08) 46%, rgba(255,255,255,0) 47%), linear-gradient(180deg, #d21c2a 0%, #a1121f 45%, #5e0a12 100%);
+    box-shadow: 0 5px 0 #45060d, 0 10px 18px -8px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,240,200,.4); text-shadow: 0 2px 0 #2a060a, 0 0 10px rgba(255,214,110,.4); }
+  button.act::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: -60%; width: 38%; pointer-events: none; transform: skewX(-22deg);
+    background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.7), rgba(255,255,255,0)); animation: v4sweep 3.8s ease-in-out infinite; }
+  @keyframes v4sweep { 0% { left: -60%; } 45% { left: 130%; } 100% { left: 130%; } }
+  button.act:active { transform: translateY(3px); box-shadow: 0 2px 0 #45060d, inset 0 0 0 1px rgba(255,240,200,.4); }
+  button[disabled] { opacity: .5; cursor: default; box-shadow: none; }
+  /* 発表演出オーバーレイ（#kzFx）: 深紅の幕＋選択肢パネル（実クラス構成に合わせた v4 皮） */
+  .kzFx { position: fixed; inset: 0; z-index: 90; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 18px 14px; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 38%, rgba(161,18,31,.5), rgba(22,5,9,.94) 70%); }
+  .kzFx.on { display: flex; }
+  .kzFxQ { font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; color: #ffe9a8; font-size: 16px; font-weight: 900; text-align: center; line-height: 1.6; margin-bottom: 14px; max-width: 560px; text-shadow: 0 2px 0 #2a060a, 0 0 12px rgba(242,207,114,.35); }
+  .kzFxPanels { display: flex; gap: 12px; width: 100%; max-width: 560px; }
+  .kzFxPanel { position: relative; flex: 1; min-width: 0; text-align: center; border-radius: 18px; padding: 12px; color: #33200f;
+    background: linear-gradient(180deg, rgba(255,250,236,.66), rgba(246,228,190,.6)) padding-box, url("portal/ui-v4-parchment.webp") center/cover padding-box, linear-gradient(135deg, #fff6cf, #d9a93f 18%, #fff1b8 36%, #b8862a 55%, #f7dc8c 74%, #9a6a1a) border-box;
+    border: 3px solid transparent;
+    box-shadow: 0 0 0 1.5px #3a2406, 0 0 0 3px rgba(242,207,114,.35), 0 14px 26px -10px rgba(0,0,0,.9), inset 0 0 0 1.5px #fff6d8, inset 0 0 18px rgba(120,76,20,.3);
+    transition: transform .45s ease, opacity .45s ease, box-shadow .45s ease; }
+  .kzFxPanel .lab { display: inline-block; min-width: 34px; padding: 4px 10px; border-radius: 9px; font-weight: 900; font-size: 17px; font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; color: #ffe9a8;
+    background: linear-gradient(180deg, #c1161f, #a1121f 45%, #5e0a12); border: 1px solid #f2cf72; box-shadow: inset 0 1px 0 rgba(255,235,180,.5); text-shadow: 0 1px 0 #2a060a; margin-bottom: 8px; }
+  .kzFxPanel img { width: 100%; border-radius: 12px; display: block; border: 2px solid #c9a050; }
+  .kzFxPanel .tx { font-size: 16px; font-weight: 900; line-height: 1.55; word-break: break-word; font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; color: #2a180b; }
+  .kzFxPanel .au { font-size: 13px; color: #5e4226; font-weight: 700; margin-top: 6px; }
+  .kzFxPanel.zoom { transform: scale(1.13); box-shadow: 0 0 0 4px #ffd94d, 0 0 24px rgba(242,207,114,.55), 0 18px 44px rgba(0,0,0,.5); }
+  .kzFxPanel.dim { opacity: .32; transform: scale(.94); }
+  .kzFxResult { display: none; text-align: center; margin-top: 20px; color: #f7ead0; }
+  .kzFxResult.on { display: block; }
+  .kzFxResult img { width: 180px; height: 180px; object-fit: cover; border-radius: 22px; border: 3px solid #d9a93f; box-shadow: 0 0 0 2px #3a2406, 0 14px 34px rgba(0,0,0,.5); }
+  .kzFxResult .big { font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; font-size: 25px; font-weight: 900; margin-top: 12px; color: #ffe9a8; text-shadow: 0 2px 0 #2a060a, 0 0 14px rgba(242,207,114,.4); }
+  .kzFxResult .sub2 { font-size: 14px; opacity: .85; margin-top: 4px; }
+  .kzFxDrop { animation: kzDrop .55s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes kzDrop { 0% { transform: translateY(-46px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+  .kzConfetti { position: absolute; width: 9px; height: 14px; border-radius: 2px; pointer-events: none; }
+  .kzFxSkip { color: rgba(255,233,168,.75); font-size: 12px; margin-top: 16px; }
+  .kzFxVideo { width: 100%; max-width: 560px; border-radius: 16px; background: #000; border: 2px solid #d9a93f; }
+  @media (prefers-reduced-motion: reduce) { button.act::after, .kzFxDrop { animation: none; } }
+
+  /* ===== v4 supplement: 実クラス構成の残り（見出し帯・選択肢ラップ・参加者行・状態ドット等） ===== */
+  header { text-align: center; padding: 6px 0 2px; }
+  .mascot { font-family: "Cinzel", "Hiragino Mincho ProN", "Hiragino Mincho Pro", serif; font-size: 12px; letter-spacing: .3em; padding-left: .3em; color: #d9b45c; font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+  .qPrompt { font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; font-size: 17px; font-weight: 900; line-height: 1.6; margin: 2px 0 12px; color: #2a180b; }
+  .choiceWrap { margin: 0 0 10px; }
+  .choiceWrap img { width: 100%; border-radius: 12px; display: block; margin: 0 0 8px; border: 2px solid #c9a050; }
+  .choiceWrap audio { width: 100%; display: block; margin: 0 0 8px; }
+  .why .src { color: #8a6a3a; font-size: 12px; }
+  .myRank img { width: 170px; height: 170px; object-fit: cover; border-radius: 20px; border: 3px solid #d9a93f; box-shadow: 0 0 0 2px #3a2406, 0 10px 22px rgba(60,30,0,.4); }
+  .myRank .rankName { font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; font-size: 22px; font-weight: 900; margin-top: 10px; color: #a1121f; }
+  .myRank .who { font-size: 13px; color: #5e4226; margin-top: 2px; }
+  .kwWho img { width: 150px; height: 150px; object-fit: cover; border-radius: 20px; border: 3px solid #d9a93f; box-shadow: 0 0 0 2px #3a2406, 0 10px 22px rgba(60,30,0,.4); }
+  .kwWho .rankName { font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; font-size: 21px; font-weight: 900; margin-top: 10px; color: #2a180b; }
+  .kwWho .who { font-size: 13px; color: #5e4226; margin-top: 2px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; background: #b8a888; box-shadow: inset 0 1px 2px rgba(0,0,0,.35); }
+  .dot.ok { background: #2fbf71; }
+  .dot.ex { background: #e8b93e; }
+  .down { color: #c0272d; font-weight: 900; }
+  button.snd.on { background: linear-gradient(180deg, #3ecf7a, #2fbf71 55%, #1f9d57); color: #fff; border-color: #146c3c; box-shadow: 0 3px 0 #146c3c, inset 0 1px 0 rgba(255,255,255,.5); text-shadow: 0 1px 1px rgba(0,60,30,.5); }
+
+  /* ===== v4 supplement 2: 観戦ページ固有（フェーズ帯・チャンネル・選択肢・音ボタン） ===== */
+  .phase { display: block; width: max-content; max-width: 100%; margin: 0 auto 16px; padding: 5px 18px; text-align: center; font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; font-weight: 700; font-size: 13.5px; letter-spacing: .12em; color: #ffe9a8;
+    background: linear-gradient(180deg, #c1161f, #a1121f 45%, #5e0a12); border: 1.5px solid #f2cf72; border-radius: 999px;
+    box-shadow: inset 0 1px 0 rgba(255,235,180,.55), 0 3px 6px rgba(0,0,0,.45); text-shadow: 0 1px 0 #2a060a; }
+  .chanBar { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; margin: 0 0 6px; }
+  .chan { flex: 0 0 auto; max-width: 180px; text-align: left; border: 2px solid #f2cf72; border-radius: 14px; padding: 8px 12px; cursor: pointer; font-family: inherit; color: #ffe9a8;
+    background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0) 48%), linear-gradient(180deg, #2a3160, #171d3d 60%, #10142c);
+    box-shadow: 0 3px 0 #0a0d1e, inset 0 1px 0 rgba(255,244,196,.3); }
+  .chan.on { outline: 3px solid #d9a93f; outline-offset: 1px; }
+  .chan:active { transform: translateY(2px); box-shadow: 0 1px 0 #0a0d1e; }
+  .chan .cnm { display: block; font-weight: 900; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chan .crk { display: block; font-size: 11.5px; color: #c9b98a; margin-top: 2px; white-space: nowrap; }
+  .choice { position: relative; display: block; width: 100%; text-align: left; margin-top: 10px; border: 2px solid #c9a050; border-radius: 14px; padding: 13px 14px; font-size: 15.5px; font-weight: 700; font-family: inherit; color: #33200f; cursor: pointer;
+    background: linear-gradient(180deg, #fffaf0, #f1dcae); box-shadow: 0 3px 0 #b8862a, inset 0 1px 0 #fff; }
+  .choice .lab { display: inline-block; min-width: 30px; font-weight: 900; font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; color: #a1121f; }
+  .choice.picked { border-color: #7a5210; background: linear-gradient(180deg, #fff4c4, #f2cf72 55%, #d2a13c); color: #3a2404; box-shadow: 0 3px 0 #6a460c, 0 0 12px rgba(242,207,114,.55); }
+  .choice.correct { border-color: #1d7a3a; background: linear-gradient(180deg, #f2fff4, #c4eccd); color: #14532d; box-shadow: 0 3px 0 #1d7a3a, 0 0 12px rgba(60,200,110,.4); }
+  .choice.wrong { border-color: #a1121f; background: linear-gradient(180deg, #fff1f0, #f3c1bd); color: #6d0d16; box-shadow: 0 3px 0 #a1121f; }
+  .choice.gold { border-color: #9a6a1a; background: linear-gradient(180deg, #fff6cf, #f2cf72 55%, #d9a93f); color: #3a2404; box-shadow: 0 3px 0 #8a5f10, 0 0 14px rgba(242,207,114,.6); }
+  .choice[disabled] { opacity: .8; cursor: default; }
+  button.snd { width: 100%; margin-top: 10px; border: 2px solid #9a6a1a; border-radius: 14px; padding: 11px 10px; font-size: 14.5px; font-weight: 900; font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; letter-spacing: .1em; color: #5a3a08; cursor: pointer;
+    background: linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,.08) 48%, rgba(255,255,255,0)), linear-gradient(180deg, #f7dc8c, #e3b954);
+    box-shadow: 0 3px 0 #8a5f10, inset 0 0 0 1px rgba(255,250,225,.55); text-shadow: 0 1px 0 rgba(255,250,220,.6); }
 </style>
 </head>
 <body>
