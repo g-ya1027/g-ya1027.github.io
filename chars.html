@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-radio-chars v16 -->
+<!-- spoon-radio-chars v17 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -63,6 +63,7 @@
   <h1 class="title">⚔️バトルゲーム・ラジオネーム名鑑</h1>
   <p class="sub" id="headSub">読み込み中…</p>
   <div id="regBar"></div>
+  <div id="newRegBar"></div>
   <div id="main"></div>
   <div class="note">
     ※このページのイラストは、ラジオネームのプレゼントとしてAIで生成したものです。ご本人の個人利用（アイコン・待ち受けなど）は自由ですが、販売などの商用利用はご遠慮ください。<br>
@@ -89,7 +90,7 @@
 var qs = '';
 try { qs = String(location.search || '');} catch (e) {}
 if (!/[?&]debug=1(&|$)/.test(qs)) return;
-var PAGE_MARKER = "spoon-radio-chars v16";
+var PAGE_MARKER = "spoon-radio-chars v17";
 var state = { login: '未実施', lastNode: '', lastOk: null, lastTime: ''};
 function pad2(n) { return ('0' + n).slice(-2);}
 function nowText() { var d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());}
@@ -383,6 +384,7 @@ init();
     noticeMsg = '';
     // game200 再監査2 WARN1: ログアウトでも登録まわりの途中状態は初期化する
     resetRegUi();
+    newRegUi.mode = '';
     load();
   }
   // 自分のページ内の登録セクション（属性確認→名前・PIN→コード発行→完了検知）
@@ -503,6 +505,118 @@ init();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
     } else { fallbackCopy(text); done(); }
+  }
+  // ===== G-100（game209）: 行に紐づかない新規登録フォーム =====
+  // ラジオネームがまだ無い人（＝名鑑に自分の行が無い人）でも登録できる入口。
+  // 保留登録は照合キーなし（{ name, loginHash, t } だけ）で置き、属性の希望は
+  // 受けない（属性はラジオネームが付いてから決める）。本人がコードを配信
+  // チャットに貼ると、bot が確定の瞬間に記録（名前なし・token 発行）を作り、
+  // regByHash に token を書く。完了の検知は自分のページの登録と同じ見張り方。
+  var newRegUi = { open: false, name: '', pin: '', code: '', hash: '', deadline: 0, timer: null, mode: '' };
+  function renderNewReg() {
+    var bar = document.getElementById('newRegBar');
+    if (!bar) return;
+    // 登録済み（セッションあり）の人には出さない
+    var mode = sessionToken ? 'hidden' : (newRegUi.code ? 'code' : (newRegUi.open ? 'open' : 'closed'));
+    if (mode === newRegUi.mode && bar.innerHTML) return;
+    // 入力中（名前・PIN のフォーカスがある間）は描き直さない
+    var ae = document.activeElement;
+    if (newRegUi.open && !newRegUi.code && ae && bar.contains(ae) && ae.tagName === 'INPUT') return;
+    newRegUi.mode = mode;
+    if (mode === 'hidden') { bar.innerHTML = ''; return; }
+    if (mode === 'closed') {
+      bar.innerHTML = '<div class="card"><div class="lbl" style="margin-top:0">📝 まだ登録していない方へ</div>'
+        + '<div class="msg" style="text-align:left">ラジオネームが無くても、リスナー登録ができます。登録すると船室（ポータル）に入れるようになります。</div>'
+        + '<button type="button" class="act" id="newRegStartBtn">登録する</button></div>';
+      var sb = document.getElementById('newRegStartBtn');
+      if (sb) sb.addEventListener('click', function () { newRegUi.open = true; newRegUi.mode = ''; renderNewReg(); });
+      return;
+    }
+    var html = '<div class="card"><div class="lbl" style="margin-top:0">📝 リスナー登録（新規）</div>'
+      + '<div class="msg" style="text-align:left">名前と暗証番号（4桁）を決めて、発行されるコードを配信のチャットに貼ると登録が完了します。</div>'
+      + '<input type="text" class="txtin" id="newRegName" placeholder="名前（Spoonのニックネーム）" value="' + esc(newRegUi.name || '') + '">'
+      + '<input type="password" class="txtin" id="newRegPin" placeholder="暗証番号（4桁の数字）を決めてね" inputmode="numeric" maxlength="4" value="' + esc(newRegUi.pin || '') + '">';
+    if (!newRegUi.code) {
+      html += '<button type="button" class="act" id="newRegIssueBtn" style="margin-top:8px">コマンドコードを発行する</button>';
+    } else {
+      html += '<div class="lbl">このコードを配信のチャットに貼ってね</div>'
+        + '<div class="regcode">!登録 ' + esc(newRegUi.code) + '</div>'
+        + '<button type="button" class="act" id="newRegCopyBtn">📋 コードをコピー</button>'
+        + '<div class="msg">有効期限は10分です。貼ると登録が完了します（この画面は開いたままにしてね）。</div>';
+    }
+    html += '<div class="msg" id="newRegMsg"></div></div>';
+    bar.innerHTML = html;
+    var nameEl = document.getElementById('newRegName');
+    if (nameEl) nameEl.addEventListener('input', function () { newRegUi.name = nameEl.value; });
+    var pinEl = document.getElementById('newRegPin');
+    if (pinEl) pinEl.addEventListener('input', function () { newRegUi.pin = pinEl.value; });
+    var ib = document.getElementById('newRegIssueBtn');
+    if (ib) ib.addEventListener('click', issueNewRegCode);
+    var cb = document.getElementById('newRegCopyBtn');
+    if (cb) cb.addEventListener('click', function () {
+      var msg = document.getElementById('newRegMsg');
+      var text = '!登録 ' + newRegUi.code;
+      function done() { if (msg) msg.textContent = 'コピーしました♪ 配信のチャットに貼ってね'; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
+    });
+  }
+  function issueNewRegCode() {
+    var msg = document.getElementById('newRegMsg');
+    var name = newRegUi.name || ((document.getElementById('newRegName') || {}).value || '');
+    var pin = newRegUi.pin || ((document.getElementById('newRegPin') || {}).value || '');
+    if (!normRegName(name)) { if (msg) msg.textContent = '名前を入れてね'; return; }
+    if (!/^\d{4}$/.test(pin)) { if (msg) msg.textContent = '暗証番号は4桁の数字で決めてね'; return; }
+    if (!DB_URL || !ROOM_ID) { if (msg) msg.textContent = '接続先が未設定です（DJ側の設定待ち）'; return; }
+    if (msg) msg.textContent = '発行中…';
+    regLoginHash(name, pin).then(function (hash) {
+      if (!hash) { var m0 = document.getElementById('newRegMsg'); if (m0) m0.textContent = 'この端末では登録機能が使えませんでした'; return; }
+      var code = String(Math.floor(100000 + Math.random() * 900000));
+      // キーなし保留登録: 照合キー・属性は付けない（bot が確定時に記録を作る）
+      var payload = { name: String(name).slice(0, 60), loginHash: hash, t: Date.now() };
+      fetch(DB_URL + '/rooms/' + encodeURIComponent(ROOM_ID) + '/regPending/' + code + '.json', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+      }).then(function (r) {
+        if (!r.ok) throw new Error('put failed');
+        newRegUi.code = code;
+        newRegUi.hash = hash;
+        newRegUi.deadline = Date.now() + 10 * 60 * 1000;
+        newRegUi.mode = '';
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        renderNewReg();
+        startNewRegPoll();
+      }).catch(function () {
+        var m2 = document.getElementById('newRegMsg');
+        if (m2) m2.textContent = '発行できませんでした（時間をおいてもう一度）';
+      });
+    });
+  }
+  function startNewRegPoll() {
+    if (newRegUi.timer) clearInterval(newRegUi.timer);
+    newRegUi.timer = setInterval(function () {
+      if (!newRegUi.code) { clearInterval(newRegUi.timer); newRegUi.timer = null; return; }
+      if (Date.now() > newRegUi.deadline) {
+        clearInterval(newRegUi.timer); newRegUi.timer = null;
+        newRegUi.code = '';
+        newRegUi.mode = '';
+        renderNewReg();
+        var m = document.getElementById('newRegMsg');
+        if (m) m.textContent = 'コードの有効期限が切れました。もう一度発行してね';
+        return;
+      }
+      fetchRegByHash(newRegUi.hash).then(function (data) {
+        if (data && data.token) {
+          clearInterval(newRegUi.timer); newRegUi.timer = null;
+          newRegUi.code = '';
+          saveSession(newRegUi.hash);
+          sessionToken = data.token;
+          noticeMsg = '登録できました♪';
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          refreshMyKey().then(function () { viewKey = myKey; regBarMode = ''; newRegUi.mode = ''; load(); });
+        }
+      });
+    }, 3000);
   }
   // 送信した操作が反映されたかを見張る係。bot から個別の返事は来ないので、公開データの変化で判定します。
   // 一定時間たっても変わらなければ、端末ロックで断られたものとして案内を出します。
@@ -769,7 +883,7 @@ init();
     if (viewKey) {
       me = null;
       for (var i = 0; i < people.length; i++) if (people[i].matchKey === viewKey) me = people[i];
-      if (me) { renderMe(); renderRegBar(); return; }
+      if (me) { renderMe(); renderRegBar(); renderNewReg(); return; }
     } else {
       // game200 再監査2 WARN2: 一覧表示では me を放置せず、セッションの
       // 本人に引き直す（ログイン中に他人のページ→「一覧に戻る」と辿っても、
@@ -781,6 +895,7 @@ init();
     }
     renderRoster();
     renderRegBar();
+    renderNewReg();
   }
   function renderRoster() {
     subEl.textContent = 'バトルゲームはマイページからプレイ可能、自分のカードをタップするとマイページが開くよ';
@@ -789,7 +904,10 @@ init();
     // 自分のページ（登録フォーム）にたどり着けない。ギャラリーの下に名前行の
     // 区画を足し、完成カードと同じ流儀（ページ内状態で照合キーをセット）で
     // 自分のページを開けるようにする。ギャラリー自体は従来どおり ready のみ。
-    var pending = people.filter(function (p) { return !(p.status === 'ready' && p.pair); });
+    // game209（G-100）: 準備中セクションに出すのは「ラジオネームあり・絵待ち」の
+    // 人だけ。名前なし登録者の行はデータ（chars.json）には載るが、名鑑の見た目には
+    // 出さない（追加決定2）。名前なしの人は上部の新規登録フォーム／ログインから入る
+    var pending = people.filter(function (p) { return !(p.status === 'ready' && p.pair) && p.radioName; });
     if (!ready.length && !pending.length) { mainEl.innerHTML = '<div class="card"><div class="pending">まだ公開されたキャラはいません。<br>ラジオネームが付くと、ここに載ります。</div></div>'; return; }
     var html = '';
     if (!ready.length) {
@@ -846,7 +964,14 @@ init();
   function renderMe() {
     var p = me;
     subEl.textContent = p.nickname + ' さんのページ';
-    var html = '<div class="card"><button type="button" class="sub2" id="backToRosterBtn" style="margin-top:0">← 一覧に戻る</button><div class="pname">' + esc(p.nickname) + '</div><div class="rname">ラジオネーム『' + esc(p.radioName) + '』</div>';
+    var html = '<div class="card"><button type="button" class="sub2" id="backToRosterBtn" style="margin-top:0">← 一覧に戻る</button><div class="pname">' + esc(p.nickname) + '</div>';
+    // game209（G-100）: 名前なし登録者はキャラ選択 UI ではなく「登録済み・
+    // ラジオネーム待ち」の表示に分岐させる（キャラ作りは名前が付いてから）
+    if (!p.radioName) {
+      html += '<div class="rname">登録済み（ラジオネーム待ち）</div>';
+      html += '<div class="pending">🎨 ラジオネームが付くと、あなたのキャラ作りが始まるよ。<br>配信に通うとラジオネームが付きます。楽しみに待っててね。</div>';
+    } else {
+    html += '<div class="rname">ラジオネーム『' + esc(p.radioName) + '』</div>';
     if (p.status !== 'ready' || !p.pair) {
       html += '<div class="pending">🎨 キャラは準備中です。<br>できたらこのページに載ります。楽しみに待っててね。</div>';
     } else if (!p.chosen) {
@@ -872,6 +997,7 @@ init();
         html += '<button type="button" class="act" id="rerollBtn" style="margin-top:8px">再抽選を申請する</button>';
         html += '<div class="msg">申請すると1週間は再抽選できません。</div>';
       }
+    }
     }
     html += '<a class="dl" href="pet.html" style="background:linear-gradient(90deg,#ffc95e,#ff9d2e);color:#5d3a00">🐾 ペットに会いに行く</a>';
     html += regSectionHtml(p);
