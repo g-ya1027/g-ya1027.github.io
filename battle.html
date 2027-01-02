@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-battle-page v39 -->
+<!-- spoon-battle-page v40 -->
 <!-- ultvideos:31c39a7f6458cd76|ultvoices:e0f34c75d8593d9a|ultbgms:4afd10ad6352a04f|ultvoicevols:8e0d8dc809c4dc15|ultbgmvols:51e009e9b5df9d47|trialroster:f4e0e8ba42da1b88 -->
 <html lang="ja">
 <head>
@@ -300,7 +300,7 @@
 var qs = '';
 try { qs = String(location.search || '');} catch (e) {}
 if (!/[?&]debug=1(&|$)/.test(qs)) return;
-var PAGE_MARKER = "spoon-battle-page v39";
+var PAGE_MARKER = "spoon-battle-page v40";
 var state = { login: '未実施', lastNode: '', lastOk: null, lastTime: ''};
 function pad2(n) { return ('0' + n).slice(-2);}
 function nowText() { var d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());}
@@ -1327,6 +1327,10 @@ init();
     if (v !== 'battle' && v !== 'training') hideEncounter87();
     // game90: 結果画面（対戦／訓練ビュー）を離れたら結果BGMを止め、タイトルBGMへ戻す
     if (v !== 'battle' && v !== 'training' && resultBgm) { stopResultBgm90(); startTitleBgm(); }
+    // game208再監査対応: 待機画面を離れたら待機タイマーを止め、対戦画面を
+    // 離れたらミラー購読を解除する（離脱後の余分な読み取り・ポーリング残留を防ぐ）
+    if (v !== 'queue') leaveQueue();
+    if (v !== 'battle') unsubscribeMirror();
     renderAll();
   }
 
@@ -1449,9 +1453,15 @@ init();
       if (bgmAudio) bgmAudio.pause();
       if (battleBgm) battleBgm.pause();
       if (resultBgm) resultBgm.pause();
+      // game208再監査対応: タブを離れたらミラー購読も止める（バックグラウンド読み取りの残留防止）
+      unsubscribeMirror();
     } else {
       // 画面に戻ったら presence を即時書き直す（バックグラウンドでタイマーが絞られても不戦敗にしないため・§9.2.9）
       writePresence();
+      // game208再監査対応: 対戦画面のまま戻ってきたらミラー購読を再開する。
+      // ただし結果確定後（finished／voided）は再開しない（再監査WARN: 結果画面の
+      // まま離脱→復帰で購読が残留し、セッション削除時に結果画面が上書きされる）
+      if (view === 'battle' && battleId && (!mirror || (mirror.status !== 'finished' && mirror.status !== 'voided'))) subscribeMirror();
       if (soundMode === 'normal') {
         if (bgmAudio) bgmAudio.play().catch(function () {});
         if (battleBgm) battleBgm.play().catch(function () {});
@@ -1561,6 +1571,9 @@ init();
     loginVia177 = false;
     token = '';
     myHash = null;
+    // game208再監査対応: ログアウトでも待機タイマーとミラー購読を後始末する
+    leaveQueue();
+    unsubscribeMirror();
     view = 'roster';
     renderAll();
     renderRegBar177();
@@ -1591,6 +1604,9 @@ init();
   var mirrorRef = null;
   var mirrorPoll = null;
   var mirrorGotData = false;
+  var mirrorGen208 = 0; // game208再監査対応: 購読の世代（解除後に届いた予備読み取り応答を捨てる）
+  var lastSdkAt = 0; // game208再監査対応: SDK 経由でミラーを最後に受信した時刻（予備読み取りの再開判定）
+  var mirrorJson = 'null'; // game208再監査対応: 表示中ミラーの JSON スナップショット（予備読み取りの変化判定）
   var lastHistLen = 0;
   var lastTurnKey = '';
   var resultPlayed = false;
@@ -1776,18 +1792,46 @@ init();
   // ===== S5c PvP マッチング待機（§9.4.2・Phase 3） =====
   var queueStartedAt = 0;
   var queueTimer = null;
+  // game208再監査対応: 待機セッションの世代。キャンセル直後に再待機すると、
+  // 前の待機で送った照会の応答（waitAck は最大約18秒かかる）が遅れて届き、
+  // busy を握ったまま新しい待機の照会を抑止したり、古い応答で誤って遷移したり
+  // する。世代が変わった応答は捨て、busy は入室・離脱のたびにリセットする
+  var queueEpoch208 = 0;
   function enterQueue() {
+    queueEpoch208++;
+    queueProbeBusy = false;
     queueStartedAt = Date.now();
     startPresence();
     switchView('queue');
     if (queueTimer) clearInterval(queueTimer);
     queueTimer = setInterval(function () {
       renderQueue();
+      probeQueueSession();
       loadData(function () { checkQueueState(); });
     }, 3000);
   }
   function leaveQueue() {
     if (queueTimer) { clearInterval(queueTimer); queueTimer = null; }
+    queueProbeBusy = false;
+  }
+  // game208: 待機の結果は battle.json（GitHub 公開）経由だと、公開の最小間隔（60秒）と
+  // Pages の反映待ちで、NPC フォールバック対戦が無操作敗北になる（約90秒）までに
+  // 間に合わないことがある。待機中は中継（battleOps／battleAcks）へ resume 照会も送り、
+  // 進行中セッション（成立・フォールバック）があれば即座に対戦画面へ移る。
+  var queueProbeBusy = false;
+  function probeQueueSession() {
+    if (view !== 'queue' || queueProbeBusy || TEST_MODE) return;
+    queueProbeBusy = true;
+    var ep208 = queueEpoch208;
+    sendIntent('resume', {}, function (ok, reason, info) {
+      if (ep208 !== queueEpoch208) return; // 前の待機の応答は捨てる（busy は現世代が管理する）
+      queueProbeBusy = false;
+      if (view !== 'queue') return;
+      if (ok && info && info.battleId) {
+        leaveQueue();
+        enterBattle(info.battleId);
+      }
+    });
   }
   // 待機の結果（成立・NPCフォールバック・取り消し）は battle.json の lastAction で届く
   function checkQueueState() {
@@ -1923,7 +1967,7 @@ init();
     battleId = id;
     resumeBattleId = id;
     battleFresh87 = !(opts && opts.resume); // game87: 再入場・再接続ではエンカウント画面を出さない
-    mirror = null; lastHistLen = 0; lastTurnKey = ''; resultPlayed = false; sentTurnNo = -1; mirrorGotData = false;
+    mirror = null; lastHistLen = 0; lastTurnKey = ''; resultPlayed = false; sentTurnNo = -1; mirrorGotData = false; lastSdkAt = 0; mirrorJson = 'null';
     resetAnim86(id);
     view = 'battle';
     if (bgmAudio) { bgmAudio.pause(); bgmAudio = null; }
@@ -1941,22 +1985,30 @@ init();
       if (window.firebase && window.firebase.database) {
         if (!window.firebase.apps || !window.firebase.apps.length) window.firebase.initializeApp({ databaseURL: DB_URL });
         mirrorRef = window.firebase.database().ref('rooms/' + ROOM_ID + '/battleSessions/' + battleId);
-        mirrorRef.on('value', function (snap) { mirrorGotData = true; setMirror(snap.val()); });
+        mirrorRef.on('value', function (snap) { mirrorGotData = true; lastSdkAt = Date.now(); setMirror(snap.val()); });
         usedSdk = true;
       }
     } catch (e) { usedSdk = false; }
-    if (!usedSdk || true) {
-      // SDK が読み込めない環境向けの予備: 2秒間隔の読み取り（SDK が生きていれば重ねて無害）
-      mirrorPoll = setInterval(function () {
-        if (usedSdk && mirrorGotData) return;
-        fetch(DB_URL + '/rooms/' + ROOM_ID + '/battleSessions/' + battleId + '.json')
-          .then(function (r) { return r.json(); })
-          .then(function (m) { setMirror(m); })
-          .catch(function () {});
-      }, 2000);
-    }
+    // SDK が読み込めない環境向けの予備読み取り（2秒間隔）。
+    // game208再監査対応: 再開条件は「SDK の最終受信から35秒超の途絶」とする。
+    // 手番待ちは最大30秒の無変化があり得るため、短い閾値では SDK 正常時にも
+    // 発火してしまう。途絶と判断した後は読み取りを続けるが、内容に変化が
+    // 無い応答では setMirror（全再描画）を呼ばない
+    var gen208 = ++mirrorGen208;
+    mirrorPoll = setInterval(function () {
+      if (usedSdk && mirrorGotData && (Date.now() - lastSdkAt < 35000)) return;
+      fetch(DB_URL + '/rooms/' + ROOM_ID + '/battleSessions/' + battleId + '.json')
+        .then(function (r) { return r.json(); })
+        .then(function (m) {
+          if (gen208 !== mirrorGen208) return; // 購読解除・再購読の後に届いた応答は捨てる
+          if (JSON.stringify(m == null ? null : m) === mirrorJson) return;
+          setMirror(m);
+        })
+        .catch(function () {});
+    }, 2000);
   }
   function unsubscribeMirror() {
+    mirrorGen208++; // 飛んでいる予備読み取りの応答を無効化する
     if (mirrorRef) { try { mirrorRef.off(); } catch (e) {} mirrorRef = null; }
     if (mirrorPoll) { clearInterval(mirrorPoll); mirrorPoll = null; }
   }
@@ -2435,6 +2487,7 @@ init();
     train.lastDmg86 = null;
   }
   function setMirror(m) {
+    mirrorJson = JSON.stringify(m == null ? null : m); // game208再監査対応: 予備読み取りの変化判定用
     mirror = m;
     if (!m) { renderBattle(); return; }
     // PvP 対戦中は専用BGM（bgm.pvp）に切り替える（Phase 3。NPC／GK戦は bgm.battle のまま）
@@ -2490,6 +2543,9 @@ init();
     if (holdFinish86) anim86.finishPending = true;
     if (m.status === 'finished' && !resultPlayed && !holdFinish86) {
       resultPlayed = true;
+      // game208再監査対応: 結果が確定した対戦はこれ以上変化しないため、結果画面を
+      // 開いたままにしても読み取りが残らないよう購読を止める
+      unsubscribeMirror();
       var ms = mySideIndex();
       // game90: 結果音は SE から結果BGM（bgm.win/lose/draw）への切り替えにする
       // （playResultBgm90 が対戦BGM・タイトルBGMを止める。無効試合は従来どおりタイトルBGMへ）
@@ -2504,6 +2560,8 @@ init();
       resumeBattleId = null;
       setTimeout(loadData, 2500);
     }
+    // game208再監査対応: 無効になった対戦も変化しないため購読を止める
+    if (m.status === 'voided') unsubscribeMirror();
     renderBattle();
   }
   function hpBar(p) {
