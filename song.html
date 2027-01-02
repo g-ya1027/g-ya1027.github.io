@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-song-request v4 -->
+<!-- spoon-song-request v5 -->
 <!-- song-request-state: open -->
 <html lang="ja">
 <head>
@@ -309,8 +309,14 @@ return { tags: tags, counts: counts};
     var lines = materialLines(myMaterial);
     box.textContent = lines.length ? lines.join(String.fromCharCode(10)) : '素材がまだ見つかりませんでした。下の「足したいこと」に、曲に入れたいことを書いて送ってね。';
   }
+  // game209（G-100）: 名鑑で自分の行が見つかったかと、その行のラジオネーム。
+  // ①蓄積データ型の送信前チェック（名前なし登録者の案内）に使う
+  var myRowFound = false;
+  var myRadioName = '';
   function loadMaterial() {
     myMaterial = null;
+    myRowFound = false;
+    myRadioName = '';
     renderMaterial();
     var found = { nickname: '', radioName: '', attr: '', battleLevel: 0, battleRank: '', battleWins: 0, stampDays: 0, petSpeciesName: '', petName: '', petStageName: '' };
     var p1 = fetch('chars.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
@@ -325,6 +331,8 @@ return { tags: tags, counts: counts};
           for (var i = 0; i < chars.people.length; i++) {
             var person = chars.people[i];
             if (person && person.matchKey === mk) {
+              myRowFound = true;
+              myRadioName = person.radioName || '';
               found.nickname = person.nickname || '';
               found.radioName = person.radioName || '';
               if (person.battle) {
@@ -437,6 +445,10 @@ return { tags: tags, counts: counts};
     var type = currentType();
     var target = currentTarget();
     if (type === 'data' && (!myToken || !sessionHash)) { statusEl.textContent = '① 蓄積データから作るにはログインが必要です。「①」の欄からログインしてね'; return; }
+    // game209（G-100）: ①はラジオネームが付いてからの機能。自分の行が
+    // 見つかっていて名前がまだ無い人は、bot 側で破棄される前にここで案内する
+    // （行が見つからない場合は bot 側の判定に委ねる）
+    if (type === 'data' && myRowFound && !myRadioName) { statusEl.textContent = '① 蓄積データから作るは、ラジオネームが付いてから使えます。② 心理テスト・③ 手入力は今でも送れます'; return; }
     if (!DB_URL || !ROOM_ID) { statusEl.textContent = '接続先が未設定です（DJ側の設定待ち）'; return; }
     var senderName = '';
     if (myToken) {
