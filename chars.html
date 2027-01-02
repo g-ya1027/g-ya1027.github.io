@@ -1,66 +1,122 @@
 <!DOCTYPE html>
-<!-- spoon-radio-chars v17 -->
+<!-- spoon-radio-chars v18 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>🎨 ⚔️バトルゲーム・ラジオネーム名鑑 | イメージキャラ</title>
 <style>
+  /* ===== game210 v4統合: こはく v4（ソシャゲ風・海賊船室） ===== */
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; color: #fff; background-color: #0b0821;
-    background-image: radial-gradient(620px 320px at 12% -5%, rgba(255,46,136,.38), rgba(255,46,136,0) 60%), radial-gradient(720px 360px at 92% -10%, rgba(25,191,255,.32), rgba(25,191,255,0) 60%), radial-gradient(560px 520px at 50% 112%, rgba(123,47,247,.38), rgba(123,47,247,0) 62%), radial-gradient(circle, rgba(255,255,255,.5) 1px, rgba(255,255,255,0) 1.7px);
-    background-size: auto, auto, auto, 110px 110px; background-attachment: fixed; min-height: 100vh; }
-  .wrap { max-width: 560px; margin: 0 auto; padding: 18px 14px 40px; }
-  .mascot { text-align: center; font-size: 14px; letter-spacing: .25em; color: #ffd9ec; text-shadow: 0 0 10px rgba(255,79,163,.8); }
-  h1.title { text-align: center; margin: 4px 0 0; font-size: 34px; font-size: clamp(17px, 5.5vw, 32px); white-space: nowrap; font-weight: 900; line-height: 1.25;
-    background: linear-gradient(180deg, #fff6c9 5%, #ffd34d 35%, #ff9d2e 62%, #ffe98a 96%); -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 3px 0 #7a2c00) drop-shadow(0 8px 16px rgba(0,0,0,.55)); }
-  .sub { text-align: center; font-size: 13.5px; color: #cfc6ff; line-height: 1.7; margin: 10px 0 16px; }
-  .card { background: linear-gradient(180deg, rgba(43,30,96,.92), rgba(20,14,54,.95)); border: 2px solid #d9a441; border-radius: 16px; padding: 14px; margin: 0 0 14px; box-shadow: 0 8px 18px rgba(0,0,0,.45); }
-  .pname { font-size: 17px; font-weight: 900; }
-  .rname { font-size: 13px; color: #ffd34d; font-weight: 700; margin-top: 2px; }
-  img.char { width: 100%; border-radius: 12px; display: block; background: #171038; }
+  body { margin: 0; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; color: #f3e3bf; background-color: #120b06;
+    background-image: linear-gradient(180deg, rgba(8,5,2,.55), rgba(10,14,26,.86) 32%, rgba(8,10,20,.9)), url("portal/ui-v4-wood.webp"), url("portal/ui-v4-cabin-bg.webp");
+    background-size: auto, 640px auto, cover; background-position: 0 0, 50% 0, 50% 100%; background-repeat: no-repeat, repeat-y, no-repeat; background-blend-mode: normal, multiply, normal; min-height: 100vh; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 8px 14px 40px; }
+  /* ヒーロー: 船室の天井写真＋金属フレームのバナー */
+  .v4hero { position: relative; overflow: hidden; padding: 168px 14px 16px; }
+  .v4heroBg { position: absolute; inset: 0; background: url("portal/ui-v4-cabin-top.webp") 50% 40%/cover no-repeat; }
+  .v4heroBg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,5,2,.12) 0%, rgba(8,5,2,.05) 40%, rgba(10,12,22,.96) 100%); }
+  .v4hero::before, .v4hero::after { content: ""; position: absolute; width: 12px; height: 12px; z-index: 2; pointer-events: none;
+    background: radial-gradient(circle, #fffdf0 0 18%, #ffe9a0 30%, rgba(255,220,120,0) 70%); clip-path: polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%); animation: v4twinkle 3.6s ease-in-out infinite; }
+  .v4hero::before { left: 26px; top: 52px; }
+  .v4hero::after { right: 30px; top: 96px; width: 9px; height: 9px; animation-delay: 1.1s; }
+  @keyframes v4twinkle { 0%,100% { opacity: 0; transform: translateY(6px) scale(.4) rotate(0deg); } 50% { opacity: .95; transform: translateY(-8px) scale(1) rotate(45deg); } }
+  .v4banner { position: relative; z-index: 1; max-width: 532px; margin: 0 auto; padding: 14px 10px; border-radius: 18px; text-align: center;
+    background: linear-gradient(180deg, rgba(28,18,10,.82), rgba(12,8,5,.9)) padding-box, linear-gradient(135deg, #fff6cf, #c9962f 25%, #fff1b8 50%, #a8781e 75%, #f7dc8c) border-box;
+    border: 4px solid transparent;
+    box-shadow: 0 0 0 2px #3a2406, 0 0 0 4px rgba(242,207,114,.45), 0 0 24px rgba(242,207,114,.38), 0 16px 30px -12px rgba(0,0,0,.95), inset 0 0 0 1px rgba(255,244,196,.35), inset 0 0 18px rgba(242,207,114,.18); }
+  .v4banner::before, .card::before { content: ""; position: absolute; inset: -15px; pointer-events: none; z-index: 5;
+    background: url("portal/ui-v4-corner-tl.webp") left top/52px no-repeat, url("portal/ui-v4-corner-tr.webp") right top/52px no-repeat, url("portal/ui-v4-corner-bl.webp") left bottom/52px no-repeat, url("portal/ui-v4-corner-br.webp") right bottom/52px no-repeat; }
+  .mascot { font-family: "Cinzel", "Hiragino Mincho ProN", "Hiragino Mincho Pro", serif; font-weight: 700; font-size: 16px; letter-spacing: .42em; padding-left: .42em; color: #f8dc86; filter: drop-shadow(0 1px 0 #3a2406); }
+  h1.title { margin: 6px 0 0; font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", "Yu Mincho", serif; font-weight: 900; font-size: clamp(16px, 4.9vw, 24px); white-space: nowrap; letter-spacing: .01em; line-height: 1.3;
+    color: #ffdf7e; -webkit-text-stroke: 1.2px #4a2a06;
+    text-shadow: 0 -1px 0 #fffbe0, 0 1px 0 #d9ae56, 0 2px 0 #9a6f1c, 0 3px 4px rgba(0,0,0,.5), 0 0 16px rgba(255,214,110,.65); }
+  .ornament { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 9px 0 0; }
+  .ornament span { height: 2px; width: 80px; background: linear-gradient(90deg, rgba(242,207,114,0), #f6dc90); }
+  .ornament span:last-child { background: linear-gradient(90deg, #f6dc90, rgba(242,207,114,0)); }
+  .ornament i { width: 8px; height: 8px; transform: rotate(45deg); background: linear-gradient(135deg, #fff6cf, #d9a93f); box-shadow: 0 0 8px rgba(255,230,150,.9); }
+  .sub { text-align: center; font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; font-weight: 600; font-size: 12.5px; color: #f3e3bf; line-height: 1.9; letter-spacing: .02em; text-shadow: 0 1px 3px rgba(0,0,0,.9); margin: 10px 2px 18px; }
+  /* 羊皮紙カード: 太い金の金属フレーム＋飾り角 */
+  .card { position: relative; border-radius: 20px; padding: 24px 18px 20px; margin: 0 0 20px; color: #33200f;
+    background: linear-gradient(180deg, rgba(255,250,236,.62), rgba(246,228,190,.55)) padding-box, url("portal/ui-v4-parchment.webp") center/cover padding-box, linear-gradient(135deg, #fff6cf 0%, #d9a93f 18%, #fff1b8 36%, #b8862a 55%, #f7dc8c 74%, #9a6a1a 100%) border-box;
+    border: 5px solid transparent;
+    box-shadow: 0 0 0 2px #3a2406, 0 0 0 4px rgba(242,207,114,.4), 0 0 18px rgba(242,207,114,.28), 0 16px 28px -12px rgba(0,0,0,.95), inset 0 0 0 2px #fff6d8, inset 0 0 0 3px rgba(154,106,26,.45), inset 0 0 30px rgba(120,76,20,.32); }
+  .pname { font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; font-size: 18px; font-weight: 900; color: #2a180b; }
+  .rname { font-size: 13.5px; color: #8a5e14; font-weight: 700; margin-top: 3px; font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; }
+  img.char { position: relative; z-index: 1; width: 100%; border-radius: 12px; display: block; background: #e9cf9c; border: 2px solid #c9a050; box-shadow: 0 2px 8px rgba(90,56,16,.35); }
   .pairRow { display: flex; gap: 10px; }
   .pairCol { flex: 1; min-width: 0; }
-  .pairCol .cap { text-align: center; font-size: 13px; font-weight: 700; margin: 6px 0; color: #e8e2ff; }
-  button.act { width: 100%; border: none; border-radius: 999px; padding: 11px 10px; font-size: 15px; font-weight: 900; color: #fff; cursor: pointer; background: linear-gradient(90deg, #e91e63, #7b2ff7); box-shadow: 0 4px 0 #4a1470; }
-  button.act:active { transform: translateY(3px); box-shadow: 0 1px 0 #4a1470; }
-  button.sub2 { width: 100%; border: 2px solid rgba(160,120,255,.6); border-radius: 999px; padding: 9px 10px; font-size: 13.5px; font-weight: 700; color: #e8e2ff; background: rgba(30,20,70,.8); cursor: pointer; margin-top: 8px; }
+  .pairCol .cap { text-align: center; font-size: 13px; font-weight: 700; margin: 6px 0; color: #5e4226; }
+  button.act { position: relative; overflow: hidden; width: 100%; border: 2px solid #7a5210; border-radius: 15px; padding: 13px 10px; font-size: 16.5px; font-weight: 900; font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; letter-spacing: .14em; color: #3a2404; cursor: pointer;
+    background: linear-gradient(180deg, rgba(255,255,255,.8) 0%, rgba(255,255,255,.18) 46%, rgba(255,255,255,0) 47%), linear-gradient(180deg, #fff4c4, #f2cf72 50%, #d2a13c 100%);
+    box-shadow: 0 5px 0 #6a460c, 0 10px 18px -8px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,250,225,.6); text-shadow: 0 1px 0 rgba(255,250,220,.75); }
+  button.act::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: -60%; width: 38%; pointer-events: none; transform: skewX(-22deg);
+    background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.75), rgba(255,255,255,0)); animation: v4sweep 3.6s ease-in-out infinite; }
+  @keyframes v4sweep { 0% { left: -60%; } 45% { left: 130%; } 100% { left: 130%; } }
+  button.act:active { transform: translateY(3px); box-shadow: 0 2px 0 #6a460c, inset 0 0 0 2px rgba(255,250,225,.6); }
+  button.sub2 { position: relative; width: 100%; border: 2px solid #f2cf72; border-radius: 15px; padding: 11px 10px; font-size: 14.5px; font-weight: 900; font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; letter-spacing: .1em; color: #fff3d8; background: linear-gradient(180deg, rgba(255,255,255,.32) 0%, rgba(255,255,255,.06) 46%, rgba(255,255,255,0) 47%), linear-gradient(180deg, #2f6f9e 0%, #1f5278 55%, #143a58 100%); cursor: pointer; margin-top: 8px;
+    box-shadow: 0 4px 0 #0c2438, 0 8px 14px -6px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,240,200,.35); text-shadow: 0 2px 0 #1a0c04; }
+  button.sub2:active { transform: translateY(2px); box-shadow: 0 2px 0 #0c2438, inset 0 0 0 1px rgba(255,240,200,.35); }
   button[disabled] { opacity: .45; cursor: default; box-shadow: none; }
-  .dl { display: block; width: 100%; border: none; font-family: inherit; cursor: pointer; text-align: center; text-decoration: none; margin-top: 10px; border-radius: 999px; padding: 11px 10px; font-size: 15px; font-weight: 900; color: #07332b; background: linear-gradient(90deg, #00d1b2, #00b39b); }
+  .dl { position: relative; display: block; width: 100%; border: 2px solid #f2cf72; font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; cursor: pointer; text-align: center; text-decoration: none; margin-top: 10px; border-radius: 15px; padding: 12px 10px; font-size: 15.5px; font-weight: 900; letter-spacing: .08em; color: #fff3d8;
+    background: linear-gradient(180deg, rgba(255,255,255,.32) 0%, rgba(255,255,255,.06) 46%, rgba(255,255,255,0) 47%), linear-gradient(180deg, #2f6f9e 0%, #1f5278 55%, #143a58 100%);
+    box-shadow: 0 4px 0 #0c2438, 0 8px 14px -6px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,240,200,.35); text-shadow: 0 2px 0 #1a0c04; }
+  .dl:active { transform: translateY(2px); box-shadow: 0 2px 0 #0c2438, inset 0 0 0 1px rgba(255,240,200,.35); }
   .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.93); z-index: 50; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
   .lightbox.open { display: flex; }
   .lightbox img { max-width: 100%; max-height: 76vh; border-radius: 10px; }
   .lightbox .lbMsg { color: #fff; font-size: 14.5px; font-weight: 700; text-align: center; margin-top: 14px; line-height: 1.8; }
   .lightbox .lbClose { margin-top: 12px; border: 2px solid rgba(255,255,255,.6); background: transparent; color: #fff; border-radius: 999px; padding: 9px 26px; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; }
-  textarea { width: 100%; border-radius: 10px; border: 2px solid rgba(160,120,255,.5); background: rgba(10,6,32,.7); color: #fff; font-size: 14px; padding: 9px; min-height: 64px; }
-  input.txtin { width: 100%; border-radius: 10px; border: 2px solid rgba(160,120,255,.5); background: rgba(10,6,32,.7); color: #fff; font-size: 15px; padding: 10px; margin-top: 8px; font-family: inherit; }
-  .regcode { text-align: center; font-size: 24px; font-weight: 900; letter-spacing: .08em; background: rgba(10,6,32,.7); border: 2px dashed rgba(255,211,77,.7); border-radius: 12px; padding: 12px 8px; margin: 8px 0; }
+  textarea { width: 100%; border-radius: 12px; border: 2px solid #c9a050; background: linear-gradient(180deg, #efe0c0, #fffaf0 45%); color: #33200f; font-size: 14px; padding: 10px 12px; min-height: 64px; font-family: inherit; box-shadow: inset 0 3px 6px rgba(90,56,16,.2), 0 1px 0 #fff; }
+  input.txtin { width: 100%; border-radius: 12px; border: 2px solid #c9a050; background: linear-gradient(180deg, #efe0c0, #fffaf0 45%); color: #33200f; font-size: 15px; padding: 11px 12px; margin-top: 8px; font-family: inherit; box-shadow: inset 0 3px 6px rgba(90,56,16,.2), 0 1px 0 #fff; }
+  textarea::placeholder, input.txtin::placeholder { color: #7a6244; }
+  textarea:focus, input.txtin:focus { border-color: #9a6a1a; box-shadow: inset 0 3px 6px rgba(90,56,16,.2), 0 0 0 3px rgba(242,207,114,.35); outline: none; }
+  .regcode { text-align: center; font-size: 24px; font-weight: 900; letter-spacing: .08em; color: #f8dc86; background: linear-gradient(180deg, #3a2614, #22150a); border: 2px dashed #d9a93f; border-radius: 12px; padding: 12px 8px; margin: 8px 0; box-shadow: inset 0 0 12px rgba(242,207,114,.25), 0 2px 6px rgba(60,30,0,.35); text-shadow: 0 1px 2px rgba(0,0,0,.6); }
   .attrGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0; }
-  .attrBtn { border: 2px solid rgba(160,120,255,.5); background: rgba(30,20,70,.8); color: #e8e2ff; border-radius: 10px; padding: 9px 0; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; }
-  .attrBtn.sel { border-color: #ffd34d; background: rgba(122,44,0,.55); color: #ffe98a; }
-  .lbl { font-size: 13.5px; font-weight: 700; margin: 12px 0 6px; }
-  .msg { text-align: center; font-size: 13px; color: #bdb4e8; min-height: 18px; margin-top: 10px; line-height: 1.6; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .grid .card { margin: 0; padding: 10px; cursor: pointer; }
+  .attrBtn { border: 2px solid #c9a050; background: linear-gradient(180deg, #fffaf0, #f1dcae); color: #5e4226; border-radius: 10px; padding: 9px 0; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; box-shadow: 0 2px 0 #b8862a, inset 0 1px 0 #fff; }
+  .attrBtn.sel { border-color: #7a5210; background: linear-gradient(180deg, #fff4c4, #f2cf72 50%, #d2a13c 100%); color: #3a2404; box-shadow: 0 2px 0 #6a460c, inset 0 0 0 2px rgba(255,250,225,.6); }
+  .lbl { font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Shippori Mincho", serif; font-size: 16.5px; font-weight: 900; letter-spacing: .04em; color: #2a180b; margin: 14px 0 7px; }
+  .msg { text-align: center; font-size: 13px; color: #5e4226; min-height: 18px; margin-top: 10px; line-height: 1.6; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+  .grid .card { margin: 0; padding: 16px 10px 12px; cursor: pointer; text-align: center; }
+  .grid .card::before { inset: -8px; background-size: 26px, 26px, 26px, 26px; }
+  .grid .card::after { content: ""; position: absolute; left: 50%; top: -10px; width: 18px; height: 18px; margin-left: -9px; transform: rotate(45deg); border-radius: 3px; z-index: 4;
+    background: linear-gradient(135deg, rgba(255,255,255,.95) 0 22%, rgba(255,255,255,0) 23% 48%, rgba(255,255,255,.35) 49% 60%, rgba(255,255,255,0) 61%), conic-gradient(from 45deg, #e8fdff, #4cb4ea 25%, #0f4a80 50%, #7fd4ff 75%, #e8fdff);
+    border: 1.5px solid #fff4cc; box-shadow: 0 0 0 1px #8a6a24, 0 0 10px rgba(90,200,255,.85), inset 0 0 3px rgba(255,255,255,.8); }
   .grid img.char { border-radius: 9px; }
-  .grid .pname { font-size: 14.5px; margin-top: 8px; }
-  .grid .rname { font-size: 12px; }
-  .pending { text-align: center; color: #bdb4e8; font-size: 14px; padding: 18px 0 8px; line-height: 1.7; }
-  .note { color: #9d92d6; font-size: 12px; line-height: 1.8; margin-top: 16px; }
+  .grid .pname { position: relative; z-index: 3; font-size: 14.5px; margin-top: 8px; }
+  .grid .rname { position: relative; z-index: 3; display: block; width: max-content; max-width: 100%; margin: 6px auto 0; padding: 3px 10px; border-radius: 999px; font-size: 12px; color: #fff3d2; background: linear-gradient(180deg, #4a3018, #2a1a0c 55%, #1a0e06); border: 1.5px solid #e8c26a; box-shadow: inset 0 1px 0 rgba(255,230,160,.35), 0 2px 3px rgba(0,0,0,.35), 0 0 0 1px #5a3a0a; text-shadow: 0 1px 1px rgba(0,0,0,.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grid button.sub2 { position: relative; z-index: 3; border: 1.5px solid #7a5210; border-radius: 11px; padding: 9px 10px; font-size: 13.5px; letter-spacing: .16em; color: #3a2404;
+    background: linear-gradient(180deg, rgba(255,255,255,.75) 0%, rgba(255,255,255,.15) 46%, rgba(255,255,255,0) 47%), linear-gradient(180deg, #fff2bf, #edc566 55%, #cf9f38);
+    box-shadow: 0 3px 0 #6a460c, inset 0 0 0 1px rgba(255,250,225,.5); text-shadow: 0 1px 0 rgba(255,250,220,.7); }
+  .grid button.sub2:active { transform: translateY(2px); box-shadow: 0 1px 0 #6a460c, inset 0 0 0 1px rgba(255,250,225,.5); }
+  .foil { position: absolute; inset: 0; border-radius: 20px; pointer-events: none; z-index: 2; overflow: hidden; }
+  .foil::before { content: ""; position: absolute; inset: -40%;
+    background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,0) 42%, rgba(255,255,255,.55) 48%, rgba(170,230,255,.35) 51%, rgba(255,190,230,.30) 54%, rgba(255,255,255,0) 60%, transparent 64%);
+    animation: v4foil 5.5s ease-in-out infinite; }
+  @keyframes v4foil { 0% { transform: translateX(-45%); } 55%,100% { transform: translateX(45%); } }
+  .pending { text-align: center; color: #5e4226; font-size: 14px; padding: 18px 0 8px; line-height: 1.7; }
+  .note { color: #c9ae7d; font-size: 12px; line-height: 1.8; margin-top: 16px; text-shadow: 0 1px 2px rgba(0,0,0,.8); }
   .cardModal { position: fixed; inset: 0; background: rgba(0,0,0,.93); z-index: 60; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
   .cardModal.open { display: flex; }
   .cardModal canvas { max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
   .cardModal .cmBtns { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
-  .cardModal .cmSave { border: none; border-radius: 999px; padding: 11px 22px; font-size: 14.5px; font-weight: 900; color: #07332b; background: linear-gradient(90deg, #00d1b2, #00b39b); font-family: inherit; cursor: pointer; }
+  .cardModal .cmSave { border: 2px solid #f2cf72; border-radius: 999px; padding: 11px 22px; font-size: 14.5px; font-weight: 900; color: #fff3d8; background: linear-gradient(180deg, #2f6f9e, #143a58); box-shadow: inset 0 0 0 1px rgba(255,240,200,.35), 0 4px 10px rgba(0,0,0,.35); font-family: inherit; cursor: pointer; }
   .cardModal .cmClose { border: 2px solid rgba(255,255,255,.6); background: transparent; color: #fff; border-radius: 999px; padding: 9px 22px; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; }
-  .cardModal .cmNote { color: #cfc6ff; font-size: 12.5px; margin-top: 10px; text-align: center; min-height: 16px; line-height: 1.6; max-width: 92vw; }
+  .cardModal .cmNote { color: #d9cba6; font-size: 12.5px; margin-top: 10px; text-align: center; min-height: 16px; line-height: 1.6; max-width: 92vw; }
+  @media (prefers-reduced-motion: reduce) { button.act::after, .foil::before, .v4hero::before, .v4hero::after { animation: none; } }
 </style>
 </head>
 <body>
+<header class="v4hero">
+  <div class="v4heroBg"></div>
+  <div class="v4banner">
+    <div class="mascot">🗿 SPOON 🗿</div>
+    <h1 class="title">⚔️バトルゲーム・ラジオネーム名鑑</h1>
+    <div class="ornament"><span></span><i></i><span></span></div>
+  </div>
+</header>
 <div class="wrap">
-  <div class="mascot">🗿 SPOON 🗿</div>
-  <h1 class="title">⚔️バトルゲーム・ラジオネーム名鑑</h1>
   <p class="sub" id="headSub">読み込み中…</p>
   <div id="regBar"></div>
   <div id="newRegBar"></div>
@@ -90,7 +146,7 @@
 var qs = '';
 try { qs = String(location.search || '');} catch (e) {}
 if (!/[?&]debug=1(&|$)/.test(qs)) return;
-var PAGE_MARKER = "spoon-radio-chars v17";
+var PAGE_MARKER = "spoon-radio-chars v18";
 var state = { login: '未実施', lastNode: '', lastOk: null, lastTime: ''};
 function pad2(n) { return ('0' + n).slice(-2);}
 function nowText() { var d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());}
@@ -916,7 +972,7 @@ init();
       html += '<div class="grid">';
       ready.forEach(function (p) {
         var img = p.chosen === 'b' ? p.pair.b : p.pair.a;
-        html += '<div class="card" data-key="' + esc(p.matchKey) + '"><img class="char" src="' + esc(img) + '" alt=""><div class="pname">' + esc(p.nickname) + '</div><div class="rname">『' + esc(p.radioName) + '』</div>';
+        html += '<div class="card" data-key="' + esc(p.matchKey) + '"><i class="foil"></i><img class="char" src="' + esc(img) + '" alt=""><div class="pname">' + esc(p.nickname) + '</div><div class="rname">『' + esc(p.radioName) + '』</div>';
         if (p.chosen) html += '<button type="button" class="sub2" data-card="' + esc(p.matchKey) + '">🪪 カード</button>';
         html += '</div>';
       });
