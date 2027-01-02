@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T10:51:52.126Z",
+  "updatedAt": "2027-01-02T06:55:42.448Z",
   "metric": "exp",
   "entries": [
     {
@@ -202,6 +202,45 @@
       "rank": 16,
       "nickname": "チョムスキー˘˘",
       "radioName": "伝説のカラス将軍",
+      "level": 1,
+      "attr": null,
+      "titleId": null,
+      "titleText": null,
+      "frame": null,
+      "crown": false,
+      "pvpWin": 0,
+      "exp": 0
+    },
+    {
+      "rank": 17,
+      "nickname": "kyou",
+      "radioName": "静寂の侍の星",
+      "level": 1,
+      "attr": null,
+      "titleId": null,
+      "titleText": null,
+      "frame": null,
+      "crown": false,
+      "pvpWin": 0,
+      "exp": 0
+    },
+    {
+      "rank": 18,
+      "nickname": "⬡ᶜ₆ᴴ₆さよがわ",
+      "radioName": "月夜のカラスの星",
+      "level": 1,
+      "attr": null,
+      "titleId": null,
+      "titleText": null,
+      "frame": null,
+      "crown": false,
+      "pvpWin": 0,
+      "exp": 0
+    },
+    {
+      "rank": 19,
+      "nickname": "𝓨̆̈𝓾𝓲 冬眠中💤",
+      "radioName": "真夜中の魔法使い総長",
       "level": 1,
       "attr": null,
       "titleId": null,
