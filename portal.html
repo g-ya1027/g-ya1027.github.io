@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spoon-portal-page v23 -->
+<!-- spoon-portal-page v25 -->
 <!-- spoon-portal-cabin v1 -->
 <!-- voice-letter-state: closed -->
 <!-- song-request-state: open -->
@@ -879,11 +879,24 @@ var PORTAL_LINES_B = ["G_YA氏、またアホなことしてる…","今日のG_
   var room = 'captain'; // 'captain' | 'my'（マイルームはページ内だけの状態。再ログイン不要）
   var lineIdx = 0;
   function displayName() {
-    if (!me) return 'リスナー';
+    // G-100（game209）: 自分の行（me）がまだ公開されていない間（登録直後）は、
+    // 個別データのニックネームで賄う（構成§3。監査 BLOCK 対応）
+    if (!me) return (myPrivate && myPrivate.nickname) || 'リスナー';
     return me.nickname || me.radioName || 'リスナー';
   }
   function hasOwnChar() {
     return !!(me && me.pair && (me.chosen === 'a' || me.chosen === 'b'));
+  }
+  // G-100（game209）: リスナーの段階判定をここ1か所へ集約する。
+  // 'char' = キャラ選択済み / 'named' = ラジオネームあり /
+  // 'registered' = 登録済み・名前なし / 'none' = それ以外。
+  // 名前は自分の行（me）を優先し、行がまだ公開されていない間は個別データで補う
+  function portalStage() {
+    if (hasOwnChar()) return 'char';
+    var rn = (me && me.radioName) || (myPrivate && myPrivate.radioName) || '';
+    if (rn) return 'named';
+    if (me || myPrivate) return 'registered';
+    return 'none';
   }
   // キャプテンルームでは常に共通の海賊キャラ（会話プール A）、マイルームでは
   // 必ず自分のキャラ（独り言プール B）。通常表示・DJ確認表示で共通の本体
@@ -893,12 +906,33 @@ var PORTAL_LINES_B = ["G_YA氏、またアホなことしてる…","今日のG_
     // ランクは個別データ（listenerPrivate）の転記値。取れない・無い間は「リスナー」
     var privRank = myPrivate && myPrivate.kakuzukeRank ? myPrivate.kakuzukeRank : null;
     el('pvRank').textContent = privRank && privRank.label ? privRank.label : 'リスナー';
-    // ラジオネーム帯: ランク帯の横に、その人のラジオネーム（個別データを優先し、
-    // 取れない場合は名鑑の自分の行へフォールバック。無ければニックネーム、
-    // どちらも無ければピル自体を出さない）
-    var rn = (myPrivate && (myPrivate.radioName || myPrivate.nickname)) || (me && (me.radioName || me.nickname)) || '';
-    el('pvRadioName').textContent = rn;
-    el('pvRadioName').hidden = !rn;
+    // ラジオネーム帯: ランク帯の横の表示要素。名前ありの人はラジオネーム。
+    // G-100（game209）: 名前なしの人には付与までの残り回数（しきい値と訪問
+    // 回数は個別データ由来で、命名判定と同じ土台）を出す。残り0以下は
+    // 「到達済みだが付与・公開がまだ回っていない窓」なので「まもなく付与」。
+    // しきい値・訪問回数が取れない場合は従来どおりニックネーム表示に倒す
+    var pill = el('pvRadioName');
+    var stage209 = portalStage();
+    if (stage209 === 'named' || stage209 === 'char') {
+      var rn = (myPrivate && myPrivate.radioName) || (me && me.radioName) || '';
+      pill.textContent = rn;
+      pill.hidden = !rn;
+    } else if (stage209 === 'registered') {
+      var th209 = myPrivate && typeof myPrivate.radioNameThreshold === 'number' ? myPrivate.radioNameThreshold : null;
+      var vis209 = myPrivate && myPrivate.contribution && typeof myPrivate.contribution.visits === 'number' ? myPrivate.contribution.visits : null;
+      if (th209 != null && vis209 != null) {
+        var rest209 = th209 - vis209;
+        pill.textContent = rest209 >= 1 ? ('あと' + rest209 + '回でR/N付与') : 'まもなく付与';
+        pill.hidden = false;
+      } else {
+        var nn209 = (myPrivate && myPrivate.nickname) || (me && me.nickname) || '';
+        pill.textContent = nn209;
+        pill.hidden = !nn209;
+      }
+    } else {
+      pill.textContent = '';
+      pill.hidden = true;
+    }
     room = 'captain';
     lineIdx = 0;
     renderRail();
@@ -915,8 +949,14 @@ var PORTAL_LINES_B = ["G_YA氏、またアホなことしてる…","今日のG_
     if (isMy) { btn.hidden = false; btn.title = 'キャプテンルームへ移動'; btn.setAttribute('aria-label', 'キャプテンルームへ移動'); }
     else if (hasOwnChar()) { btn.hidden = false; btn.title = 'マイルームへ移動'; btn.setAttribute('aria-label', 'マイルームへ移動'); }
     else { btn.hidden = true; } // キャラが無い人はマイルームへ移動できない（ボタンを出さない）
-    el('pvCharNote').textContent = !isMy && me && me.status !== 'ready'
-      ? 'あなたのキャラは準備中です。できあがるまで海賊がご案内します'
+    // キャラ準備中ノート: 名前なしの人には「キャラ作りは名前が付いてから」の
+    // 事実に合った文にする（G-100・game209）。自分の行がまだ公開されていない
+    // 登録直後（me が無い）でも、段階が名前なしなら同じ案内を出す（監査 BLOCK 対応）
+    var stageNote209 = portalStage();
+    el('pvCharNote').textContent = !isMy && ((me && me.status !== 'ready') || (!me && stageNote209 === 'registered'))
+      ? (stageNote209 === 'registered'
+        ? 'ラジオネームが付くと、あなたのキャラ作りが始まるよ。できあがるまで海賊がご案内します'
+        : 'あなたのキャラは準備中です。できあがるまで海賊がご案内します')
       : '';
     bgmSetRoom(room);
     renderChar();
@@ -1023,7 +1063,18 @@ var PORTAL_LINES_B = ["G_YA氏、またアホなことしてる…","今日のG_
   // 音量・ミュート・明るさは端末の localStorage に保存する
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function bgmVolume() { var v = parseFloat(lsGet('spoonPortal.bgmVolume', '0.7')); return isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.7; }
+  function bgmVolume() {
+    // game207 移行（1回だけ）: 旧デフォルト 0.7 のまま保存されている端末は、新デフォルト 0.42 へ寄せる。
+    // 保存値が 0.7 以外（本人がスライダーで調整した値）のときは何もしない。
+    // 移行済みフラグを立てるので、後で本人が 0.7 に戻しても再移行はしない。
+    if (lsGet('spoonPortal.bgmVolMigrated207', '0') !== '1') {
+      var savedVol207 = lsGet('spoonPortal.bgmVolume', '');
+      if (savedVol207 !== '' && parseFloat(savedVol207) === 0.7) lsSet('spoonPortal.bgmVolume', '0.42');
+      lsSet('spoonPortal.bgmVolMigrated207', '1');
+    }
+    var v = parseFloat(lsGet('spoonPortal.bgmVolume', '0.42'));
+    return isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.42;
+  }
   function bgmMuted() { return lsGet('spoonPortal.bgmMuted', '0') === '1'; }
   function brightnessValue() { var v = parseFloat(lsGet('spoonPortal.brightness', '1')); return isFinite(v) ? Math.min(1.2, Math.max(0.6, v)) : 1; }
   // 明るさは部屋の背景レイヤー（.cabinBg）だけに効かせる
@@ -1180,7 +1231,10 @@ var PORTAL_LINES_B = ["G_YA氏、またアホなことしてる…","今日のG_
       + '<div class="idesc">一緒に航海している、あなたの相棒です</div></div></div>';
     var p = myPrivate && myPrivate.pet ? myPrivate.pet : null;
     if (!p) {
-      h += '<p class="sheetSub">まだペットを迎えていません。左の棚の「ペット」から迎えられます。</p>';
+      // G-100（game209）: 名前なしの人はまだ迎えられないため、案内を分ける
+      h += portalStage() === 'registered'
+        ? '<p class="sheetSub">ペットはラジオネームが付くと迎えられるよ。</p>'
+        : '<p class="sheetSub">まだペットを迎えていません。左の棚の「ペット」から迎えられます。</p>';
       return h;
     }
     h += '<div class="contribGrid">'
