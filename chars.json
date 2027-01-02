@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T06:55:36.113Z",
+  "updatedAt": "2027-01-02T07:10:17.503Z",
   "people": [
     {
       "matchKey": "06447b412e6874882014a8840decdcc659133368f28e46f3772d088eb6f23074",
@@ -751,7 +751,18 @@
       "registered": false,
       "attrInitial": "雷",
       "attrDecided": null,
-      "battle": null,
+      "battle": {
+        "level": 1,
+        "rankName": "見習いDJ",
+        "rank": 17,
+        "wins": 0,
+        "losses": 0,
+        "draws": 0,
+        "attr": null,
+        "attrInitial": "雷",
+        "awaiting": true,
+        "stage": 0
+      },
       "history": {
         "firstSeen": "2026-11-01T09:22:14.631Z",
         "lastSeen": "2026-12-31T10:33:26.244Z",
@@ -812,7 +823,18 @@
       "registered": false,
       "attrInitial": "闇",
       "attrDecided": null,
-      "battle": null,
+      "battle": {
+        "level": 1,
+        "rankName": "見習いDJ",
+        "rank": 18,
+        "wins": 0,
+        "losses": 0,
+        "draws": 0,
+        "attr": null,
+        "attrInitial": "闇",
+        "awaiting": true,
+        "stage": 0
+      },
       "history": {
         "firstSeen": "2026-11-01T09:25:38.681Z",
         "lastSeen": "2026-12-31T10:42:13.733Z",
@@ -861,7 +883,18 @@
       "registered": false,
       "attrInitial": "火",
       "attrDecided": null,
-      "battle": null,
+      "battle": {
+        "level": 1,
+        "rankName": "見習いDJ",
+        "rank": 19,
+        "wins": 0,
+        "losses": 0,
+        "draws": 0,
+        "attr": null,
+        "attrInitial": "火",
+        "awaiting": true,
+        "stage": 0
+      },
       "history": {
         "firstSeen": "2026-11-02T13:03:02.946Z",
         "lastSeen": "2026-12-12T01:13:08.178Z",
